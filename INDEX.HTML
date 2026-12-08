@@ -3,25 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>songtyping.in — India & World Music Lyrics Typing SaaS v2.0</title>
+  <title>songtyping.in — India & World Music Lyrics Typing Studio</title>
   <link rel="canonical" href="https://songtyping.in/" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            obsidian: '#06080F',
-            surface: '#0D111C',
-            surface2: '#131929',
-            accent: '#38BDF8',
-            violetGlow: '#8B5CF6',
-          },
           fontFamily: {
-            sans: ['Inter', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'Noto Sans Bengali', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'Noto Sans Bengali', 'sans-serif'],
             mono: ['JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'Noto Sans Bengali', 'monospace'],
           }
         }
@@ -30,14 +23,15 @@
   </script>
   <style>
     body {
-      background-color: #06080F;
+      background: radial-gradient(circle at 15% 0%, #0f172a 0%, #05070d 55%, #030408 100%);
       color: #E2E8F0;
-      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
     }
-    .glass-card {
-      background: linear-gradient(145deg, rgba(19, 25, 41, 0.92), rgba(13, 17, 28, 0.98));
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      box-shadow: 0 14px 38px -10px rgba(0, 0, 0, 0.8);
+    .neo-card {
+      background: linear-gradient(160deg, rgba(17, 24, 39, 0.85), rgba(9, 13, 24, 0.96));
+      border: 1px solid rgba(99, 102, 241, 0.18);
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
     }
     .caret-blink { animation: blink 1s step-end infinite; }
     @keyframes blink { 50% { border-color: transparent; } }
@@ -45,48 +39,43 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-200">
+<body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
-  <!-- Top SaaS Navbar -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#06080F]/95 backdrop-blur-md">
+  <!-- Sleek Navbar (Zero Visible Admin Button) -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#05070d]/90 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand -->
-      <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('studio')">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-violet-600 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-sky-500/20">
-          S
+      <!-- Brand Logo (5-Tap Secret Trigger for Mobile + Laptop) -->
+      <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleSecretLogoTap()">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-indigo-500/25">
+          ♪
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-extrabold text-lg tracking-tight text-white">songtyping<span class="text-sky-400">.in</span></span>
-            <span id="nav-plan-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Free Plan</span>
-            <span id="db-status-dot" title="Supabase Cloud Status" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">songtyping<span class="text-cyan-400">.in</span></span>
+            <span id="nav-plan-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700">Free</span>
           </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">v2.0 Cloud Studio • Indian & World Rhythm Lyrics Typing</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Rhythm-Synced Music Typing • India & Global</p>
         </div>
       </div>
 
-      <!-- Navigation, Subscription Timer, Admin & Auth -->
+      <!-- Public Navigation -->
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="switchView('studio')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition">
+        <button onclick="switchView('studio')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition">
           Studio
         </button>
 
-        <button onclick="openPassesModal()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5">
-          <span>Passes & UPI</span>
+        <button onclick="openPassesModal()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5">
+          <span>Passes</span>
           <span id="nav-timer-pill" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300"></span>
         </button>
 
-        <button onclick="openProfileView()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80 transition flex items-center gap-1.5">
-          <span>Profile</span>
-          <span id="nav-best-wpm" class="hidden text-[11px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 font-mono">0 WPM</span>
-        </button>
-
-        <button onclick="openAdminGate()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition">
-          Admin
+        <button onclick="openProfileView()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition flex items-center gap-1.5">
+          <span>My Stats</span>
+          <span id="nav-best-wpm" class="hidden text-[11px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">0 WPM</span>
         </button>
 
         <div id="auth-area">
-          <button onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-gradient-to-r from-sky-500 to-violet-600 hover:opacity-95 text-white shadow-md">
+          <button onclick="openAuthModal()" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 text-white shadow-lg shadow-indigo-500/25 transition">
             Login / OTP
           </button>
         </div>
@@ -98,18 +87,18 @@
   <main id="view-studio" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
 
     <!-- Free Tier Quota Strip -->
-    <div id="free-quota-bar" class="glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-amber-500/25">
+    <div id="free-quota-bar" class="neo-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-amber-500/25">
       <div class="flex items-center gap-2.5 text-xs">
-        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">FREE TIER</span>
-        <span class="text-slate-300">Daily Full Songs Left: <strong id="free-songs-left" class="text-white font-mono">2 / 2</strong></span>
+        <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-bold">FREE ACCESS</span>
+        <span class="text-slate-300">Daily Full Songs Remaining: <strong id="free-songs-left" class="text-white font-mono">2 / 2</strong></span>
       </div>
-      <button onclick="openPassesModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 hover:opacity-95 transition">
-        Unlock Unlimited from ₹29 (UPI) →
+      <button onclick="openPassesModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 hover:opacity-95 transition">
+        Go Unlimited from ₹29 (UPI) →
       </button>
     </div>
 
     <!-- Search & Multi-Filter Bar -->
-    <section class="glass-card rounded-2xl p-4 space-y-3.5">
+    <section class="neo-card rounded-2xl p-4 space-y-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="relative flex-1">
           <input
@@ -117,16 +106,16 @@
             type="text"
             oninput="handleCatalogSearch()"
             placeholder="Search song or artist (e.g., Arijit Singh, Karan Aujla, Seedhe Maut, ROSÉ, Weeknd)..."
-            class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-4 pr-24 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
+            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl pl-4 pr-24 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
           />
           <button onclick="searchOnYouTubePopup()" class="absolute right-1.5 top-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition">
-            YT Search ↗
+            YT Find ↗
           </button>
         </div>
 
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="speed-filters">
           <span class="text-[11px] font-semibold text-slate-400 mr-1 shrink-0">Speed:</span>
-          <button onclick="filterSpeed('all')" data-speed="all" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-violet-600 text-white shrink-0">All</button>
+          <button onclick="filterSpeed('all')" data-speed="all" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shrink-0">All</button>
           <button onclick="filterSpeed('beginner')" data-speed="beginner" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 shrink-0">&lt;40 WPM</button>
           <button onclick="filterSpeed('intermediate')" data-speed="intermediate" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 shrink-0">40–55</button>
           <button onclick="filterSpeed('pro')" data-speed="pro" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 shrink-0">55+ Pro</button>
@@ -136,7 +125,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/70">
         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="lang-filters">
           <span class="text-[11px] font-semibold text-slate-400 mr-1">Language:</span>
-          <button onclick="filterLanguage('all')" data-lang="all" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950">All</button>
+          <button onclick="filterLanguage('all')" data-lang="all" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-400 text-slate-950">All</button>
           <button onclick="filterLanguage('Hindi')" data-lang="Hindi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">Hindi</button>
           <button onclick="filterLanguage('Punjabi')" data-lang="Punjabi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">Punjabi</button>
           <button onclick="filterLanguage('Marathi')" data-lang="Marathi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">Marathi</button>
@@ -144,7 +133,7 @@
           <button onclick="filterLanguage('English')" data-lang="English" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">English</button>
           <button onclick="filterLanguage('Korean')" data-lang="Korean" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">Korean</button>
         </div>
-        <span id="catalog-count" class="text-[11px] text-slate-400 font-mono">Loading catalog...</span>
+        <span id="catalog-count" class="text-[11px] text-slate-400 font-mono">Loading...</span>
       </div>
 
       <div id="song-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-52 overflow-y-auto pr-1"></div>
@@ -152,27 +141,27 @@
 
     <!-- YouTube Player + Controls -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <div class="lg:col-span-5 glass-card rounded-2xl p-3 flex flex-col justify-between">
+      <div class="lg:col-span-5 neo-card rounded-2xl p-3 flex flex-col justify-between">
         <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
           <div id="yt-player-mount" class="w-full h-full"></div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 px-1 text-xs text-slate-400">
           <div class="flex items-center gap-2">
-            <span id="yt-time-readout" class="font-mono text-sky-400">0:00 / 0:00</span>
+            <span id="yt-time-readout" class="font-mono text-cyan-400">0:00 / 0:00</span>
             <span>•</span>
-            <button onclick="seekToCurrentVerse()" class="text-slate-300 hover:text-sky-300 underline">Sync to Line</button>
+            <button onclick="seekToCurrentVerse()" class="text-slate-300 hover:text-cyan-300 underline">Sync to Line</button>
           </div>
-          <a id="yt-external-link" href="https://www.youtube.com/watch?v=BddP6PYo2gs" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-medium">
+          <a id="yt-external-link" href="https://www.youtube.com/watch?v=BddP6PYo2gs" target="_blank" rel="noopener" class="text-cyan-400 hover:underline font-medium">
             YouTube ↗
           </a>
         </div>
       </div>
 
-      <div class="lg:col-span-7 glass-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
+      <div class="lg:col-span-7 neo-card rounded-2xl p-5 flex flex-col justify-between space-y-4">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span id="song-lang-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-sky-500/15 text-sky-300 border border-sky-500/30">HINDI</span>
-            <span id="song-tag-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-violet-500/15 text-violet-300 border border-violet-500/30">SUPERHIT</span>
+            <span id="song-lang-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">HINDI</span>
+            <span id="song-tag-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">SUPERHIT</span>
             <span id="song-target-wpm" class="text-xs text-slate-400 font-mono">Target: 42 WPM</span>
           </div>
           <h1 id="song-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Kesariya (Brahmastra)</h1>
@@ -181,12 +170,12 @@
 
         <div class="flex flex-wrap items-center gap-2">
           <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
-            <button onclick="setGameMode('full')" id="mode-full" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition">Full Lyrics</button>
+            <button onclick="setGameMode('full')" id="mode-full" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950 transition">Full Lyrics</button>
             <button onclick="setGameMode('missing')" id="mode-missing" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Complete Lyrics</button>
           </div>
 
           <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
-            <button onclick="setScriptMode('roman')" id="script-roman" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-600 text-white transition">Hinglish / Roman</button>
+            <button onclick="setScriptMode('roman')" id="script-roman" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">Hinglish / Roman</button>
             <button onclick="setScriptMode('native')" id="script-native" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Native Script</button>
           </div>
 
@@ -203,24 +192,24 @@
         </div>
 
         <div class="pt-2 border-t border-slate-800/80 flex flex-col sm:flex-row gap-2">
-          <input id="custom-yt-input" type="text" placeholder="Paste any YouTube song link or 11-char Video ID..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500" />
-          <button onclick="loadCustomYouTube()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">Load YT Video</button>
+          <input id="custom-yt-input" type="text" placeholder="Paste any YouTube song link or 11-char Video ID..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          <button onclick="loadCustomYouTube()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700">Load YT Video</button>
         </div>
       </div>
     </section>
 
     <!-- Live Typing Arena -->
-    <section class="glass-card rounded-2xl p-5 sm:p-6 space-y-4 border border-sky-500/30">
+    <section class="neo-card rounded-2xl p-5 sm:p-6 space-y-4 border border-indigo-500/30">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="arena-status" class="text-xs font-semibold text-slate-300">Typing auto-starts the music — match the beat below!</span>
+          <span id="arena-status" class="text-xs font-semibold text-slate-300">Start typing below — music syncs automatically!</span>
         </div>
 
         <div class="flex items-center gap-5 font-mono">
-          <div><span class="text-[10px] uppercase text-slate-500 block">Live WPM</span><span id="stat-wpm" class="text-xl font-extrabold text-sky-400">0</span></div>
+          <div><span class="text-[10px] uppercase text-slate-500 block">Live WPM</span><span id="stat-wpm" class="text-xl font-extrabold text-cyan-400">0</span></div>
           <div><span class="text-[10px] uppercase text-slate-500 block">Accuracy</span><span id="stat-acc" class="text-xl font-extrabold text-emerald-400">100%</span></div>
-          <div><span class="text-[10px] uppercase text-slate-500 block">Combo</span><span id="stat-streak" class="text-xl font-extrabold text-violet-400">0</span></div>
+          <div><span class="text-[10px] uppercase text-slate-500 block">Combo</span><span id="stat-streak" class="text-xl font-extrabold text-indigo-400">0</span></div>
           <div><span class="text-[10px] uppercase text-slate-500 block">Verse</span><span id="stat-line" class="text-xl font-extrabold text-slate-200">1/4</span></div>
         </div>
       </div>
@@ -228,10 +217,10 @@
       <div class="space-y-1">
         <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
           <span id="verse-window-label">Verse Beat Window: 0:14 – 0:20</span>
-          <span class="text-sky-400">Cloud Sync Enabled</span>
+          <span class="text-cyan-400">Rhythm Beat Bar</span>
         </div>
         <div class="w-full h-2 rounded-full bg-slate-950 overflow-hidden border border-slate-800">
-          <div id="beat-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 via-violet-500 to-rose-400 transition-all duration-150"></div>
+          <div id="beat-progress-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500 transition-all duration-150"></div>
         </div>
       </div>
 
@@ -249,7 +238,7 @@
       <div class="space-y-1.5">
         <div class="flex items-center justify-between text-[11px] text-slate-400 px-1">
           <span>Active Typing Box</span>
-          <span id="char-progress" class="font-mono text-sky-400">0 / 0 chars</span>
+          <span id="char-progress" class="font-mono text-cyan-400">0 / 0 chars</span>
         </div>
         <input
           id="typing-input"
@@ -259,32 +248,32 @@
           autocapitalize="off"
           spellcheck="false"
           placeholder="Click here and start typing the highlighted lyrics above..."
-          class="w-full bg-slate-950 border-2 border-sky-500/60 focus:border-sky-400 rounded-xl px-4 py-3.5 text-base sm:text-xl font-mono text-white placeholder-slate-500 focus:outline-none shadow-lg shadow-sky-500/10"
+          class="w-full bg-slate-950 border-2 border-indigo-500/60 focus:border-cyan-400 rounded-xl px-4 py-3.5 text-base sm:text-xl font-mono text-white placeholder-slate-500 focus:outline-none shadow-lg shadow-indigo-500/10"
         />
       </div>
 
-      <div id="studio-improver-tip" class="hidden flex-wrap items-center justify-between gap-3 bg-violet-500/10 border border-violet-500/30 rounded-xl px-4 py-3">
-        <div class="text-xs text-violet-200">
+      <div id="studio-improver-tip" class="hidden flex-wrap items-center justify-between gap-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-4 py-3">
+        <div class="text-xs text-indigo-200">
           <span class="font-bold">Smart Progress Improver:</span> Your most missed keys are <span id="tip-weak-keys" class="font-mono font-bold text-amber-300"></span>.
         </div>
-        <button onclick="startWeakKeyDrill()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white transition">
+        <button onclick="startWeakKeyDrill()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">
           Practice Weak-Key Drill
         </button>
       </div>
     </section>
 
     <!-- Result Banner -->
-    <section id="result-banner" class="hidden glass-card rounded-2xl p-6 border border-emerald-500/40 bg-emerald-950/10">
+    <section id="result-banner" class="hidden neo-card rounded-2xl p-6 border border-emerald-500/40 bg-emerald-950/10">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Track Completed & Synced to Supabase!</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Track Completed!</span>
           <h2 id="res-title" class="text-2xl font-extrabold text-white mt-0.5">Great Run!</h2>
           <p id="res-summary" class="text-sm text-slate-300 mt-1"></p>
         </div>
         <div class="flex flex-wrap gap-2.5">
           <button onclick="shareScoreCard()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950">Share Score</button>
           <button onclick="restartSong()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">Play Again</button>
-          <button onclick="openProfileView()" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950">View Profile</button>
+          <button onclick="openProfileView()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950">My Stats</button>
         </div>
       </div>
     </section>
@@ -292,15 +281,15 @@
 
   <!-- ==================== VIEW 2: USER PROFILE & PROGRESS ==================== -->
   <main id="view-profile" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
-    <section class="glass-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+    <section class="neo-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
-        <div id="prof-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-sky-400 to-violet-600 flex items-center justify-center text-2xl font-extrabold text-slate-950">U</div>
+        <div id="prof-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-400 to-indigo-600 flex items-center justify-center text-2xl font-extrabold text-slate-950">U</div>
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <h1 id="prof-name" class="text-xl sm:text-2xl font-extrabold text-white">Guest Typist</h1>
             <span id="prof-sub-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">Free Plan</span>
           </div>
-          <p id="prof-contact" class="text-xs text-slate-400 mt-0.5">Login to sync stats with Supabase Cloud</p>
+          <p id="prof-contact" class="text-xs text-slate-400 mt-0.5">Login to sync your stats across devices</p>
           <p id="prof-sub-countdown" class="text-xs font-mono text-emerald-400 mt-1 hidden"></p>
         </div>
       </div>
@@ -312,52 +301,85 @@
     </section>
 
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="glass-card rounded-2xl p-4"><span class="text-xs text-slate-400">Personal Best</span><div id="prof-best-wpm" class="text-3xl font-extrabold text-sky-400 font-mono mt-1">0 WPM</div></div>
-      <div class="glass-card rounded-2xl p-4"><span class="text-xs text-slate-400">Average Accuracy</span><div id="prof-avg-acc" class="text-3xl font-extrabold text-emerald-400 font-mono mt-1">100%</div></div>
-      <div class="glass-card rounded-2xl p-4"><span class="text-xs text-slate-400">Tracks Completed</span><div id="prof-songs-count" class="text-3xl font-extrabold text-violet-400 font-mono mt-1">0</div></div>
-      <div class="glass-card rounded-2xl p-4"><span class="text-xs text-slate-400">Pass Status</span><div id="prof-time-card" class="text-2xl font-extrabold text-amber-400 font-mono mt-1">Free Tier</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Personal Best</span><div id="prof-best-wpm" class="text-3xl font-extrabold text-cyan-400 font-mono mt-1">0 WPM</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Average Accuracy</span><div id="prof-avg-acc" class="text-3xl font-extrabold text-emerald-400 font-mono mt-1">100%</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Tracks Completed</span><div id="prof-songs-count" class="text-3xl font-extrabold text-indigo-400 font-mono mt-1">0</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Pass Status</span><div id="prof-time-card" class="text-2xl font-extrabold text-amber-400 font-mono mt-1">Free Tier</div></div>
     </section>
 
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
+      <div class="lg:col-span-6 neo-card rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between">
           <div><h2 class="text-base font-extrabold text-white">Weak-Key Progress Improver</h2><p class="text-xs text-slate-400">Most missed characters</p></div>
-          <button onclick="startWeakKeyDrill()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-sky-500 to-violet-600 text-white">Start Custom Drill</button>
+          <button onclick="startWeakKeyDrill()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Start Custom Drill</button>
         </div>
         <div id="weak-keys-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2 pt-1"></div>
       </div>
 
-      <div class="lg:col-span-6 glass-card rounded-2xl p-5 space-y-4">
-        <h2 class="text-base font-extrabold text-white">Cloud Typing History & UPI Receipts</h2>
+      <div class="lg:col-span-6 neo-card rounded-2xl p-5 space-y-4">
+        <h2 class="text-base font-extrabold text-white">Typing History & UPI Receipts</h2>
         <div id="session-history-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== VIEW 3: ADMIN PANEL (SUPABASE LIVE) ==================== -->
+  <!-- ==================== VIEW 3: HIDDEN FULL-CONTROL ADMIN PANEL ==================== -->
   <main id="view-admin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
-    <section class="glass-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border border-rose-500/30">
+    <section class="neo-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border border-fuchsia-500/40">
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">songtyping.in Owner Control Center</span>
-        <h1 class="text-2xl font-extrabold text-white mt-0.5">Admin Panel — Supabase Live DBMS</h1>
-        <p class="text-xs text-slate-400">Approve UPI UTR payments, manage registered users, and publish new songs live.</p>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-400">Hidden Owner Control Center (Ctrl+Shift+A / 5-Tap Logo)</span>
+        <h1 class="text-2xl font-extrabold text-white mt-0.5">Full Admin Control — Users, UPI & Catalog</h1>
+        <p class="text-xs text-slate-400">Inspect full user details, grant/revoke Pro passes, delete users, verify UTRs, and manage songs without touching code.</p>
       </div>
-      <div class="flex gap-2">
-        <button onclick="loadAdminDashboardData()" class="px-4 py-2 rounded-xl text-xs font-bold bg-sky-500 text-slate-950">Refresh Cloud Data</button>
-        <button onclick="switchView('studio')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white">Exit Admin</button>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="loadAdminDashboardData()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950">Refresh Live Data</button>
+        <button onclick="lockAdminAndExit()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">Lock & Exit Admin</button>
       </div>
     </section>
 
     <!-- Admin KPI Cards -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="glass-card rounded-2xl p-4"><span class="text-xs text-slate-400">Total Registered Users</span><div id="adm-total-users" class="text-3xl font-extrabold text-sky-400 font-mono mt-1">0</div></div>
-      <div class="glass-card rounded-2xl p-4"><span class="text-xs text-slate-400">Pending UPI Approvals</span><div id="adm-pending-utr" class="text-3xl font-extrabold text-amber-400 font-mono mt-1">0</div></div>
-      <div class="glass-card rounded-2xl p-4"><span class="text-xs text-slate-400">Approved Revenue (INR)</span><div id="adm-total-rev" class="text-3xl font-extrabold text-emerald-400 font-mono mt-1">₹0</div></div>
-      <div class="glass-card rounded-2xl p-4"><span class="text-xs text-slate-400">Cloud Songs Published</span><div id="adm-total-songs" class="text-3xl font-extrabold text-violet-400 font-mono mt-1">0</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Total Users</span><div id="adm-total-users" class="text-3xl font-extrabold text-cyan-400 font-mono mt-1">0</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Pending UPI UTRs</span><div id="adm-pending-utr" class="text-3xl font-extrabold text-amber-400 font-mono mt-1">0</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Approved Revenue</span><div id="adm-total-rev" class="text-3xl font-extrabold text-emerald-400 font-mono mt-1">₹0</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Total Songs</span><div id="adm-total-songs" class="text-3xl font-extrabold text-indigo-400 font-mono mt-1">0</div></div>
     </section>
 
-    <!-- UPI UTR Approval Queue -->
-    <section class="glass-card rounded-2xl p-5 space-y-3">
+    <!-- Full User Management Table (Search, Inspect Details, Grant Pro, Reset, Delete) -->
+    <section class="neo-card rounded-2xl p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-white">Full User Database & Direct Controls</h2>
+          <p class="text-xs text-slate-400">View complete user records, grant Pro passes, or delete accounts directly from Supabase.</p>
+        </div>
+        <input
+          id="adm-user-search"
+          type="text"
+          oninput="renderAdminUsersTable()"
+          placeholder="Search user by name or phone/email..."
+          class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white w-full sm:w-72 focus:outline-none focus:border-cyan-400"
+        />
+      </div>
+
+      <div class="overflow-x-auto max-h-96 overflow-y-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="border-b border-slate-800 text-slate-400 sticky top-0 bg-[#090d18]">
+            <tr>
+              <th class="py-2.5 px-3">User Name</th>
+              <th class="py-2.5 px-3">Phone / Email</th>
+              <th class="py-2.5 px-3">Stats (WPM / Songs)</th>
+              <th class="py-2.5 px-3">Subscription & Expiry</th>
+              <th class="py-2.5 px-3">Joined</th>
+              <th class="py-2.5 px-3 text-right">Admin Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adm-users-tbody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- UPI UTR Verification Queue -->
+    <section class="neo-card rounded-2xl p-5 space-y-3">
       <h2 class="text-base font-extrabold text-white">UPI Payment & UTR Verification Queue</h2>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
@@ -376,11 +398,10 @@
       </div>
     </section>
 
-    <!-- Publish New Song to Cloud + Registered Users List -->
+    <!-- Publish New Song + Manage Cloud Songs -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-      <!-- Add Song Form -->
-      <div class="lg:col-span-5 glass-card rounded-2xl p-5 space-y-3">
-        <h2 class="text-base font-extrabold text-white">Publish New Song to Catalog</h2>
+      <div class="lg:col-span-5 neo-card rounded-2xl p-5 space-y-3">
+        <h2 class="text-base font-extrabold text-white">Publish New Song to Live Catalog</h2>
         <input id="adm-song-title" type="text" placeholder="Song Title (e.g. Apna Bana Le)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
         <input id="adm-song-artist" type="text" placeholder="Artist (e.g. Arijit Singh)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
         <div class="grid grid-cols-3 gap-2">
@@ -396,34 +417,54 @@
           <input id="adm-song-yt" type="text" placeholder="YouTube 11-char ID" class="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white" />
         </div>
         <textarea id="adm-song-lyrics" rows="4" placeholder="Paste 3 to 4 lines of lyrics (one line per row)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-white"></textarea>
-        <button onclick="adminAddSong()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-sky-500 to-violet-600 text-white">
-          Publish Song to Live Website
+        <button onclick="adminAddSong()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
+          Publish Song Live
         </button>
       </div>
 
-      <!-- Registered Users Table -->
-      <div class="lg:col-span-7 glass-card rounded-2xl p-5 space-y-3">
-        <h2 class="text-base font-extrabold text-white">Registered Users (Supabase Cloud)</h2>
-        <div class="overflow-x-auto max-h-80 overflow-y-auto">
-          <table class="w-full text-left text-xs">
-            <thead class="border-b border-slate-800 text-slate-400">
-              <tr>
-                <th class="py-2 px-3">Name</th>
-                <th class="py-2 px-3">Phone / Email</th>
-                <th class="py-2 px-3">Best WPM</th>
-                <th class="py-2 px-3">Active Plan</th>
-              </tr>
-            </thead>
-            <tbody id="adm-users-tbody" class="divide-y divide-slate-800/70"></tbody>
-          </table>
-        </div>
+      <div class="lg:col-span-7 neo-card rounded-2xl p-5 space-y-3">
+        <h2 class="text-base font-extrabold text-white">Cloud Published Songs (Delete Anytime)</h2>
+        <div id="adm-cloud-songs-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
       </div>
     </section>
   </main>
 
+  <!-- ==================== SECRET ADMIN PIN MODAL (Phone & Desktop Friendly) ==================== -->
+  <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="neo-card rounded-2xl max-w-sm w-full p-6 space-y-4 relative border border-fuchsia-500/40">
+      <button onclick="closeAdminPinModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-400">Restricted Access</span>
+        <h2 class="text-lg font-extrabold text-white mt-0.5">Owner Verification PIN</h2>
+        <p class="text-xs text-slate-400 mt-1">Enter your secret admin PIN to unlock full database control.</p>
+      </div>
+      <input
+        id="admin-pin-input"
+        type="password"
+        inputmode="numeric"
+        maxlength="10"
+        onkeydown="if(event.key==='Enter') verifyAdminPin()"
+        placeholder="••••••"
+        class="w-full bg-slate-950 border border-fuchsia-500/50 rounded-xl px-4 py-3 text-center text-2xl tracking-widest font-mono text-white focus:outline-none"
+      />
+      <button onclick="verifyAdminPin()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-fuchsia-500 to-indigo-600 text-white shadow-lg">
+        Unlock Admin Control
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== USER DETAILS INSPECTOR MODAL ==================== -->
+  <div id="user-detail-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="neo-card rounded-2xl max-w-lg w-full p-6 space-y-4 relative border border-cyan-500/40">
+      <button onclick="document.getElementById('user-detail-modal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      <h2 class="text-lg font-extrabold text-white">Complete User Record</h2>
+      <div id="user-detail-body" class="space-y-2 text-xs text-slate-300"></div>
+    </div>
+  </div>
+
   <!-- ==================== MODALS: PASSES & UPI + LOGIN ==================== -->
   <div id="passes-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="glass-card rounded-2xl max-w-3xl w-full p-6 space-y-5 relative my-auto">
+    <div class="neo-card rounded-2xl max-w-3xl w-full p-6 space-y-5 relative my-auto">
       <button onclick="closePassesModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
       <div>
         <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Zero-Subscription One-Time Passes</span>
@@ -435,12 +476,12 @@
           <div class="text-xs font-bold text-slate-400">7-Day Starter</div>
           <div class="text-2xl font-extrabold text-white font-mono mt-1">₹29 <span class="text-xs font-normal text-slate-400">/ 7d</span></div>
         </div>
-        <div onclick="selectPassPlan(79, 30, '30-Day Viral Pro Pass')" id="plan-79" class="plan-card cursor-pointer rounded-xl p-4 bg-sky-500/10 border-2 border-sky-400">
-          <div class="text-xs font-bold text-sky-300">30-Day Viral Pro</div>
+        <div onclick="selectPassPlan(79, 30, '30-Day Viral Pro Pass')" id="plan-79" class="plan-card cursor-pointer rounded-xl p-4 bg-cyan-500/10 border-2 border-cyan-400">
+          <div class="text-xs font-bold text-cyan-300">30-Day Viral Pro</div>
           <div class="text-2xl font-extrabold text-white font-mono mt-1">₹79 <span class="text-xs font-normal text-slate-400">/ 30d</span></div>
         </div>
         <div onclick="selectPassPlan(299, 365, '365-Day Annual Master Pass')" id="plan-299" class="plan-card cursor-pointer rounded-xl p-4 bg-slate-950 border-2 border-slate-800">
-          <div class="text-xs font-bold text-violet-300">365-Day Annual</div>
+          <div class="text-xs font-bold text-indigo-300">365-Day Annual</div>
           <div class="text-2xl font-extrabold text-white font-mono mt-1">₹299 <span class="text-xs font-normal text-slate-400">/ 1yr</span></div>
         </div>
       </div>
@@ -457,7 +498,7 @@
               <span class="text-[11px] text-slate-400 block">Selected Plan</span>
               <span id="checkout-plan-label" class="text-base font-extrabold text-white">30-Day Viral Pro Pass — ₹79</span>
             </div>
-            <select id="upi-handle-select" onchange="refreshUpiQr()" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-sky-300">
+            <select id="upi-handle-select" onchange="refreshUpiQr()" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-cyan-300">
               <option value="abhibhdauriya@ybl">abhibhdauriya@ybl</option>
               <option value="abhibhdauriya@oksbi">abhibhdauriya@oksbi</option>
               <option value="abhibhdauriya@okicici">abhibhdauriya@okicici</option>
@@ -466,13 +507,13 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <button onclick="copyTextValue(document.getElementById('upi-handle-select').value, 'UPI ID')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-sky-300 font-mono">Copy UPI ID</button>
+            <button onclick="copyTextValue(document.getElementById('upi-handle-select').value, 'UPI ID')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300 font-mono">Copy UPI ID</button>
             <button onclick="copyTextValue('8810915344', 'UPI Number')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300 font-mono">Copy: 8810915344</button>
-            <a id="upi-mobile-intent" href="#" class="px-3 py-1.5 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-200 font-bold">Open UPI App ↗</a>
+            <a id="upi-mobile-intent" href="#" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 font-bold">Open UPI App ↗</a>
           </div>
 
           <div class="pt-2 border-t border-slate-800 space-y-2">
-            <label class="text-xs text-slate-300 font-semibold block">Enter 12-Digit UPI UTR Number (Sent to Admin Panel & Instant Unlock):</label>
+            <label class="text-xs text-slate-300 font-semibold block">Enter 12-Digit UPI UTR Number:</label>
             <div class="flex flex-col sm:flex-row gap-2">
               <input id="utr-input" type="text" maxlength="16" placeholder="e.g. 434512987654" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm font-mono text-white" />
               <button onclick="activatePassWithUtr()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950">Verify & Unlock</button>
@@ -485,15 +526,15 @@
 
   <!-- Login / OTP Modal -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-5 relative">
+    <div class="neo-card rounded-2xl max-w-md w-full p-6 space-y-5 relative">
       <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Supabase Cloud Sync</span>
-        <h2 class="text-xl font-extrabold text-white mt-0.5">Login / Register Account</h2>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Cloud Account</span>
+        <h2 class="text-xl font-extrabold text-white mt-0.5">Login / Register</h2>
       </div>
 
       <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
-        <button onclick="setAuthTab('otp')" id="tab-otp" class="py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950">Mobile OTP (+91)</button>
+        <button onclick="setAuthTab('otp')" id="tab-otp" class="py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950">Mobile OTP (+91)</button>
         <button onclick="setAuthTab('email')" id="tab-email" class="py-1.5 rounded-lg text-xs font-bold text-slate-400">Name & Email</button>
       </div>
 
@@ -505,28 +546,27 @@
         </div>
         <div id="otp-code-box" class="hidden space-y-2">
           <span class="text-xs text-emerald-400 block">Demo OTP: <strong id="demo-otp-hint" class="font-mono"></strong></span>
-          <input id="otp-code-input" type="text" maxlength="6" placeholder="Enter 6-digit OTP" class="w-full bg-slate-950 border border-sky-500/50 rounded-xl px-3.5 py-2 text-center text-lg font-mono text-white" />
+          <input id="otp-code-input" type="text" maxlength="6" placeholder="Enter 6-digit OTP" class="w-full bg-slate-950 border border-cyan-500/50 rounded-xl px-3.5 py-2 text-center text-lg font-mono text-white" />
         </div>
-        <button id="otp-action-btn" onclick="handleOtpFlow()" class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-sky-500 to-violet-600 text-white">Send OTP</button>
+        <button id="otp-action-btn" onclick="handleOtpFlow()" class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Send OTP</button>
       </div>
 
       <div id="form-email" class="hidden space-y-3">
         <input id="email-name" type="text" placeholder="Full Name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
         <input id="email-addr" type="email" placeholder="you@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-        <button onclick="handleEmailLogin()" class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-sky-500 to-violet-600 text-white">Continue</button>
+        <button onclick="handleEmailLogin()" class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Continue</button>
       </div>
     </div>
   </div>
 
   <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    // ==================== SUPABASE CONFIGURATION ====================
+    // ==================== SUPABASE CONFIG ====================
     const SUPABASE_URL = 'https://yvtzzrcdqjgpcvgmxkzj.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_MUAo_0_V9Csb6Wvr-RwJvg_LdMzLrGj';
-    const ADMIN_PIN = '881091'; // Change this PIN anytime
+    const ADMIN_PIN = '881091';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // Built-in Starter Songs (Merged automatically with Cloud Songs from Supabase)
     const DEFAULT_SONGS = [
       {
         id: 'kesariya',
@@ -611,6 +651,12 @@
     ];
 
     let SONGS = [...DEFAULT_SONGS];
+    let cloudSongsCache = [];
+    let adminUsersCache = [];
+    let adminUnlocked = false;
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+
     let ytPlayer = null;
     let ytReady = false;
     let currentSong = SONGS[0];
@@ -654,9 +700,7 @@
       saveLocalState();
     }
 
-    function isProActive() {
-      return userState.proExpiresAt && userState.proExpiresAt > Date.now();
-    }
+    function isProActive() { return userState.proExpiresAt && userState.proExpiresAt > Date.now(); }
 
     function saveLocalState() {
       localStorage.setItem('songtyping_v2_user', JSON.stringify(userState));
@@ -664,11 +708,71 @@
       updateAuthUI();
     }
 
-    // ==================== CLOUD SYNC FUNCTIONS (SUPABASE) ====================
+    // ==================== SECRET ADMIN TRIGGERS (Desktop + Mobile) ====================
+    // 1. Desktop Keyboard Shortcut: Ctrl + Shift + A
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openAdminPinModal();
+      }
+    });
+
+    // 2. Mobile + Desktop: 5 Quick Taps on the Logo
+    function handleSecretLogoTap() {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openAdminPinModal();
+        return;
+      }
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
+      switchView('studio');
+    }
+
+    // 3. Secret URL Hash: #owner
+    if (window.location.hash === '#owner') {
+      setTimeout(() => openAdminPinModal(), 300);
+    }
+
+    function openAdminPinModal() {
+      if (adminUnlocked) {
+        switchView('admin');
+        loadAdminDashboardData();
+        return;
+      }
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-pin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+    }
+
+    function closeAdminPinModal() {
+      document.getElementById('admin-pin-modal').classList.add('hidden');
+    }
+
+    function verifyAdminPin() {
+      const entered = document.getElementById('admin-pin-input').value.trim();
+      if (entered === ADMIN_PIN) {
+        adminUnlocked = true;
+        closeAdminPinModal();
+        switchView('admin');
+        loadAdminDashboardData();
+      } else {
+        alert('Invalid Owner PIN.');
+      }
+    }
+
+    function lockAdminAndExit() {
+      adminUnlocked = false;
+      switchView('studio');
+    }
+
+    // ==================== CLOUD SYNC (SUPABASE) ====================
     async function fetchCloudSongs() {
       try {
         const { data, error } = await sb.from('songs_catalog').select('*').order('created_at', { ascending: false });
-        if (!error && data && data.length > 0) {
+        if (!error && data) {
+          cloudSongsCache = data;
           const cloudMapped = data.map(row => ({
             id: row.id,
             title: row.title,
@@ -683,9 +787,7 @@
           SONGS = [...cloudMapped, ...DEFAULT_SONGS];
           renderSongCards();
         }
-      } catch (e) {
-        console.warn('Cloud catalog fallback:', e);
-      }
+      } catch (e) { console.warn(e); }
     }
 
     async function syncUserToSupabase() {
@@ -723,9 +825,7 @@
           });
         }
         saveLocalState();
-      } catch (e) {
-        console.warn('Supabase profile sync error:', e);
-      }
+      } catch (e) { console.warn(e); }
     }
 
     // ==================== YOUTUBE API & RHYTHM SYNC ====================
@@ -766,10 +866,7 @@
     function seekToCurrentVerse() {
       if (!ytReady || !ytPlayer) return;
       const lineObj = currentSong.lines[lineIndex];
-      if (lineObj && typeof lineObj.start === 'number') {
-        ytPlayer.seekTo(lineObj.start, true);
-        ytPlayer.playVideo();
-      }
+      if (lineObj && typeof lineObj.start === 'number') { ytPlayer.seekTo(lineObj.start, true); ytPlayer.playVideo(); }
       focusTypingInput();
     }
 
@@ -778,7 +875,7 @@
       const btn = document.getElementById('btn-rhythm-sync');
       btn.textContent = `Beat Pause: ${rhythmSyncPause ? 'ON' : 'OFF'}`;
       btn.className = `px-3 py-2 rounded-xl text-xs font-semibold border transition ${
-        rhythmSyncPause ? 'bg-sky-500/20 border-sky-400 text-sky-300' : 'bg-slate-900 border-slate-700 text-slate-300'
+        rhythmSyncPause ? 'bg-cyan-500/20 border-cyan-400 text-cyan-300' : 'bg-slate-900 border-slate-700 text-slate-300'
       }`;
       focusTypingInput();
     }
@@ -808,8 +905,7 @@
 
       if (active) {
         const label = formatRemainingTime(remMs);
-        timerPill.classList.remove('hidden');
-        timerPill.textContent = label;
+        timerPill.classList.remove('hidden'); timerPill.textContent = label;
         if (countdownEl) { countdownEl.classList.remove('hidden'); countdownEl.textContent = `Active: ${userState.activePlanName} (${label})`; }
         if (timeCard) timeCard.textContent = label;
       } else {
@@ -824,28 +920,25 @@
       const planBadge = document.getElementById('nav-plan-badge');
       const quotaBar = document.getElementById('free-quota-bar');
       if (active) {
-        planBadge.textContent = 'PRO PASS ACTIVE';
+        planBadge.textContent = 'PRO';
         planBadge.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
         quotaBar.classList.add('hidden');
       } else {
-        planBadge.textContent = 'Free Plan';
-        planBadge.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700';
+        planBadge.textContent = 'Free';
+        planBadge.className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700';
         quotaBar.classList.remove('hidden');
         document.getElementById('free-songs-left').textContent = `${Math.max(0, 2 - userState.todayCount)} / 2`;
       }
       updateLiveSubscriptionCountdown();
     }
 
-    // ==================== CATALOG SEARCH & FILTERS ====================
-    function handleCatalogSearch() {
-      searchQuery = document.getElementById('song-search-input').value.trim().toLowerCase();
-      renderSongCards();
-    }
+    // ==================== CATALOG & SEARCH ====================
+    function handleCatalogSearch() { searchQuery = document.getElementById('song-search-input').value.trim().toLowerCase(); renderSongCards(); }
 
     function filterLanguage(lang) {
       currentLangFilter = lang;
       document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.className = `lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold ${btn.dataset.lang === lang ? 'bg-sky-500 text-slate-950' : 'bg-slate-900 text-slate-300'}`;
+        btn.className = `lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold ${btn.dataset.lang === lang ? 'bg-cyan-400 text-slate-950' : 'bg-slate-900 text-slate-300'}`;
       });
       renderSongCards();
     }
@@ -853,7 +946,7 @@
     function filterSpeed(tier) {
       currentSpeedFilter = tier;
       document.querySelectorAll('.speed-btn').forEach(btn => {
-        btn.className = `speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold shrink-0 ${btn.dataset.speed === tier ? 'bg-violet-600 text-white' : 'bg-slate-900 text-slate-300'}`;
+        btn.className = `speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold shrink-0 ${btn.dataset.speed === tier ? 'bg-indigo-600 text-white' : 'bg-slate-900 text-slate-300'}`;
       });
       renderSongCards();
     }
@@ -874,17 +967,16 @@
         const queryOk = !searchQuery || s.title.toLowerCase().includes(searchQuery) || s.artist.toLowerCase().includes(searchQuery) || s.lang.toLowerCase().includes(searchQuery);
         return langOk && speedOk && queryOk;
       });
-
       document.getElementById('catalog-count').textContent = `Showing ${filtered.length} tracks`;
       container.innerHTML = filtered.map(song => `
         <button onclick="selectSong('${song.id}')" class="text-left p-3 rounded-xl border transition flex items-center justify-between gap-2 ${
-          song.id === currentSong.id ? 'bg-sky-500/15 border-sky-400/60' : 'bg-slate-950/85 border-slate-800/90 hover:border-slate-700'
+          song.id === currentSong.id ? 'bg-cyan-500/15 border-cyan-400/60' : 'bg-slate-950/85 border-slate-800/90 hover:border-slate-700'
         }">
           <div class="min-w-0">
             <div class="font-bold text-xs sm:text-sm text-white truncate">${song.title}</div>
             <div class="text-[11px] text-slate-400 truncate">${song.artist} • ${song.lang}</div>
           </div>
-          <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-sky-300 border border-slate-800">${song.targetWpm} WPM</span>
+          <span class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-slate-800">${song.targetWpm} WPM</span>
         </button>
       `).join('');
     }
@@ -922,23 +1014,21 @@
         document.getElementById('song-artist').textContent = `Video ID: ${videoId}`;
         document.getElementById('custom-yt-input').value = '';
         focusTypingInput();
-      } else {
-        alert('Enter a valid YouTube link or 11-character Video ID.');
-      }
+      } else { alert('Enter a valid YouTube link or 11-character Video ID.'); }
     }
 
     // ==================== TYPING ENGINE ====================
     function setGameMode(mode) {
       gameMode = mode;
-      document.getElementById('mode-full').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${mode === 'full' ? 'bg-sky-500 text-slate-950' : 'text-slate-400'}`;
-      document.getElementById('mode-missing').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${mode === 'missing' ? 'bg-sky-500 text-slate-950' : 'text-slate-400'}`;
+      document.getElementById('mode-full').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${mode === 'full' ? 'bg-cyan-400 text-slate-950' : 'text-slate-400'}`;
+      document.getElementById('mode-missing').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${mode === 'missing' ? 'bg-cyan-400 text-slate-950' : 'text-slate-400'}`;
       restartSong();
     }
 
     function setScriptMode(script) {
       scriptMode = script;
-      document.getElementById('script-roman').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${script === 'roman' ? 'bg-violet-600 text-white' : 'text-slate-400'}`;
-      document.getElementById('script-native').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${script === 'native' ? 'bg-violet-600 text-white' : 'text-slate-400'}`;
+      document.getElementById('script-roman').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${script === 'roman' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`;
+      document.getElementById('script-native').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${script === 'native' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`;
       updateNativeHelperBar();
       restartSong();
     }
@@ -948,23 +1038,12 @@
       const list = document.getElementById('native-keys-list');
       if (scriptMode === 'native' && currentSong.nativeKeys && currentSong.nativeKeys.length > 0) {
         bar.classList.remove('hidden'); bar.classList.add('flex');
-        list.innerHTML = currentSong.nativeKeys.map(ch => `<button type="button" onclick="insertNativeChar('${ch}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-sm font-mono text-sky-200">${ch}</button>`).join('');
-      } else {
-        bar.classList.add('hidden'); bar.classList.remove('flex');
-      }
+        list.innerHTML = currentSong.nativeKeys.map(ch => `<button type="button" onclick="insertNativeChar('${ch}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-sm font-mono text-cyan-200">${ch}</button>`).join('');
+      } else { bar.classList.add('hidden'); bar.classList.remove('flex'); }
     }
 
-    function insertNativeChar(ch) {
-      const inp = document.getElementById('typing-input');
-      inp.value += ch;
-      handleTypingInput();
-      inp.focus();
-    }
-
-    function toggleLoopLine() {
-      loopLine = !loopLine;
-      document.getElementById('btn-loop').textContent = `Loop: ${loopLine ? 'ON' : 'OFF'}`;
-    }
+    function insertNativeChar(ch) { const inp = document.getElementById('typing-input'); inp.value += ch; handleTypingInput(); inp.focus(); }
+    function toggleLoopLine() { loopLine = !loopLine; document.getElementById('btn-loop').textContent = `Loop: ${loopLine ? 'ON' : 'OFF'}`; }
 
     function getTargetLineText(idx) {
       const lineObj = currentSong.lines[idx];
@@ -995,7 +1074,7 @@
         const exp = target[i], typ = typedText[i];
         if (typ === undefined) {
           html += i === typedText.length
-            ? `<span class="border-b-2 border-sky-400 text-white bg-sky-500/20 px-0.5 rounded-sm caret-blink">${exp === ' ' ? '&nbsp;' : exp}</span>`
+            ? `<span class="border-b-2 border-cyan-400 text-white bg-cyan-500/20 px-0.5 rounded-sm caret-blink">${exp === ' ' ? '&nbsp;' : exp}</span>`
             : `<span class="text-slate-400">${exp}</span>`;
         } else if (typ === exp) {
           html += `<span class="text-emerald-400">${exp}</span>`;
@@ -1020,15 +1099,13 @@
         if (!startTime && currentSong.lines[0] && typeof currentSong.lines[0].start === 'number') ytPlayer.seekTo(currentSong.lines[0].start, true);
         ytPlayer.playVideo();
       }
-
       if (!startTime && val.length > 0) startTime = Date.now();
 
       if (val.length > typedText.length) {
         const idx = val.length - 1;
         totalKeystrokes++;
-        if (val[idx] === target[idx]) {
-          correctKeystrokes++; streak++;
-        } else {
+        if (val[idx] === target[idx]) { correctKeystrokes++; streak++; }
+        else {
           streak = 0;
           if (target[idx] && target[idx] !== ' ') {
             const k = target[idx].toLowerCase();
@@ -1047,14 +1124,9 @@
       }
 
       if (typedText.length >= target.length) {
-        if (loopLine) {
-          typedText = ''; inp.value = ''; seekToCurrentVerse();
-        } else if (lineIndex + 1 < currentSong.lines.length) {
-          lineIndex++; typedText = ''; inp.value = '';
-        } else {
-          completeTrack();
-          return;
-        }
+        if (loopLine) { typedText = ''; inp.value = ''; seekToCurrentVerse(); }
+        else if (lineIndex + 1 < currentSong.lines.length) { lineIndex++; typedText = ''; inp.value = ''; }
+        else { completeTrack(); return; }
       }
       renderLyrics();
     }
@@ -1074,23 +1146,11 @@
       if (wpm > userState.bestWpm) userState.bestWpm = wpm;
       userState.songsCompleted += 1;
       userState.todayCount += 1;
-      userState.history.unshift({
-        song: currentSong.title,
-        lang: currentSong.lang,
-        wpm,
-        acc,
-        date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
+      userState.history.unshift({ song: currentSong.title, lang: currentSong.lang, wpm, acc, date: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
       saveLocalState();
 
       if (userState.loggedIn && userState.contact) {
-        await sb.from('typing_history').insert({
-          user_contact: userState.contact,
-          song_title: currentSong.title,
-          lang: currentSong.lang,
-          wpm,
-          acc
-        });
+        await sb.from('typing_history').insert({ user_contact: userState.contact, song_title: currentSong.title, lang: currentSong.lang, wpm, acc });
         await syncUserToSupabase();
       }
 
@@ -1105,20 +1165,15 @@
       copyTextValue(`I typed "${currentSong.title}" at ${wpm} WPM (${acc}% Accuracy) on songtyping.in!`, 'Score Text');
     }
 
-    // ==================== PASSES & UPI CHECKOUT (SUPABASE LOGGED) ====================
-    function openPassesModal() {
-      document.getElementById('passes-modal').classList.remove('hidden');
-      selectPassPlan(selectedPlanAmount, selectedPlanDays, selectedPlanName);
-    }
+    // ==================== PASSES & UPI ====================
+    function openPassesModal() { document.getElementById('passes-modal').classList.remove('hidden'); selectPassPlan(selectedPlanAmount, selectedPlanDays, selectedPlanName); }
     function closePassesModal() { document.getElementById('passes-modal').classList.add('hidden'); }
 
     function selectPassPlan(amount, days, name) {
       selectedPlanAmount = amount; selectedPlanDays = days; selectedPlanName = name;
       [29, 79, 299].forEach(amt => {
         const card = document.getElementById(`plan-${amt}`);
-        card.className = amt === amount
-          ? 'plan-card cursor-pointer rounded-xl p-4 bg-sky-500/15 border-2 border-sky-400'
-          : 'plan-card cursor-pointer rounded-xl p-4 bg-slate-950 border-2 border-slate-800';
+        card.className = amt === amount ? 'plan-card cursor-pointer rounded-xl p-4 bg-cyan-500/15 border-2 border-cyan-400' : 'plan-card cursor-pointer rounded-xl p-4 bg-slate-950 border-2 border-slate-800';
       });
       document.getElementById('checkout-plan-label').textContent = `${name} — ₹${amount}`;
       refreshUpiQr();
@@ -1131,48 +1186,32 @@
       document.getElementById('upi-mobile-intent').href = upiUri;
     }
 
-    function copyTextValue(val, label) {
-      if (navigator.clipboard) navigator.clipboard.writeText(val).then(() => alert(`${label} copied: ${val}`));
-    }
+    function copyTextValue(val, label) { if (navigator.clipboard) navigator.clipboard.writeText(val).then(() => alert(`${label} copied: ${val}`)); }
 
     async function activatePassWithUtr() {
       const utr = document.getElementById('utr-input').value.trim();
-      if (!/^[a-zA-Z0-9]{10,16}$/.test(utr)) {
-        alert('Please enter a valid 12-digit UPI UTR / Reference number.');
-        return;
-      }
-
+      if (!/^[a-zA-Z0-9]{10,16}$/.test(utr)) { alert('Enter a valid 12-digit UPI UTR number.'); return; }
       const baseTime = isProActive() ? userState.proExpiresAt : Date.now();
       userState.proExpiresAt = baseTime + selectedPlanDays * 24 * 60 * 60 * 1000;
       userState.activePlanName = selectedPlanName;
       userState.payments.unshift({ plan: selectedPlanName, amount: selectedPlanAmount, utr, date: new Date().toLocaleDateString() });
 
-      // Log UTR to Supabase upi_payments table for Admin Panel verification
       try {
         await sb.from('upi_payments').insert({
-          user_contact: userState.contact || 'Guest User',
-          user_name: userState.name,
-          plan_name: selectedPlanName,
-          amount_inr: selectedPlanAmount,
-          plan_days: selectedPlanDays,
-          utr_number: utr,
-          status: 'pending'
+          user_contact: userState.contact || 'Guest User', user_name: userState.name,
+          plan_name: selectedPlanName, amount_inr: selectedPlanAmount, plan_days: selectedPlanDays, utr_number: utr, status: 'pending'
         });
         await syncUserToSupabase();
-      } catch (e) {
-        console.warn('Payment log error:', e);
-      }
+      } catch (e) { console.warn(e); }
 
       document.getElementById('utr-input').value = '';
       saveLocalState();
       closePassesModal();
-      alert(`${selectedPlanName} Unlocked & UTR logged in Supabase Admin Panel!`);
+      alert(`${selectedPlanName} Activated!`);
     }
 
-    // ==================== WEAK-KEY DRILL & PROFILE ====================
-    function getTopWeakKeys(limit = 5) {
-      return Object.entries(userState.weakKeys).sort((a, b) => b[1] - a[1]).slice(0, limit);
-    }
+    // ==================== PROFILE & DRILLS ====================
+    function getTopWeakKeys(limit = 5) { return Object.entries(userState.weakKeys).sort((a, b) => b[1] - a[1]).slice(0, limit); }
 
     function updateStudioImproverTip() {
       const top = getTopWeakKeys(4);
@@ -1187,14 +1226,8 @@
       const top = getTopWeakKeys(4).map(([k]) => k);
       const [k1, k2, k3, k4] = top.length > 0 ? top : ['a', 's', 'k', 'r'];
       currentSong = {
-        id: 'weak-drill',
-        title: `Weak-Key Drill (${[k1, k2, k3, k4].join(' ').toUpperCase()})`,
-        artist: 'Progress Improver',
-        lang: 'Drill',
-        tag: 'DRILL',
-        targetWpm: 45,
-        ytId: currentSong.ytId,
-        nativeKeys: [],
+        id: 'weak-drill', title: `Weak-Key Drill (${[k1, k2, k3, k4].join(' ').toUpperCase()})`, artist: 'Progress Improver',
+        lang: 'Drill', tag: 'DRILL', targetWpm: 45, ytId: currentSong.ytId, nativeKeys: [],
         lines: [
           { start: 0, end: 8, roman: `${k1}${k2}${k1} ${k2}${k1}${k2} ${k1}${k3}${k1} ${k4}${k1}${k4} steady rhythm` },
           { start: 8, end: 16, roman: `karo ${k1}bhyas ${k2}achhi ${k3}peed ${k4}ozana` }
@@ -1206,16 +1239,14 @@
     }
 
     function switchView(view) {
+      if (view === 'admin' && !adminUnlocked) { openAdminPinModal(); return; }
       document.getElementById('view-studio').classList.toggle('hidden', view !== 'studio');
       document.getElementById('view-profile').classList.toggle('hidden', view !== 'profile');
       document.getElementById('view-admin').classList.toggle('hidden', view !== 'admin');
       if (view === 'profile') renderProfileDashboard();
     }
 
-    function openProfileView() {
-      if (!userState.loggedIn) { openAuthModal(); return; }
-      switchView('profile');
-    }
+    function openProfileView() { if (!userState.loggedIn) { openAuthModal(); return; } switchView('profile'); }
 
     function renderProfileDashboard() {
       document.getElementById('prof-name').textContent = userState.name;
@@ -1236,22 +1267,13 @@
 
       const histList = document.getElementById('session-history-list');
       const payHtml = (userState.payments || []).map(p => `<div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex justify-between text-xs"><span class="font-bold text-emerald-300">${p.plan} (₹${p.amount})</span><span class="font-mono text-slate-300">UTR: ${p.utr}</span></div>`).join('');
-      const songHtml = userState.history.map(h => `<div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex justify-between text-xs"><span class="font-bold text-white">${h.song}</span><span class="font-mono text-sky-400">${h.wpm} WPM (${h.acc}%)</span></div>`).join('');
+      const songHtml = userState.history.map(h => `<div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex justify-between text-xs"><span class="font-bold text-white">${h.song}</span><span class="font-mono text-cyan-400">${h.wpm} WPM (${h.acc}%)</span></div>`).join('');
       histList.innerHTML = (payHtml + songHtml) || `<div class="text-xs text-slate-500">No history yet.</div>`;
     }
 
-    // ==================== ADMIN PANEL FUNCTIONS ====================
-    function openAdminGate() {
-      const pin = prompt('Enter Admin PIN to open Owner Control Center:');
-      if (pin === ADMIN_PIN) {
-        switchView('admin');
-        loadAdminDashboardData();
-      } else if (pin !== null) {
-        alert('Invalid Admin PIN.');
-      }
-    }
-
+    // ==================== FULL ADMIN CONTROL FUNCTIONS ====================
     async function loadAdminDashboardData() {
+      if (!adminUnlocked) return;
       try {
         const [{ data: users }, { data: payments }, { data: songs }] = await Promise.all([
           sb.from('users_profile').select('*').order('created_at', { ascending: false }),
@@ -1259,15 +1281,17 @@
           sb.from('songs_catalog').select('*').order('created_at', { ascending: false })
         ]);
 
-        const uList = users || [];
+        adminUsersCache = users || [];
         const pList = payments || [];
-        const sList = songs || [];
+        cloudSongsCache = songs || [];
 
-        document.getElementById('adm-total-users').textContent = uList.length;
+        document.getElementById('adm-total-users').textContent = adminUsersCache.length;
         document.getElementById('adm-pending-utr').textContent = pList.filter(p => p.status === 'pending').length;
         const approvedRev = pList.filter(p => p.status === 'approved').reduce((sum, p) => sum + (p.amount_inr || 0), 0);
         document.getElementById('adm-total-rev').textContent = `₹${approvedRev}`;
-        document.getElementById('adm-total-songs').textContent = sList.length + DEFAULT_SONGS.length;
+        document.getElementById('adm-total-songs').textContent = cloudSongsCache.length + DEFAULT_SONGS.length;
+
+        renderAdminUsersTable();
 
         document.getElementById('adm-payments-tbody').innerHTML = pList.length === 0
           ? `<tr><td colspan="6" class="py-4 px-3 text-slate-500">No UPI UTR submissions yet.</td></tr>`
@@ -1276,7 +1300,7 @@
               <td class="py-2.5 px-3 font-medium text-white">${p.user_name || 'User'}<div class="text-[10px] text-slate-400">${p.user_contact}</div></td>
               <td class="py-2.5 px-3 text-slate-300">${p.plan_name}</td>
               <td class="py-2.5 px-3 font-mono text-emerald-400">₹${p.amount_inr}</td>
-              <td class="py-2.5 px-3 font-mono text-sky-300">${p.utr_number}</td>
+              <td class="py-2.5 px-3 font-mono text-cyan-300">${p.utr_number}</td>
               <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${p.status === 'approved' ? 'bg-emerald-500/20 text-emerald-300' : p.status === 'rejected' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'}">${p.status}</span></td>
               <td class="py-2.5 px-3 space-x-1.5">
                 <button onclick="adminVerifyPayment('${p.id}', '${p.user_contact}', '${p.plan_name}', ${p.plan_days}, 'approved')" class="px-2.5 py-1 rounded bg-emerald-500 text-slate-950 font-bold">Approve</button>
@@ -1285,19 +1309,88 @@
             </tr>
           `).join('');
 
-        document.getElementById('adm-users-tbody').innerHTML = uList.length === 0
-          ? `<tr><td colspan="4" class="py-4 px-3 text-slate-500">No registered users yet.</td></tr>`
-          : uList.map(u => `
-            <tr>
-              <td class="py-2.5 px-3 font-semibold text-white">${u.name}</td>
-              <td class="py-2.5 px-3 font-mono text-slate-300">${u.contact}</td>
-              <td class="py-2.5 px-3 font-mono text-sky-400">${u.best_wpm || 0} WPM</td>
-              <td class="py-2.5 px-3 text-emerald-300">${u.active_plan || 'Free Plan'}</td>
-            </tr>
+        document.getElementById('adm-cloud-songs-list').innerHTML = cloudSongsCache.length === 0
+          ? `<div class="text-xs text-slate-500 py-4">No custom cloud songs added yet. Use the form on the left to publish songs!</div>`
+          : cloudSongsCache.map(s => `
+            <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
+              <div>
+                <div class="font-bold text-white">${s.title} <span class="text-cyan-400 font-mono">(${s.lang})</span></div>
+                <div class="text-[11px] text-slate-400">${s.artist} • YT ID: ${s.yt_id}</div>
+              </div>
+              <button onclick="adminDeleteSong('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold">Delete</button>
+            </div>
           `).join('');
-      } catch (e) {
-        alert('Error loading Supabase admin data: ' + e.message);
+      } catch (e) { alert('Admin load error: ' + e.message); }
+    }
+
+    function renderAdminUsersTable() {
+      const q = (document.getElementById('adm-user-search')?.value || '').trim().toLowerCase();
+      const filtered = adminUsersCache.filter(u => !q || (u.name || '').toLowerCase().includes(q) || (u.contact || '').toLowerCase().includes(q));
+      const tbody = document.getElementById('adm-users-tbody');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-4 px-3 text-slate-500">No matching users found.</td></tr>`;
+        return;
       }
+
+      tbody.innerHTML = filtered.map(u => {
+        const expText = u.pro_expires_at && new Date(u.pro_expires_at).getTime() > Date.now()
+          ? `<span class="text-emerald-400 font-bold">${u.active_plan}</span><div class="text-[10px] text-slate-400">Exp: ${new Date(u.pro_expires_at).toLocaleDateString()}</div>`
+          : `<span class="text-slate-400">Free Plan</span>`;
+        const joined = u.created_at ? new Date(u.created_at).toLocaleDateString() : '—';
+
+        return `
+          <tr class="hover:bg-slate-900/50">
+            <td class="py-3 px-3 font-bold text-white">${u.name}</td>
+            <td class="py-3 px-3 font-mono text-cyan-300">${u.contact}</td>
+            <td class="py-3 px-3 font-mono text-slate-200">${u.best_wpm || 0} WPM <span class="text-slate-500">(${u.songs_completed || 0} songs)</span></td>
+            <td class="py-3 px-3">${expText}</td>
+            <td class="py-3 px-3 text-slate-400">${joined}</td>
+            <td class="py-3 px-3 text-right space-x-1 whitespace-nowrap">
+              <button onclick="adminInspectUser('${u.id}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Details</button>
+              <button onclick="adminGrantPro('${u.id}', 30)" class="px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold">+30d Pro</button>
+              <button onclick="adminRevokePro('${u.id}')" class="px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-semibold">Free</button>
+              <button onclick="adminDeleteUser('${u.id}', '${u.name}')" class="px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold">Del</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function adminInspectUser(userId) {
+      const u = adminUsersCache.find(x => x.id === userId);
+      if (!u) return;
+      const weakStr = u.weak_keys && Object.keys(u.weak_keys).length > 0 ? JSON.stringify(u.weak_keys) : 'None recorded';
+      document.getElementById('user-detail-body').innerHTML = `
+        <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5 font-mono">
+          <div><span class="text-slate-400">User ID:</span> <span class="text-white">${u.id}</span></div>
+          <div><span class="text-slate-400">Name:</span> <span class="text-white font-bold">${u.name}</span></div>
+          <div><span class="text-slate-400">Contact:</span> <span class="text-cyan-300">${u.contact}</span></div>
+          <div><span class="text-slate-400">Best Speed:</span> <span class="text-emerald-400">${u.best_wpm || 0} WPM</span></div>
+          <div><span class="text-slate-400">Songs Completed:</span> <span class="text-white">${u.songs_completed || 0}</span></div>
+          <div><span class="text-slate-400">Active Plan:</span> <span class="text-amber-300">${u.active_plan || 'Free Plan'}</span></div>
+          <div><span class="text-slate-400">Expiry Timestamp:</span> <span class="text-white">${u.pro_expires_at || 'N/A'}</span></div>
+          <div><span class="text-slate-400">Weak Keys Map:</span> <span class="text-rose-300 break-all">${weakStr}</span></div>
+        </div>
+      `;
+      document.getElementById('user-detail-modal').classList.remove('hidden');
+    }
+
+    async function adminGrantPro(userId, days) {
+      const expiry = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
+      await sb.from('users_profile').update({ pro_expires_at: expiry, active_plan: `${days}-Day Admin Pro` }).eq('id', userId);
+      loadAdminDashboardData();
+    }
+
+    async function adminRevokePro(userId) {
+      await sb.from('users_profile').update({ pro_expires_at: null, active_plan: 'Free Plan' }).eq('id', userId);
+      loadAdminDashboardData();
+    }
+
+    async function adminDeleteUser(userId, userName) {
+      if (!confirm(`Permanently delete user "${userName}" from Supabase database?`)) return;
+      await sb.from('users_profile').delete().eq('id', userId);
+      loadAdminDashboardData();
     }
 
     async function adminVerifyPayment(paymentId, contact, planName, days, newStatus) {
@@ -1322,22 +1415,12 @@
         return;
       }
 
-      const formattedLines = rawLines.map((txt, idx) => ({
-        start: 10 + idx * 7,
-        end: 17 + idx * 7,
-        roman: txt.trim(),
-        native: txt.trim(),
-        missing: txt.trim()
-      }));
+      const formattedLines = rawLines.map((txt, idx) => ({ start: 10 + idx * 7, end: 17 + idx * 7, roman: txt.trim(), native: txt.trim(), missing: txt.trim() }));
+      const { error } = await sb.from('songs_catalog').insert({ title, artist, lang, tag: 'NEW CLOUD', target_wpm: targetWpm, yt_id: ytId, lines: formattedLines });
 
-      const { error } = await sb.from('songs_catalog').insert({
-        title, artist, lang, tag: 'NEW CLOUD', target_wpm: targetWpm, yt_id: ytId, lines: formattedLines
-      });
-
-      if (error) {
-        alert('Error publishing song: ' + error.message);
-      } else {
-        alert('Song published live to Supabase Cloud!');
+      if (error) alert('Error: ' + error.message);
+      else {
+        alert('Song published live!');
         document.getElementById('adm-song-title').value = '';
         document.getElementById('adm-song-artist').value = '';
         document.getElementById('adm-song-yt').value = '';
@@ -1347,14 +1430,21 @@
       }
     }
 
+    async function adminDeleteSong(songId) {
+      if (!confirm('Delete this cloud song?')) return;
+      await sb.from('songs_catalog').delete().eq('id', songId);
+      await fetchCloudSongs();
+      loadAdminDashboardData();
+    }
+
     // ==================== LOGIN / OTP ====================
     function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); }
     function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
     function setAuthTab(tab) {
       document.getElementById('form-otp').classList.toggle('hidden', tab !== 'otp');
       document.getElementById('form-email').classList.toggle('hidden', tab !== 'email');
-      document.getElementById('tab-otp').className = `py-1.5 rounded-lg text-xs font-bold ${tab === 'otp' ? 'bg-sky-500 text-slate-950' : 'text-slate-400'}`;
-      document.getElementById('tab-email').className = `py-1.5 rounded-lg text-xs font-bold ${tab === 'email' ? 'bg-sky-500 text-slate-950' : 'text-slate-400'}`;
+      document.getElementById('tab-otp').className = `py-1.5 rounded-lg text-xs font-bold ${tab === 'otp' ? 'bg-cyan-400 text-slate-950' : 'text-slate-400'}`;
+      document.getElementById('tab-email').className = `py-1.5 rounded-lg text-xs font-bold ${tab === 'email' ? 'bg-cyan-400 text-slate-950' : 'text-slate-400'}`;
     }
 
     async function handleOtpFlow() {
@@ -1394,11 +1484,11 @@
       const wpmBadge = document.getElementById('nav-best-wpm');
       if (userState.bestWpm > 0) { wpmBadge.classList.remove('hidden'); wpmBadge.textContent = `${userState.bestWpm} WPM`; }
       authArea.innerHTML = userState.loggedIn
-        ? `<button onclick="openProfileView()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${userState.name.split(' ')[0]}</button>`
-        : `<button onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-sky-500 to-violet-600 text-white">Login / OTP</button>`;
+        ? `<button onclick="openProfileView()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${userState.name.split(' ')[0]}</button>`
+        : `<button onclick="openAuthModal()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Login / OTP</button>`;
     }
 
-    // Boot v2.0 Studio & Fetch Cloud Songs
+    // Initialize
     renderSongCards();
     updateSubscriptionUI();
     updateAuthUI();
