@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="aae120a54a9852c7" />
   <title>songtyping.in — India & World Music Lyrics Typing Studio</title>
   <link rel="canonical" href="https://songtyping.in/" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -74,9 +75,13 @@
           <span id="nav-best-wpm" class="hidden text-[11px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">0 WPM</span>
         </button>
 
+        <button onclick="openSupportModal()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 hover:bg-slate-800 text-emerald-300 border border-emerald-500/30 transition">
+          Support
+        </button>
+
         <div id="auth-area">
           <button onclick="openAuthModal()" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 text-white shadow-lg shadow-indigo-500/25 transition">
-            Login / OTP
+            Login / 4-Digit PIN
           </button>
         </div>
       </div>
@@ -329,7 +334,7 @@
       <div>
         <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-400">Hidden Owner Control Center (Ctrl+Shift+A / 5-Tap Logo)</span>
         <h1 class="text-2xl font-extrabold text-white mt-0.5">Full Admin Control — Users, UPI & Catalog</h1>
-        <p class="text-xs text-slate-400">Inspect full user details, grant/revoke Pro passes, delete users, verify UTRs, and manage songs without touching code.</p>
+        <p class="text-xs text-slate-400">Inspect full user details (including 4-digit PIN), grant/revoke Pro passes, delete users, verify UTRs, and manage songs.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <button onclick="loadAdminDashboardData()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950">Refresh Live Data</button>
@@ -337,7 +342,6 @@
       </div>
     </section>
 
-    <!-- Admin KPI Cards -->
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Total Users</span><div id="adm-total-users" class="text-3xl font-extrabold text-cyan-400 font-mono mt-1">0</div></div>
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Pending UPI UTRs</span><div id="adm-pending-utr" class="text-3xl font-extrabold text-amber-400 font-mono mt-1">0</div></div>
@@ -345,12 +349,11 @@
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Total Songs</span><div id="adm-total-songs" class="text-3xl font-extrabold text-indigo-400 font-mono mt-1">0</div></div>
     </section>
 
-    <!-- Full User Management Table (Search, Inspect Details, Grant Pro, Reset, Delete) -->
     <section class="neo-card rounded-2xl p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-base font-extrabold text-white">Full User Database & Direct Controls</h2>
-          <p class="text-xs text-slate-400">View complete user records, grant Pro passes, or delete accounts directly from Supabase.</p>
+          <p class="text-xs text-slate-400">View complete user records, 4-digit PIN, grant Pro passes, or delete accounts directly from Supabase.</p>
         </div>
         <input
           id="adm-user-search"
@@ -367,9 +370,9 @@
             <tr>
               <th class="py-2.5 px-3">User Name</th>
               <th class="py-2.5 px-3">Phone / Email</th>
+              <th class="py-2.5 px-3">4-Digit PIN</th>
               <th class="py-2.5 px-3">Stats (WPM / Songs)</th>
               <th class="py-2.5 px-3">Subscription & Expiry</th>
-              <th class="py-2.5 px-3">Joined</th>
               <th class="py-2.5 px-3 text-right">Admin Actions</th>
             </tr>
           </thead>
@@ -378,7 +381,6 @@
       </div>
     </section>
 
-    <!-- UPI UTR Verification Queue -->
     <section class="neo-card rounded-2xl p-5 space-y-3">
       <h2 class="text-base font-extrabold text-white">UPI Payment & UTR Verification Queue</h2>
       <div class="overflow-x-auto">
@@ -398,7 +400,6 @@
       </div>
     </section>
 
-    <!-- Publish New Song + Manage Cloud Songs -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div class="lg:col-span-5 neo-card rounded-2xl p-5 space-y-3">
         <h2 class="text-base font-extrabold text-white">Publish New Song to Live Catalog</h2>
@@ -429,7 +430,53 @@
     </section>
   </main>
 
-  <!-- ==================== SECRET ADMIN PIN MODAL (Phone & Desktop Friendly) ==================== -->
+  <!-- ==================== CUSTOMER SUPPORT FOOTER ==================== -->
+  <footer class="border-t border-slate-800/80 bg-[#05070d]/95 mt-8">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div>
+        <span class="font-bold text-white">songtyping<span class="text-cyan-400">.in</span></span> • Rhythm Lyrics Typing Studio
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <span>Customer Support:</span>
+        <a href="tel:+918810915344" class="font-mono text-emerald-300 hover:underline">📞 +91 8810915344</a>
+        <a href="https://wa.me/918810915344" target="_blank" rel="noopener" class="font-mono text-cyan-300 hover:underline">💬 WhatsApp</a>
+        <a href="mailto:singha36161@gmail.com" class="font-mono text-indigo-300 hover:underline">✉️ singha36161@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== CUSTOMER SUPPORT MODAL ==================== -->
+  <div id="support-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="neo-card rounded-2xl max-w-md w-full p-6 space-y-4 relative border border-emerald-500/40">
+      <button onclick="closeSupportModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">24/7 Help Desk</span>
+        <h2 class="text-xl font-extrabold text-white mt-0.5">Customer Support</h2>
+        <p class="text-xs text-slate-400 mt-1">For UPI Pass activation, account help, or song requests, reach out directly:</p>
+      </div>
+      <div class="space-y-2.5 text-xs">
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+          <div>
+            <span class="text-slate-400 block">Phone / WhatsApp Support</span>
+            <span class="text-sm font-mono font-bold text-emerald-300">+91 8810915344</span>
+          </div>
+          <div class="flex gap-1.5">
+            <a href="tel:+918810915344" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold">Call</a>
+            <a href="https://wa.me/918810915344?text=Hello%20songtyping.in%20Support" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold">WhatsApp</a>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+          <div>
+            <span class="text-slate-400 block">Official Support Email</span>
+            <span class="text-sm font-mono font-bold text-cyan-300">singha36161@gmail.com</span>
+          </div>
+          <a href="mailto:singha36161@gmail.com" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 font-bold">Email ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECRET ADMIN PIN MODAL ==================== -->
   <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="neo-card rounded-2xl max-w-sm w-full p-6 space-y-4 relative border border-fuchsia-500/40">
       <button onclick="closeAdminPinModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
@@ -462,7 +509,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODALS: PASSES & UPI + LOGIN ==================== -->
+  <!-- ==================== PASSES & UPI MODAL ==================== -->
   <div id="passes-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="neo-card rounded-2xl max-w-3xl w-full p-6 space-y-5 relative my-auto">
       <button onclick="closePassesModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
@@ -524,37 +571,43 @@
     </div>
   </div>
 
-  <!-- Login / OTP Modal -->
+  <!-- ==================== 4-DIGIT PIN LOGIN / REGISTER MODAL (NO OTP, NO FORGET) ==================== -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="neo-card rounded-2xl max-w-md w-full p-6 space-y-5 relative">
       <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Cloud Account</span>
-        <h2 class="text-xl font-extrabold text-white mt-0.5">Login / Register</h2>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Instant Cloud Login</span>
+        <h2 class="text-xl font-extrabold text-white mt-0.5">Login or Create Account</h2>
+        <p class="text-xs text-slate-400 mt-1">Enter your Name, Mobile/Email, and choose a 4-digit PIN to save your stats.</p>
       </div>
 
-      <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
-        <button onclick="setAuthTab('otp')" id="tab-otp" class="py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950">Mobile OTP (+91)</button>
-        <button onclick="setAuthTab('email')" id="tab-email" class="py-1.5 rounded-lg text-xs font-bold text-slate-400">Name & Email</button>
-      </div>
-
-      <div id="form-otp" class="space-y-3">
-        <input id="otp-name" type="text" placeholder="Your Full Name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-        <div class="flex gap-2">
-          <span class="px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm text-slate-300 font-mono">+91</span>
-          <input id="otp-phone" type="tel" maxlength="10" placeholder="10-digit mobile number" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono" />
+      <div class="space-y-3">
+        <div>
+          <label class="text-[11px] text-slate-400 block mb-1">Full Name</label>
+          <input id="pin-auth-name" type="text" placeholder="e.g. Abhishek Singh" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
         </div>
-        <div id="otp-code-box" class="hidden space-y-2">
-          <span class="text-xs text-emerald-400 block">Demo OTP: <strong id="demo-otp-hint" class="font-mono"></strong></span>
-          <input id="otp-code-input" type="text" maxlength="6" placeholder="Enter 6-digit OTP" class="w-full bg-slate-950 border border-cyan-500/50 rounded-xl px-3.5 py-2 text-center text-lg font-mono text-white" />
-        </div>
-        <button id="otp-action-btn" onclick="handleOtpFlow()" class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Send OTP</button>
-      </div>
 
-      <div id="form-email" class="hidden space-y-3">
-        <input id="email-name" type="text" placeholder="Full Name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-        <input id="email-addr" type="email" placeholder="you@example.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-        <button onclick="handleEmailLogin()" class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Continue</button>
+        <div>
+          <label class="text-[11px] text-slate-400 block mb-1">Mobile Number or Email</label>
+          <input id="pin-auth-contact" type="text" placeholder="e.g. 9876543210 or you@gmail.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-cyan-400" />
+        </div>
+
+        <div>
+          <label class="text-[11px] text-slate-400 block mb-1">Choose 4-Digit PIN (Remember this PIN for future login)</label>
+          <input
+            id="pin-auth-code"
+            type="password"
+            inputmode="numeric"
+            maxlength="4"
+            onkeydown="if(event.key==='Enter') handleFourDigitPinAuth()"
+            placeholder="••••"
+            class="w-full bg-slate-950 border border-cyan-500/50 rounded-xl px-4 py-2.5 text-center text-2xl tracking-[0.5em] font-mono text-white focus:outline-none"
+          />
+        </div>
+
+        <button id="pin-auth-submit-btn" onclick="handleFourDigitPinAuth()" class="w-full py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg">
+          Continue with 4-Digit PIN
+        </button>
       </div>
     </div>
   </div>
@@ -673,7 +726,6 @@
     let totalKeystrokes = 0;
     let correctKeystrokes = 0;
     let streak = 0;
-    let generatedOtp = '';
 
     let selectedPlanAmount = 79;
     let selectedPlanDays = 30;
@@ -683,6 +735,7 @@
       loggedIn: false,
       name: 'Guest Typist',
       contact: '',
+      pin: '',
       bestWpm: 0,
       songsCompleted: 0,
       todayCount: 0,
@@ -708,8 +761,11 @@
       updateAuthUI();
     }
 
-    // ==================== SECRET ADMIN TRIGGERS (Desktop + Mobile) ====================
-    // 1. Desktop Keyboard Shortcut: Ctrl + Shift + A
+    // ==================== SUPPORT MODAL ====================
+    function openSupportModal() { document.getElementById('support-modal').classList.remove('hidden'); }
+    function closeSupportModal() { document.getElementById('support-modal').classList.add('hidden'); }
+
+    // ==================== SECRET ADMIN TRIGGERS ====================
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
@@ -717,7 +773,6 @@
       }
     });
 
-    // 2. Mobile + Desktop: 5 Quick Taps on the Logo
     function handleSecretLogoTap() {
       logoTapCount++;
       clearTimeout(logoTapTimer);
@@ -730,7 +785,6 @@
       switchView('studio');
     }
 
-    // 3. Secret URL Hash: #owner
     if (window.location.hash === '#owner') {
       setTimeout(() => openAdminPinModal(), 300);
     }
@@ -746,9 +800,7 @@
       setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
     }
 
-    function closeAdminPinModal() {
-      document.getElementById('admin-pin-modal').classList.add('hidden');
-    }
+    function closeAdminPinModal() { document.getElementById('admin-pin-modal').classList.add('hidden'); }
 
     function verifyAdminPin() {
       const entered = document.getElementById('admin-pin-input').value.trim();
@@ -762,12 +814,99 @@
       }
     }
 
-    function lockAdminAndExit() {
-      adminUnlocked = false;
-      switchView('studio');
+    function lockAdminAndExit() { adminUnlocked = false; switchView('studio'); }
+
+    // ==================== 4-DIGIT PIN AUTH & CLOUD SYNC ====================
+    function extractPinFromRole(roleStr) {
+      if (!roleStr) return '—';
+      if (roleStr.startsWith('pin:')) return roleStr.split(':')[1] || '—';
+      return '—';
     }
 
-    // ==================== CLOUD SYNC (SUPABASE) ====================
+    async function handleFourDigitPinAuth() {
+      const name = document.getElementById('pin-auth-name').value.trim();
+      const contact = document.getElementById('pin-auth-contact').value.trim().toLowerCase();
+      const pin = document.getElementById('pin-auth-code').value.trim();
+
+      if (!name) { alert('Please enter your Full Name.'); return; }
+      if (!contact || contact.length < 5) { alert('Please enter a valid Mobile Number or Email.'); return; }
+      if (!/^\d{4}$/.test(pin)) { alert('Please enter a 4-digit numeric PIN (e.g. 1234).'); return; }
+
+      const btn = document.getElementById('pin-auth-submit-btn');
+      btn.textContent = 'Syncing...';
+      btn.disabled = true;
+
+      try {
+        const { data: existing, error } = await sb.from('users_profile').select('*').eq('contact', contact).maybeSingle();
+        if (error) throw error;
+
+        if (existing) {
+          const savedPin = extractPinFromRole(existing.role);
+          if (savedPin !== '—' && savedPin !== pin) {
+            alert('Incorrect 4-digit PIN for this Mobile/Email.');
+            btn.textContent = 'Continue with 4-Digit PIN';
+            btn.disabled = false;
+            return;
+          }
+          userState.loggedIn = true;
+          userState.name = existing.name || name;
+          userState.contact = contact;
+          userState.pin = pin;
+          userState.bestWpm = Math.max(userState.bestWpm, existing.best_wpm || 0);
+          userState.songsCompleted = Math.max(userState.songsCompleted, existing.songs_completed || 0);
+          const cloudExp = existing.pro_expires_at ? new Date(existing.pro_expires_at).getTime() : 0;
+          userState.proExpiresAt = Math.max(userState.proExpiresAt || 0, cloudExp);
+          if (userState.proExpiresAt > Date.now() && existing.active_plan) userState.activePlanName = existing.active_plan;
+
+          await sb.from('users_profile').update({
+            name: userState.name,
+            role: `pin:${pin}`,
+            best_wpm: userState.bestWpm,
+            songs_completed: userState.songsCompleted
+          }).eq('contact', contact);
+        } else {
+          userState.loggedIn = true;
+          userState.name = name;
+          userState.contact = contact;
+          userState.pin = pin;
+
+          await sb.from('users_profile').insert({
+            name,
+            contact,
+            role: `pin:${pin}`,
+            best_wpm: userState.bestWpm,
+            songs_completed: userState.songsCompleted,
+            pro_expires_at: userState.proExpiresAt > 0 ? new Date(userState.proExpiresAt).toISOString() : null,
+            active_plan: userState.activePlanName,
+            weak_keys: userState.weakKeys
+          });
+        }
+
+        saveLocalState();
+        closeAuthModal();
+        switchView('profile');
+      } catch (e) {
+        alert('Login error: ' + e.message);
+      } finally {
+        btn.textContent = 'Continue with 4-Digit PIN';
+        btn.disabled = false;
+      }
+    }
+
+    async function syncUserToSupabase() {
+      if (!userState.loggedIn || !userState.contact) return;
+      try {
+        await sb.from('users_profile').update({
+          name: userState.name,
+          best_wpm: userState.bestWpm,
+          songs_completed: userState.songsCompleted,
+          pro_expires_at: userState.proExpiresAt > 0 ? new Date(userState.proExpiresAt).toISOString() : null,
+          active_plan: userState.activePlanName,
+          weak_keys: userState.weakKeys
+        }).eq('contact', userState.contact);
+      } catch (e) { console.warn(e); }
+    }
+
     async function fetchCloudSongs() {
       try {
         const { data, error } = await sb.from('songs_catalog').select('*').order('created_at', { ascending: false });
@@ -787,44 +926,6 @@
           SONGS = [...cloudMapped, ...DEFAULT_SONGS];
           renderSongCards();
         }
-      } catch (e) { console.warn(e); }
-    }
-
-    async function syncUserToSupabase() {
-      if (!userState.loggedIn || !userState.contact) return;
-      try {
-        const { data: existing } = await sb.from('users_profile').select('*').eq('contact', userState.contact).maybeSingle();
-        if (existing) {
-          const mergedBest = Math.max(userState.bestWpm, existing.best_wpm || 0);
-          const mergedSongs = Math.max(userState.songsCompleted, existing.songs_completed || 0);
-          const cloudExpiry = existing.pro_expires_at ? new Date(existing.pro_expires_at).getTime() : 0;
-          const mergedExpiry = Math.max(userState.proExpiresAt || 0, cloudExpiry);
-
-          userState.bestWpm = mergedBest;
-          userState.songsCompleted = mergedSongs;
-          userState.proExpiresAt = mergedExpiry;
-          if (mergedExpiry > Date.now() && existing.active_plan) userState.activePlanName = existing.active_plan;
-
-          await sb.from('users_profile').update({
-            name: userState.name,
-            best_wpm: mergedBest,
-            songs_completed: mergedSongs,
-            pro_expires_at: mergedExpiry > 0 ? new Date(mergedExpiry).toISOString() : null,
-            active_plan: userState.activePlanName,
-            weak_keys: userState.weakKeys
-          }).eq('contact', userState.contact);
-        } else {
-          await sb.from('users_profile').insert({
-            name: userState.name,
-            contact: userState.contact,
-            best_wpm: userState.bestWpm,
-            songs_completed: userState.songsCompleted,
-            pro_expires_at: userState.proExpiresAt > 0 ? new Date(userState.proExpiresAt).toISOString() : null,
-            active_plan: userState.activePlanName,
-            weak_keys: userState.weakKeys
-          });
-        }
-        saveLocalState();
       } catch (e) { console.warn(e); }
     }
 
@@ -1337,15 +1438,15 @@
         const expText = u.pro_expires_at && new Date(u.pro_expires_at).getTime() > Date.now()
           ? `<span class="text-emerald-400 font-bold">${u.active_plan}</span><div class="text-[10px] text-slate-400">Exp: ${new Date(u.pro_expires_at).toLocaleDateString()}</div>`
           : `<span class="text-slate-400">Free Plan</span>`;
-        const joined = u.created_at ? new Date(u.created_at).toLocaleDateString() : '—';
+        const userPin = extractPinFromRole(u.role);
 
         return `
           <tr class="hover:bg-slate-900/50">
             <td class="py-3 px-3 font-bold text-white">${u.name}</td>
             <td class="py-3 px-3 font-mono text-cyan-300">${u.contact}</td>
-            <td class="py-3 px-3 font-mono text-slate-200">${u.best_wpm || 0} WPM <span class="text-slate-500">(${u.songs_completed || 0} songs)</span></td>
+            <td class="py-3 px-3 font-mono text-amber-300 font-bold">${userPin}</td>
+            <td class="py-3 px-3 font-mono text-slate-200">${u.best_wpm || 0} WPM <span class="text-slate-500">(${u.songs_completed || 0})</span></td>
             <td class="py-3 px-3">${expText}</td>
-            <td class="py-3 px-3 text-slate-400">${joined}</td>
             <td class="py-3 px-3 text-right space-x-1 whitespace-nowrap">
               <button onclick="adminInspectUser('${u.id}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Details</button>
               <button onclick="adminGrantPro('${u.id}', 30)" class="px-2 py-1 rounded bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold">+30d Pro</button>
@@ -1366,6 +1467,7 @@
           <div><span class="text-slate-400">User ID:</span> <span class="text-white">${u.id}</span></div>
           <div><span class="text-slate-400">Name:</span> <span class="text-white font-bold">${u.name}</span></div>
           <div><span class="text-slate-400">Contact:</span> <span class="text-cyan-300">${u.contact}</span></div>
+          <div><span class="text-slate-400">4-Digit PIN:</span> <span class="text-amber-300 font-bold">${extractPinFromRole(u.role)}</span></div>
           <div><span class="text-slate-400">Best Speed:</span> <span class="text-emerald-400">${u.best_wpm || 0} WPM</span></div>
           <div><span class="text-slate-400">Songs Completed:</span> <span class="text-white">${u.songs_completed || 0}</span></div>
           <div><span class="text-slate-400">Active Plan:</span> <span class="text-amber-300">${u.active_plan || 'Free Plan'}</span></div>
@@ -1437,46 +1539,9 @@
       loadAdminDashboardData();
     }
 
-    // ==================== LOGIN / OTP ====================
+    // ==================== AUTH MODAL CONTROLS ====================
     function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); }
     function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
-    function setAuthTab(tab) {
-      document.getElementById('form-otp').classList.toggle('hidden', tab !== 'otp');
-      document.getElementById('form-email').classList.toggle('hidden', tab !== 'email');
-      document.getElementById('tab-otp').className = `py-1.5 rounded-lg text-xs font-bold ${tab === 'otp' ? 'bg-cyan-400 text-slate-950' : 'text-slate-400'}`;
-      document.getElementById('tab-email').className = `py-1.5 rounded-lg text-xs font-bold ${tab === 'email' ? 'bg-cyan-400 text-slate-950' : 'text-slate-400'}`;
-    }
-
-    async function handleOtpFlow() {
-      const name = document.getElementById('otp-name').value.trim() || 'Abhishek';
-      const phone = document.getElementById('otp-phone').value.trim();
-      if (!generatedOtp) {
-        if (!/^\d{10}$/.test(phone)) { alert('Enter a valid 10-digit mobile number.'); return; }
-        generatedOtp = String(Math.floor(100000 + Math.random() * 900000));
-        document.getElementById('demo-otp-hint').textContent = generatedOtp;
-        document.getElementById('otp-code-box').classList.remove('hidden');
-        document.getElementById('otp-action-btn').textContent = 'Verify OTP & Sync';
-      } else {
-        if (document.getElementById('otp-code-input').value.trim() !== generatedOtp) { alert('Incorrect OTP.'); return; }
-        userState.loggedIn = true; userState.name = name; userState.contact = `+91 ${phone}`; generatedOtp = '';
-        await syncUserToSupabase();
-        saveLocalState();
-        closeAuthModal();
-        switchView('profile');
-      }
-    }
-
-    async function handleEmailLogin() {
-      const name = document.getElementById('email-name').value.trim();
-      const email = document.getElementById('email-addr').value.trim();
-      if (!name || !email.includes('@')) { alert('Enter valid name and email.'); return; }
-      userState.loggedIn = true; userState.name = name; userState.contact = email;
-      await syncUserToSupabase();
-      saveLocalState();
-      closeAuthModal();
-      switchView('profile');
-    }
-
     function logoutUser() { userState.loggedIn = false; saveLocalState(); switchView('studio'); }
 
     function updateAuthUI() {
@@ -1485,7 +1550,7 @@
       if (userState.bestWpm > 0) { wpmBadge.classList.remove('hidden'); wpmBadge.textContent = `${userState.bestWpm} WPM`; }
       authArea.innerHTML = userState.loggedIn
         ? `<button onclick="openProfileView()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${userState.name.split(' ')[0]}</button>`
-        : `<button onclick="openAuthModal()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Login / OTP</button>`;
+        : `<button onclick="openAuthModal()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Login / PIN</button>`;
     }
 
     // Initialize
