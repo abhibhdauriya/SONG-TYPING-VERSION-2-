@@ -45,7 +45,6 @@
   <!-- Sleek Navbar (Zero Visible Admin Button) -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#05070d]/90 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Brand Logo (5-Tap Secret Trigger for Mobile + Laptop) -->
       <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleSecretLogoTap()">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-indigo-500/25">
           ♪
@@ -59,18 +58,25 @@
         </div>
       </div>
 
-      <!-- Public Navigation -->
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="switchView('studio')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition">
+        <button onclick="switchView('studio')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition">
           Studio
         </button>
 
-        <button onclick="openPassesModal()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5">
+        <button onclick="switchView('learn')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">
+          Learn
+        </button>
+
+        <button onclick="switchView('leaderboard')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition">
+          Leaderboard
+        </button>
+
+        <button onclick="openPassesModal()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5">
           <span>Passes</span>
           <span id="nav-timer-pill" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300"></span>
         </button>
 
-        <button onclick="openProfileView()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition flex items-center gap-1.5">
+        <button onclick="openProfileView()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition flex items-center gap-1.5">
           <span>My Stats</span>
           <span id="nav-best-wpm" class="hidden text-[11px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">0 WPM</span>
         </button>
@@ -80,8 +86,8 @@
         </button>
 
         <div id="auth-area">
-          <button onclick="openAuthModal()" class="px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 text-white shadow-lg shadow-indigo-500/25 transition">
-            Login / 4-Digit PIN
+          <button onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 text-white shadow-lg shadow-indigo-500/25 transition">
+            Login / PIN
           </button>
         </div>
       </div>
@@ -91,18 +97,17 @@
   <!-- ==================== VIEW 1: TYPING STUDIO ==================== -->
   <main id="view-studio" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
 
-    <!-- Free Tier Quota Strip -->
     <div id="free-quota-bar" class="neo-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-amber-500/25">
-      <div class="flex items-center gap-2.5 text-xs">
+      <div class="flex flex-wrap items-center gap-2.5 text-xs">
         <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-bold">FREE ACCESS</span>
         <span class="text-slate-300">Daily Full Songs Remaining: <strong id="free-songs-left" class="text-white font-mono">2 / 2</strong></span>
+        <button onclick="openReferModal()" class="text-cyan-300 hover:underline font-semibold">• Refer 3 Friends = Free 7-Day Pro 🎁</button>
       </div>
       <button onclick="openPassesModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 hover:opacity-95 transition">
         Go Unlimited from ₹29 (UPI) →
       </button>
     </div>
 
-    <!-- Search & Multi-Filter Bar -->
     <section class="neo-card rounded-2xl p-4 space-y-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="relative flex-1">
@@ -118,12 +123,15 @@
           </button>
         </div>
 
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="speed-filters">
+        <div class="flex flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar" id="speed-filters">
           <span class="text-[11px] font-semibold text-slate-400 mr-1 shrink-0">Speed:</span>
           <button onclick="filterSpeed('all')" data-speed="all" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white shrink-0">All</button>
           <button onclick="filterSpeed('beginner')" data-speed="beginner" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 shrink-0">&lt;40 WPM</button>
           <button onclick="filterSpeed('intermediate')" data-speed="intermediate" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 shrink-0">40–55</button>
           <button onclick="filterSpeed('pro')" data-speed="pro" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 shrink-0">55+ Pro</button>
+          <button onclick="openSubmitSongModal()" class="ml-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 shrink-0">
+            + Add Song Link
+          </button>
         </div>
       </div>
 
@@ -144,11 +152,11 @@
       <div id="song-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-52 overflow-y-auto pr-1"></div>
     </section>
 
-    <!-- YouTube Player + Controls -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div class="lg:col-span-5 neo-card rounded-2xl p-3 flex flex-col justify-between">
-        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+        <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center">
           <div id="yt-player-mount" class="w-full h-full"></div>
+          <div id="alt-media-mount" class="hidden w-full h-full flex-col items-center justify-center p-4 text-center space-y-3 bg-gradient-to-br from-slate-900 to-indigo-950/60"></div>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5 px-1 text-xs text-slate-400">
           <div class="flex items-center gap-2">
@@ -157,7 +165,7 @@
             <button onclick="seekToCurrentVerse()" class="text-slate-300 hover:text-cyan-300 underline">Sync to Line</button>
           </div>
           <a id="yt-external-link" href="https://www.youtube.com/watch?v=BddP6PYo2gs" target="_blank" rel="noopener" class="text-cyan-400 hover:underline font-medium">
-            YouTube ↗
+            Open Media ↗
           </a>
         </div>
       </div>
@@ -203,7 +211,6 @@
       </div>
     </section>
 
-    <!-- Live Typing Arena -->
     <section class="neo-card rounded-2xl p-5 sm:p-6 space-y-4 border border-indigo-500/30">
       <div class="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-slate-800/80">
         <div class="flex items-center gap-2">
@@ -267,24 +274,122 @@
       </div>
     </section>
 
-    <!-- Result Banner -->
-    <section id="result-banner" class="hidden neo-card rounded-2xl p-6 border border-emerald-500/40 bg-emerald-950/10">
+    <section id="result-banner" class="hidden neo-card rounded-2xl p-6 border border-emerald-500/40 bg-emerald-950/15">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Track Completed!</span>
           <h2 id="res-title" class="text-2xl font-extrabold text-white mt-0.5">Great Run!</h2>
           <p id="res-summary" class="text-sm text-slate-300 mt-1"></p>
         </div>
-        <div class="flex flex-wrap gap-2.5">
-          <button onclick="shareScoreCard()" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950">Share Score</button>
-          <button onclick="restartSong()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">Play Again</button>
-          <button onclick="openProfileView()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 hover:bg-cyan-300 text-slate-950">My Stats</button>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="shareResultWhatsApp()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950">WhatsApp Share</button>
+          <button onclick="shareResultFacebook()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white">Facebook Share</button>
+          <button onclick="shareScoreCard()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700">Copy Score</button>
+          <button onclick="restartSong()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">Play Again</button>
+          <button onclick="switchView('leaderboard')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950">Leaderboard</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== VIEW 2: USER PROFILE & PROGRESS ==================== -->
+  <!-- ==================== VIEW 2: TYPING MASTER LEARN ACADEMY ==================== -->
+  <main id="view-learn" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <section class="neo-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border border-cyan-500/30">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Touch Typing Academy (Typing Master Mode)</span>
+        <h1 class="text-2xl font-extrabold text-white mt-0.5">Learn Fast Touch Typing Step-by-Step</h1>
+        <p class="text-xs text-slate-400 mt-1">Follow the highlighted key and finger guide below without looking at your physical keyboard.</p>
+      </div>
+      <div class="flex items-center gap-3 font-mono">
+        <div class="bg-slate-950 border border-slate-800 px-3.5 py-2 rounded-xl text-center">
+          <span class="text-[10px] text-slate-400 block">LESSON WPM</span>
+          <span id="learn-wpm" class="text-lg font-extrabold text-cyan-400">0</span>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 px-3.5 py-2 rounded-xl text-center">
+          <span class="text-[10px] text-slate-400 block">ACCURACY</span>
+          <span id="learn-acc" class="text-lg font-extrabold text-emerald-400">100%</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="learn-lesson-cards"></section>
+
+    <section class="neo-card rounded-2xl p-6 space-y-5 border border-indigo-500/30">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="learn-lesson-title" class="text-lg font-extrabold text-white">Lesson 1: Home Row Foundation (ASDF JKL;)</h2>
+          <p id="learn-finger-hint" class="text-xs font-semibold text-amber-300 mt-0.5">Next Finger: Left Pinky → Key "A"</p>
+        </div>
+        <button onclick="resetLearnLesson()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">Reset Lesson</button>
+      </div>
+
+      <div onclick="document.getElementById('learn-input').focus()" class="rounded-2xl bg-slate-950 border border-slate-800 p-5 cursor-text">
+        <div id="learn-target-display" class="text-xl sm:text-3xl font-mono font-bold tracking-wider leading-relaxed break-words"></div>
+      </div>
+
+      <input
+        id="learn-input"
+        type="text"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        oninput="handleLearnInput()"
+        placeholder="Type the lesson characters shown above..."
+        class="w-full bg-slate-950 border-2 border-cyan-500/50 focus:border-cyan-400 rounded-xl px-4 py-3 text-lg font-mono text-white focus:outline-none"
+      />
+
+      <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 sm:p-4 space-y-2 select-none overflow-x-auto">
+        <div id="virtual-keyboard" class="min-w-[540px] space-y-1.5"></div>
+        <div class="flex flex-wrap justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800/70">
+          <span>Left Hand: Pinky (Q A Z) • Ring (W S X) • Middle (E D C) • Index (R T F G V B)</span>
+          <span>Right Hand: Index (Y U H J N M) • Middle (I K ,) • Ring (O L .) • Pinky (P ;)</span>
+        </div>
+      </div>
+
+      <div id="learn-complete-box" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-emerald-200 font-bold" id="learn-complete-text">Lesson Completed!</div>
+        <div class="flex gap-2">
+          <button onclick="shareLearnWhatsApp()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950">Share on WhatsApp</button>
+          <button onclick="nextLearnLesson()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-cyan-400 text-slate-950">Next Lesson →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 3: GLOBAL LIVE LEADERBOARD ==================== -->
+  <main id="view-leaderboard" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <section class="neo-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border border-amber-500/35">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Live Global Rankings</span>
+        <h1 class="text-2xl font-extrabold text-white mt-0.5">Top Speed Typists on songtyping.in</h1>
+        <p class="text-xs text-slate-400 mt-1">Complete any song in Studio to climb the leaderboard and share your rank!</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="loadLeaderboardData()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300">Refresh</button>
+        <button onclick="switchView('studio')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Beat the Record →</button>
+      </div>
+    </section>
+
+    <section class="neo-card rounded-2xl p-5 overflow-x-auto">
+      <table class="w-full text-left text-xs sm:text-sm">
+        <thead class="border-b border-slate-800 text-slate-400">
+          <tr>
+            <th class="py-3 px-3">Rank</th>
+            <th class="py-3 px-3">Typist Name</th>
+            <th class="py-3 px-3">Best Speed</th>
+            <th class="py-3 px-3">Tracks Completed</th>
+            <th class="py-3 px-3">Plan Badge</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-tbody" class="divide-y divide-slate-800/70">
+          <tr><td colspan="5" class="py-6 text-center text-slate-500">Loading live rankings...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 4: USER PROFILE & PROGRESS ==================== -->
   <main id="view-profile" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
     <section class="neo-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
@@ -299,6 +404,7 @@
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="openReferModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/20 border border-cyan-500/40 text-cyan-300">Refer & Earn 🎁</button>
         <button onclick="openPassesModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">Buy / Extend Pass</button>
         <button onclick="switchView('studio')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">← Studio</button>
         <button id="prof-logout-btn" onclick="logoutUser()" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">Logout</button>
@@ -309,7 +415,7 @@
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Personal Best</span><div id="prof-best-wpm" class="text-3xl font-extrabold text-cyan-400 font-mono mt-1">0 WPM</div></div>
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Average Accuracy</span><div id="prof-avg-acc" class="text-3xl font-extrabold text-emerald-400 font-mono mt-1">100%</div></div>
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Tracks Completed</span><div id="prof-songs-count" class="text-3xl font-extrabold text-indigo-400 font-mono mt-1">0</div></div>
-      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Pass Status</span><div id="prof-time-card" class="text-2xl font-extrabold text-amber-400 font-mono mt-1">Free Tier</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Referrals Earned</span><div id="prof-ref-count" class="text-2xl font-extrabold text-amber-400 font-mono mt-1">0 / 3</div></div>
     </section>
 
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -328,13 +434,13 @@
     </section>
   </main>
 
-  <!-- ==================== VIEW 3: HIDDEN FULL-CONTROL ADMIN PANEL ==================== -->
+  <!-- ==================== VIEW 5: HIDDEN FULL-CONTROL ADMIN PANEL ==================== -->
   <main id="view-admin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
     <section class="neo-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border border-fuchsia-500/40">
       <div>
         <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-400">Hidden Owner Control Center (Ctrl+Shift+A / 5-Tap Logo)</span>
-        <h1 class="text-2xl font-extrabold text-white mt-0.5">Full Admin Control — Users, UPI & Catalog</h1>
-        <p class="text-xs text-slate-400">Inspect full user details (including 4-digit PIN), grant/revoke Pro passes, delete users, verify UTRs, and manage songs.</p>
+        <h1 class="text-2xl font-extrabold text-white mt-0.5">Full Admin Control — Users, Songs & UPI</h1>
+        <p class="text-xs text-slate-400">Approve/Reject user song links (YouTube/Insta/Audio), inspect users, grant Pro passes, and verify UTRs.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <button onclick="loadAdminDashboardData()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950">Refresh Live Data</button>
@@ -344,16 +450,29 @@
 
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Total Users</span><div id="adm-total-users" class="text-3xl font-extrabold text-cyan-400 font-mono mt-1">0</div></div>
-      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Pending UPI UTRs</span><div id="adm-pending-utr" class="text-3xl font-extrabold text-amber-400 font-mono mt-1">0</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Pending Song Requests</span><div id="adm-pending-songs-count" class="text-3xl font-extrabold text-amber-400 font-mono mt-1">0</div></div>
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Approved Revenue</span><div id="adm-total-rev" class="text-3xl font-extrabold text-emerald-400 font-mono mt-1">₹0</div></div>
-      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Total Songs</span><div id="adm-total-songs" class="text-3xl font-extrabold text-indigo-400 font-mono mt-1">0</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Live Approved Songs</span><div id="adm-total-songs" class="text-3xl font-extrabold text-indigo-400 font-mono mt-1">0</div></div>
+    </section>
+
+    <section class="neo-card rounded-2xl p-5 space-y-4 border border-amber-500/35">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-extrabold text-amber-300">Pending User Song Link Requests (YouTube / Instagram Reel / Audio)</h2>
+          <p class="text-xs text-slate-400">Open the submitted link, paste clean typing lyrics (1 line per row), and click Approve & Publish or Reject.</p>
+        </div>
+        <button onclick="loadAdminDashboardData()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-cyan-300">Refresh Requests</button>
+      </div>
+      <div id="adm-pending-songs-list" class="space-y-3">
+        <p class="text-xs text-slate-500">No pending song link requests.</p>
+      </div>
     </section>
 
     <section class="neo-card rounded-2xl p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-base font-extrabold text-white">Full User Database & Direct Controls</h2>
-          <p class="text-xs text-slate-400">View complete user records, 4-digit PIN, grant Pro passes, or delete accounts directly from Supabase.</p>
+          <p class="text-xs text-slate-400">View complete user records, 4-digit PIN, referrals, grant Pro passes, or delete accounts.</p>
         </div>
         <input
           id="adm-user-search"
@@ -371,7 +490,7 @@
               <th class="py-2.5 px-3">User Name</th>
               <th class="py-2.5 px-3">Phone / Email</th>
               <th class="py-2.5 px-3">4-Digit PIN</th>
-              <th class="py-2.5 px-3">Stats (WPM / Songs)</th>
+              <th class="py-2.5 px-3">Stats (WPM / Refs)</th>
               <th class="py-2.5 px-3">Subscription & Expiry</th>
               <th class="py-2.5 px-3 text-right">Admin Actions</th>
             </tr>
@@ -402,7 +521,7 @@
 
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div class="lg:col-span-5 neo-card rounded-2xl p-5 space-y-3">
-        <h2 class="text-base font-extrabold text-white">Publish New Song to Live Catalog</h2>
+        <h2 class="text-base font-extrabold text-white">Publish New Song Directly</h2>
         <input id="adm-song-title" type="text" placeholder="Song Title (e.g. Apna Bana Le)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
         <input id="adm-song-artist" type="text" placeholder="Artist (e.g. Arijit Singh)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
         <div class="grid grid-cols-3 gap-2">
@@ -415,7 +534,7 @@
             <option value="Korean">Korean</option>
           </select>
           <input id="adm-song-wpm" type="number" value="45" placeholder="Target WPM" class="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white" />
-          <input id="adm-song-yt" type="text" placeholder="YouTube 11-char ID" class="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white" />
+          <input id="adm-song-yt" type="text" placeholder="YT ID / Audio URL" class="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white" />
         </div>
         <textarea id="adm-song-lyrics" rows="4" placeholder="Paste 3 to 4 lines of lyrics (one line per row)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-white"></textarea>
         <button onclick="adminAddSong()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
@@ -424,26 +543,85 @@
       </div>
 
       <div class="lg:col-span-7 neo-card rounded-2xl p-5 space-y-3">
-        <h2 class="text-base font-extrabold text-white">Cloud Published Songs (Delete Anytime)</h2>
+        <h2 class="text-base font-extrabold text-white">Live Cloud Songs (Delete Anytime)</h2>
         <div id="adm-cloud-songs-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== CUSTOMER SUPPORT FOOTER ==================== -->
+  <!-- ==================== CUSTOMER SUPPORT & SOCIAL FOOTER ==================== -->
   <footer class="border-t border-slate-800/80 bg-[#05070d]/95 mt-8">
     <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-      <div>
-        <span class="font-bold text-white">songtyping<span class="text-cyan-400">.in</span></span> • Rhythm Lyrics Typing Studio
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="font-bold text-white">songtyping<span class="text-cyan-400">.in</span></span>
+        <button onclick="shareSiteWhatsApp()" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">Share on WhatsApp</button>
+        <button onclick="shareSiteFacebook()" class="px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-300 border border-blue-500/30 font-semibold">Share on Facebook</button>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <span>Customer Support:</span>
+        <span>Support:</span>
         <a href="tel:+918810915344" class="font-mono text-emerald-300 hover:underline">📞 +91 8810915344</a>
         <a href="https://wa.me/918810915344" target="_blank" rel="noopener" class="font-mono text-cyan-300 hover:underline">💬 WhatsApp</a>
         <a href="mailto:singha36161@gmail.com" class="font-mono text-indigo-300 hover:underline">✉️ singha36161@gmail.com</a>
       </div>
     </div>
   </footer>
+
+  <!-- ==================== MODAL: USER SUBMIT SONG LINK ==================== -->
+  <div id="submit-song-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="neo-card rounded-2xl max-w-md w-full p-6 space-y-4 relative border border-emerald-500/40">
+      <button onclick="closeSubmitSongModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Community Song Request</span>
+        <h2 class="text-xl font-extrabold text-white mt-0.5">Submit Song Link</h2>
+        <p class="text-xs text-slate-400 mt-1">Paste a YouTube video, Instagram Reel, or direct MP3 audio link. Admin will review & publish it live!</p>
+      </div>
+      <div class="space-y-3 text-xs">
+        <input id="usr-sub-title" type="text" placeholder="Song Name & Singer (e.g. Bairan - Trending Reel)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-400" />
+        <select id="usr-sub-lang" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white">
+          <option value="Hindi">Hindi</option>
+          <option value="Punjabi">Punjabi</option>
+          <option value="Haryanvi">Haryanvi</option>
+          <option value="English">English</option>
+          <option value="Korean">Korean</option>
+          <option value="Marathi">Marathi</option>
+          <option value="Bengali">Bengali</option>
+        </select>
+        <input id="usr-sub-url" type="url" placeholder="Paste YouTube, Instagram Reel, or Audio Link..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-400" />
+        <button id="usr-sub-btn" onclick="submitUserSongLink()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-500 text-slate-950">
+          Submit Link for Admin Approval
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: REFER & EARN ==================== -->
+  <div id="refer-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="neo-card rounded-2xl max-w-md w-full p-6 space-y-4 relative border border-cyan-500/40">
+      <button onclick="document.getElementById('refer-modal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-widest text-cyan-400">Refer & Earn Pro Pass</span>
+        <h2 class="text-xl font-extrabold text-white mt-0.5">Invite 3 Friends → Get 7-Day Pro Free!</h2>
+        <p class="text-xs text-slate-400 mt-1">Share your personal invite link on WhatsApp or Facebook. Every 3 friends who sign up unlock 7 days of Unlimited Pro access automatically.</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+        <div class="flex justify-between text-xs">
+          <span class="text-slate-400">Your Referral Progress:</span>
+          <span id="refer-modal-count" class="font-mono font-bold text-amber-300">0 / 3 Friends Joined</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
+          <div id="refer-modal-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-emerald-400"></div>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <input id="refer-link-box" type="text" readonly class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono text-cyan-300" />
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="copyReferralLink()" class="py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">Copy Link</button>
+          <button onclick="shareReferralWhatsApp()" class="py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950">WhatsApp</button>
+          <button onclick="shareReferralFacebook()" class="py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Facebook</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== CUSTOMER SUPPORT MODAL ==================== -->
   <div id="support-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
@@ -513,9 +691,12 @@
   <div id="passes-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="neo-card rounded-2xl max-w-3xl w-full p-6 space-y-5 relative my-auto">
       <button onclick="closePassesModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
-      <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Zero-Subscription One-Time Passes</span>
-        <h2 class="text-2xl font-extrabold text-white mt-0.5">Unlock Unlimited Songs & Ad-Free Studio</h2>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Zero-Subscription One-Time Passes</span>
+          <h2 class="text-2xl font-extrabold text-white mt-0.5">Unlock Unlimited Songs & Ad-Free Studio</h2>
+        </div>
+        <button onclick="closePassesModal(); openReferModal();" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Or Get Free via Refer & Earn 🎁</button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -571,14 +752,14 @@
     </div>
   </div>
 
-  <!-- ==================== 4-DIGIT PIN LOGIN / REGISTER MODAL (NO OTP, NO FORGET) ==================== -->
+  <!-- ==================== 4-DIGIT PIN LOGIN / REGISTER MODAL ==================== -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="neo-card rounded-2xl max-w-md w-full p-6 space-y-5 relative">
       <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
       <div>
         <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Instant Cloud Login</span>
         <h2 class="text-xl font-extrabold text-white mt-0.5">Login or Create Account</h2>
-        <p class="text-xs text-slate-400 mt-1">Enter your Name, Mobile/Email, and choose a 4-digit PIN to save your stats.</p>
+        <p class="text-xs text-slate-400 mt-1">Enter your Name, Mobile/Email, and choose a 4-digit PIN to save your stats & referrals.</p>
       </div>
 
       <div class="space-y-3">
@@ -614,11 +795,14 @@
 
   <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    // ==================== SUPABASE CONFIG ====================
     const SUPABASE_URL = 'https://yvtzzrcdqjgpcvgmxkzj.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl2dHp6cmNkcWpncGN2Z214a3pqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MTIzNTIsImV4cCI6MjExMjI4ODM1Mn0.4zI51VJCnfQ0xvphHkB6QAvcNPWJnG9bNY2mMiFW5QY';
     const ADMIN_PIN = '881091';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const incomingRefCode = (urlParams.get('ref') || '').trim().toUpperCase();
+    if (incomingRefCode) localStorage.setItem('songtyping_incoming_ref', incomingRefCode);
 
     const DEFAULT_SONGS = [
       {
@@ -628,6 +812,7 @@
         lang: 'Hindi',
         tag: 'SUPERHIT',
         targetWpm: 42,
+        mediaType: 'youtube',
         ytId: 'BddP6PYo2gs',
         nativeKeys: ['क', 'स', 'र', 'य', 'ा', 'ि', 'ी', 'े', 'ै', 'ो', 'ं', 'ह', 'प'],
         lines: [
@@ -644,6 +829,7 @@
         lang: 'Punjabi',
         tag: 'VIRAL REEL',
         targetWpm: 58,
+        mediaType: 'youtube',
         ytId: 'LK7-_dgAVQE',
         nativeKeys: ['ਤ', 'ੌ', 'ਬ', 'ਾ', 'ਹ', 'ੁ', 'ਸ', 'ਨ', 'ਿ', 'ਕ', 'ਲ', 'ਗ', 'ਈ'],
         lines: [
@@ -660,6 +846,7 @@
         lang: 'Hindi',
         tag: 'BEGINNER',
         targetWpm: 36,
+        mediaType: 'youtube',
         ytId: 'gJLVT_THnog',
         nativeKeys: ['द', 'ख', 'ो', 'ह', 'ु', 'स', 'न', 'क', 'ा', 'ि', 'े', 'म', 'ल'],
         lines: [
@@ -676,6 +863,7 @@
         lang: 'Korean',
         tag: 'GLOBAL VIRAL',
         targetWpm: 62,
+        mediaType: 'youtube',
         ytId: 'ekr2nIex040',
         nativeKeys: ['아', '파', '트', '채', '영', '이', '가', '좋', '아', '하', '는'],
         lines: [
@@ -692,6 +880,7 @@
         lang: 'English',
         tag: 'PRO SPEED',
         targetWpm: 65,
+        mediaType: 'youtube',
         ytId: '4NRXx6U8ABQ',
         nativeKeys: [],
         lines: [
@@ -705,6 +894,7 @@
 
     let SONGS = [...DEFAULT_SONGS];
     let cloudSongsCache = [];
+    let pendingSongsCache = [];
     let adminUsersCache = [];
     let adminUnlocked = false;
     let logoTapCount = 0;
@@ -726,6 +916,7 @@
     let totalKeystrokes = 0;
     let correctKeystrokes = 0;
     let streak = 0;
+    let lastCompletedResult = { song: '', wpm: 0, acc: 100 };
 
     let selectedPlanAmount = 79;
     let selectedPlanDays = 30;
@@ -736,6 +927,8 @@
       name: 'Guest Typist',
       contact: '',
       pin: '',
+      referralCode: '',
+      referralCount: 0,
       bestWpm: 0,
       songsCompleted: 0,
       todayCount: 0,
@@ -761,11 +954,120 @@
       updateAuthUI();
     }
 
-    // ==================== SUPPORT MODAL ====================
+    function shareResultWhatsApp() {
+      const text = `🎵 I just typed "${lastCompletedResult.song}" at ${lastCompletedResult.wpm} WPM (${lastCompletedResult.acc}% Accuracy) on songtyping.in! Can you beat my speed? Play free here: https://songtyping.in/`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    function shareResultFacebook() {
+      const shareUrl = `https://songtyping.in/`;
+      const quote = `I typed "${lastCompletedResult.song}" at ${lastCompletedResult.wpm} WPM (${lastCompletedResult.acc}% Accuracy) on songtyping.in!`;
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(quote)}`, '_blank', 'noopener');
+    }
+
+    function shareSiteWhatsApp() {
+      const text = `🎶 Type along to your favorite Bollywood, Punjabi & Global hits on songtyping.in! Test your typing speed free: https://songtyping.in/`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    function shareSiteFacebook() {
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://songtyping.in/')}`, '_blank', 'noopener');
+    }
+
+    function shareScoreCard() {
+      copyTextValue(`I typed "${lastCompletedResult.song}" at ${lastCompletedResult.wpm} WPM (${lastCompletedResult.acc}% Accuracy) on songtyping.in!`, 'Score Text');
+    }
+
+    function getMyReferralLink() {
+      const code = userState.referralCode || (userState.contact ? userState.contact.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase() : 'SONGS1');
+      return `https://songtyping.in/?ref=${code}`;
+    }
+
+    function openReferModal() {
+      if (!userState.loggedIn) { openAuthModal(); return; }
+      const count = userState.referralCount || 0;
+      const mod = count % 3;
+      document.getElementById('refer-modal-count').textContent = `${count} Friends Joined (${mod}/3 toward next 7-Day Pro Pass)`;
+      document.getElementById('refer-modal-bar').style.width = `${Math.min(100, (mod / 3) * 100)}%`;
+      document.getElementById('refer-link-box').value = getMyReferralLink();
+      document.getElementById('refer-modal').classList.remove('hidden');
+    }
+
+    function copyReferralLink() { copyTextValue(getMyReferralLink(), 'Referral Link'); }
+
+    function shareReferralWhatsApp() {
+      const text = `🎵 Join me on songtyping.in — type along to viral Bollywood, Punjabi & English songs! Sign up free with my invite link: ${getMyReferralLink()}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    function shareReferralFacebook() {
+      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getMyReferralLink())}`, '_blank', 'noopener');
+    }
+
+    function openSubmitSongModal() { document.getElementById('submit-song-modal').classList.remove('hidden'); }
+    function closeSubmitSongModal() { document.getElementById('submit-song-modal').classList.add('hidden'); }
+
+    function detectMediaType(url) {
+      const u = url.toLowerCase();
+      if (u.includes('youtube.com') || u.includes('youtu.be')) return 'youtube';
+      if (u.includes('instagram.com')) return 'instagram';
+      return 'audio';
+    }
+
+    function extractYouTubeIdFromUrl(url) {
+      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    async function submitUserSongLink() {
+      const title = document.getElementById('usr-sub-title').value.trim();
+      const lang = document.getElementById('usr-sub-lang').value;
+      const mediaUrl = document.getElementById('usr-sub-url').value.trim();
+
+      if (!title || !mediaUrl) {
+        alert('Please enter Song Name and a valid YouTube, Instagram Reel, or Audio link.');
+        return;
+      }
+
+      const btn = document.getElementById('usr-sub-btn');
+      btn.disabled = true;
+      btn.textContent = 'Submitting...';
+
+      const mediaType = detectMediaType(mediaUrl);
+      const ytId = mediaType === 'youtube' ? (extractYouTubeIdFromUrl(mediaUrl) || 'BddP6PYo2gs') : 'AUDIO_LINK';
+
+      try {
+        const { error } = await sb.from('songs_catalog').insert({
+          title,
+          artist: userState.loggedIn ? `Submitted by ${userState.name}` : 'Community Request',
+          lang,
+          tag: mediaType.toUpperCase(),
+          target_wpm: 45,
+          yt_id: ytId,
+          media_url: mediaUrl,
+          media_type: mediaType,
+          status: 'pending',
+          submitted_by: userState.loggedIn ? `${userState.name} (${userState.contact})` : 'Guest User',
+          lines: []
+        });
+
+        if (error) throw error;
+
+        alert('Song link submitted! Admin will review & publish it soon.');
+        document.getElementById('usr-sub-title').value = '';
+        document.getElementById('usr-sub-url').value = '';
+        closeSubmitSongModal();
+      } catch (e) {
+        alert('Submission error: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Link for Admin Approval';
+      }
+    }
+
     function openSupportModal() { document.getElementById('support-modal').classList.remove('hidden'); }
     function closeSupportModal() { document.getElementById('support-modal').classList.add('hidden'); }
 
-    // ==================== SECRET ADMIN TRIGGERS ====================
     document.addEventListener('keydown', (e) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
@@ -816,7 +1118,6 @@
 
     function lockAdminAndExit() { adminUnlocked = false; switchView('studio'); }
 
-    // ==================== 4-DIGIT PIN AUTH & CLOUD SYNC ====================
     function extractPinFromRole(roleStr) {
       if (!roleStr) return '—';
       if (roleStr.startsWith('pin:')) return roleStr.split(':')[1] || '—';
@@ -852,6 +1153,8 @@
           userState.name = existing.name || name;
           userState.contact = contact;
           userState.pin = pin;
+          userState.referralCode = existing.referral_code || Math.random().toString(36).substring(2, 8).toUpperCase();
+          userState.referralCount = existing.referral_count || 0;
           userState.bestWpm = Math.max(userState.bestWpm, existing.best_wpm || 0);
           userState.songsCompleted = Math.max(userState.songsCompleted, existing.songs_completed || 0);
           const cloudExp = existing.pro_expires_at ? new Date(existing.pro_expires_at).getTime() : 0;
@@ -861,25 +1164,49 @@
           await sb.from('users_profile').update({
             name: userState.name,
             role: `pin:${pin}`,
+            referral_code: userState.referralCode,
             best_wpm: userState.bestWpm,
             songs_completed: userState.songsCompleted
           }).eq('contact', contact);
         } else {
+          const newRefCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+          const refBy = localStorage.getItem('songtyping_incoming_ref') || null;
+
           userState.loggedIn = true;
           userState.name = name;
           userState.contact = contact;
           userState.pin = pin;
+          userState.referralCode = newRefCode;
+          userState.referralCount = 0;
 
           await sb.from('users_profile').insert({
             name,
             contact,
             role: `pin:${pin}`,
+            referral_code: newRefCode,
+            referred_by: refBy,
+            referral_count: 0,
             best_wpm: userState.bestWpm,
             songs_completed: userState.songsCompleted,
             pro_expires_at: userState.proExpiresAt > 0 ? new Date(userState.proExpiresAt).toISOString() : null,
             active_plan: userState.activePlanName,
             weak_keys: userState.weakKeys
           });
+
+          if (refBy && refBy !== newRefCode) {
+            const { data: referrer } = await sb.from('users_profile').select('*').eq('referral_code', refBy).maybeSingle();
+            if (referrer) {
+              const updatedCount = (referrer.referral_count || 0) + 1;
+              let updatePayload = { referral_count: updatedCount };
+              if (updatedCount % 3 === 0) {
+                const currentExp = referrer.pro_expires_at ? Math.max(new Date(referrer.pro_expires_at).getTime(), Date.now()) : Date.now();
+                updatePayload.pro_expires_at = new Date(currentExp + 7 * 24 * 60 * 60 * 1000).toISOString();
+                updatePayload.active_plan = '7-Day Referral Reward Pro';
+              }
+              await sb.from('users_profile').update(updatePayload).eq('id', referrer.id);
+            }
+            localStorage.removeItem('songtyping_incoming_ref');
+          }
         }
 
         saveLocalState();
@@ -912,13 +1239,16 @@
         const { data, error } = await sb.from('songs_catalog').select('*').order('created_at', { ascending: false });
         if (!error && data) {
           cloudSongsCache = data;
-          const cloudMapped = data.map(row => ({
+          const approvedCloud = data.filter(row => !row.status || row.status === 'approved');
+          const cloudMapped = approvedCloud.map(row => ({
             id: row.id,
             title: row.title,
             artist: row.artist,
             lang: row.lang,
             tag: row.tag || 'CLOUD',
             targetWpm: row.target_wpm || 45,
+            mediaType: row.media_type || 'youtube',
+            mediaUrl: row.media_url || '',
             ytId: row.yt_id,
             nativeKeys: row.native_keys || [],
             lines: row.lines || []
@@ -929,7 +1259,6 @@
       } catch (e) { console.warn(e); }
     }
 
-    // ==================== YOUTUBE API & RHYTHM SYNC ====================
     function onYouTubeIframeAPIReady() {
       ytPlayer = new YT.Player('yt-player-mount', {
         videoId: currentSong.ytId,
@@ -946,6 +1275,7 @@
     setInterval(() => {
       updateLiveSubscriptionCountdown();
       if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+      if (currentSong.mediaType && currentSong.mediaType !== 'youtube') return;
       const curr = ytPlayer.getCurrentTime() || 0;
       const dur = ytPlayer.getDuration() || 0;
       document.getElementById('yt-time-readout').textContent = `${formatSeconds(curr)} / ${formatSeconds(dur)}`;
@@ -987,7 +1317,6 @@
       focusTypingInput();
     }
 
-    // ==================== SUBSCRIPTION TIMER ====================
     function formatRemainingTime(ms) {
       if (ms <= 0) return 'Expired';
       const totalMins = Math.floor(ms / 60000);
@@ -1002,17 +1331,14 @@
       const remMs = userState.proExpiresAt - Date.now();
       const timerPill = document.getElementById('nav-timer-pill');
       const countdownEl = document.getElementById('prof-sub-countdown');
-      const timeCard = document.getElementById('prof-time-card');
 
       if (active) {
         const label = formatRemainingTime(remMs);
         timerPill.classList.remove('hidden'); timerPill.textContent = label;
         if (countdownEl) { countdownEl.classList.remove('hidden'); countdownEl.textContent = `Active: ${userState.activePlanName} (${label})`; }
-        if (timeCard) timeCard.textContent = label;
       } else {
         timerPill.classList.add('hidden');
         if (countdownEl) countdownEl.classList.add('hidden');
-        if (timeCard) timeCard.textContent = 'Free Tier';
       }
     }
 
@@ -1033,7 +1359,6 @@
       updateLiveSubscriptionCountdown();
     }
 
-    // ==================== CATALOG & SEARCH ====================
     function handleCatalogSearch() { searchQuery = document.getElementById('song-search-input').value.trim().toLowerCase(); renderSongCards(); }
 
     function filterLanguage(lang) {
@@ -1091,8 +1416,29 @@
       const found = SONGS.find(s => s.id === songId);
       if (!found) return;
       currentSong = found;
-      if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') ytPlayer.loadVideoById(currentSong.ytId);
-      document.getElementById('yt-external-link').href = `https://www.youtube.com/watch?v=${currentSong.ytId}`;
+
+      const ytMount = document.getElementById('yt-player-mount');
+      const altMount = document.getElementById('alt-media-mount');
+
+      if (!found.mediaType || found.mediaType === 'youtube') {
+        ytMount.classList.remove('hidden');
+        altMount.classList.add('hidden');
+        altMount.classList.remove('flex');
+        if (ytReady && ytPlayer && typeof ytPlayer.loadVideoById === 'function') ytPlayer.loadVideoById(currentSong.ytId);
+        document.getElementById('yt-external-link').href = `https://www.youtube.com/watch?v=${currentSong.ytId}`;
+      } else {
+        if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === 'function') ytPlayer.pauseVideo();
+        ytMount.classList.add('hidden');
+        altMount.classList.remove('hidden');
+        altMount.classList.add('flex');
+        document.getElementById('yt-external-link').href = found.mediaUrl || '#';
+        if (found.mediaType === 'audio') {
+          altMount.innerHTML = `<div class="text-sm font-bold text-cyan-300">♪ Audio Track Player</div><audio controls src="${found.mediaUrl}" class="w-full"></audio>`;
+        } else {
+          altMount.innerHTML = `<div class="text-sm font-bold text-fuchsia-300">Instagram Reel Track</div><a href="${found.mediaUrl}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-fuchsia-500 text-white text-xs font-bold">Play Reel Audio in New Tab ↗</a>`;
+        }
+      }
+
       document.getElementById('song-lang-badge').textContent = currentSong.lang.toUpperCase();
       document.getElementById('song-tag-badge').textContent = currentSong.tag;
       document.getElementById('song-target-wpm').textContent = `Target: ${currentSong.targetWpm} WPM`;
@@ -1107,9 +1453,11 @@
     function loadCustomYouTube() {
       if (!isProActive() && userState.todayCount >= 2) { openPassesModal(); return; }
       const raw = document.getElementById('custom-yt-input').value.trim();
-      const match = raw.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+      const match = raw.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
       const videoId = match ? match[1] : raw;
       if (videoId.length === 11) {
+        document.getElementById('yt-player-mount').classList.remove('hidden');
+        document.getElementById('alt-media-mount').classList.add('hidden');
         if (ytReady && ytPlayer) ytPlayer.loadVideoById(videoId);
         document.getElementById('song-title').textContent = 'Custom YouTube Track';
         document.getElementById('song-artist').textContent = `Video ID: ${videoId}`;
@@ -1118,7 +1466,6 @@
       } else { alert('Enter a valid YouTube link or 11-character Video ID.'); }
     }
 
-    // ==================== TYPING ENGINE ====================
     function setGameMode(mode) {
       gameMode = mode;
       document.getElementById('mode-full').className = `px-3 py-1.5 rounded-lg text-xs font-bold ${mode === 'full' ? 'bg-cyan-400 text-slate-950' : 'text-slate-400'}`;
@@ -1164,6 +1511,7 @@
     }
 
     function renderLyrics() {
+      if (!currentSong.lines || currentSong.lines.length === 0) return;
       const lineObj = currentSong.lines[lineIndex];
       if (lineObj) document.getElementById('verse-window-label').textContent = `Verse Beat Window: ${formatSeconds(lineObj.start)} – ${formatSeconds(lineObj.end)}`;
       document.getElementById('line-prev').textContent = lineIndex > 0 ? getTargetLineText(lineIndex - 1) : '';
@@ -1196,7 +1544,7 @@
       const val = inp.value;
       const target = getTargetLineText(lineIndex);
 
-      if (ytReady && ytPlayer && typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() !== 1) {
+      if ((!currentSong.mediaType || currentSong.mediaType === 'youtube') && ytReady && ytPlayer && typeof ytPlayer.getPlayerState === 'function' && ytPlayer.getPlayerState() !== 1) {
         if (!startTime && currentSong.lines[0] && typeof currentSong.lines[0].start === 'number') ytPlayer.seekTo(currentSong.lines[0].start, true);
         ytPlayer.playVideo();
       }
@@ -1244,6 +1592,7 @@
 
     async function completeTrack() {
       const { wpm, acc } = updateStatsUI();
+      lastCompletedResult = { song: currentSong.title, wpm, acc };
       if (wpm > userState.bestWpm) userState.bestWpm = wpm;
       userState.songsCompleted += 1;
       userState.todayCount += 1;
@@ -1261,12 +1610,180 @@
       updateStudioImproverTip();
     }
 
-    function shareScoreCard() {
-      const { wpm, acc } = updateStatsUI();
-      copyTextValue(`I typed "${currentSong.title}" at ${wpm} WPM (${acc}% Accuracy) on songtyping.in!`, 'Score Text');
+    const LEARN_LESSONS = [
+      { id: 0, name: '1. Home Row', title: 'Lesson 1: Home Row Foundation (ASDF JKL;)', text: 'asdf jkl; asdf jkl; fjdk slal aass ddff jjkk ll;; dad sad lad fall ask all' },
+      { id: 1, name: '2. Top Row', title: 'Lesson 2: Top Row Reach (QWERTY UIOP)', text: 'qwer uiop tyru eowi qpwoeiruty quit power type write poet true pier your' },
+      { id: 2, name: '3. Bottom Row', title: 'Lesson 3: Bottom Row Control (ZXCVBNM)', text: 'zxcv bnm, zmxncbv, calm zebra music mix back van zone name vibrant' },
+      { id: 3, name: '4. Numbers', title: 'Lesson 4: Number Row Accuracy (1234567890)', text: '1234 5678 9012 2026 8810 9153 45 WPM 100% 30 days 79 INR' },
+      { id: 4, name: '5. Speed Flow', title: 'Lesson 5: Full Sentence Rhythm Flow', text: 'the quick brown fox jumps over the lazy dog while listening to Bollywood beats' }
+    ];
+
+    const FINGER_MAP = {
+      q: 'Left Pinky', a: 'Left Pinky', z: 'Left Pinky', '1': 'Left Pinky',
+      w: 'Left Ring', s: 'Left Ring', x: 'Left Ring', '2': 'Left Ring',
+      e: 'Left Middle', d: 'Left Middle', c: 'Left Middle', '3': 'Left Middle',
+      r: 'Left Index', f: 'Left Index', v: 'Left Index', t: 'Left Index', g: 'Left Index', b: 'Left Index', '4': 'Left Index', '5': 'Left Index',
+      y: 'Right Index', h: 'Right Index', n: 'Right Index', u: 'Right Index', j: 'Right Index', m: 'Right Index', '6': 'Right Index', '7': 'Right Index',
+      i: 'Right Middle', k: 'Right Middle', ',': 'Right Middle', '8': 'Right Middle',
+      o: 'Right Ring', l: 'Right Ring', '.': 'Right Ring', '9': 'Right Ring',
+      p: 'Right Pinky', ';': 'Right Pinky', '/': 'Right Pinky', '0': 'Right Pinky',
+      ' ': 'Either Thumb (Spacebar)'
+    };
+
+    const KEYBOARD_ROWS = [
+      ['1','2','3','4','5','6','7','8','9','0'],
+      ['Q','W','E','R','T','Y','U','I','O','P'],
+      ['A','S','D','F','G','H','J','K','L',';'],
+      ['Z','X','C','V','B','N','M',',','.','/'],
+      ['SPACE']
+    ];
+
+    let activeLearnIdx = 0;
+    let learnTyped = '';
+    let learnStart = null;
+    let learnTotalKeys = 0;
+    let learnCorrectKeys = 0;
+
+    function initLearnAcademy() {
+      const cardsEl = document.getElementById('learn-lesson-cards');
+      cardsEl.innerHTML = LEARN_LESSONS.map((l, idx) => `
+        <button onclick="selectLearnLesson(${idx})" class="p-3 rounded-xl border text-left transition ${
+          idx === activeLearnIdx ? 'bg-cyan-500/20 border-cyan-400 text-white' : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+        }">
+          <div class="text-xs font-extrabold">${l.name}</div>
+          <div class="text-[10px] opacity-75 truncate mt-0.5">${l.text.slice(0, 18)}...</div>
+        </button>
+      `).join('');
+
+      document.getElementById('learn-lesson-title').textContent = LEARN_LESSONS[activeLearnIdx].title;
+      renderLearnTarget();
     }
 
-    // ==================== PASSES & UPI ====================
+    function selectLearnLesson(idx) { activeLearnIdx = idx; resetLearnLesson(); initLearnAcademy(); }
+
+    function resetLearnLesson() {
+      learnTyped = ''; learnStart = null; learnTotalKeys = 0; learnCorrectKeys = 0;
+      document.getElementById('learn-input').value = '';
+      document.getElementById('learn-wpm').textContent = '0';
+      document.getElementById('learn-acc').textContent = '100%';
+      document.getElementById('learn-complete-box').classList.add('hidden');
+      renderLearnTarget();
+    }
+
+    function renderLearnTarget() {
+      const target = LEARN_LESSONS[activeLearnIdx].text;
+      let html = '';
+      for (let i = 0; i < target.length; i++) {
+        const exp = target[i], typ = learnTyped[i];
+        if (typ === undefined) {
+          html += i === learnTyped.length
+            ? `<span class="border-b-2 border-cyan-400 text-white bg-cyan-500/25 px-0.5 rounded">${exp === ' ' ? '&nbsp;' : exp}</span>`
+            : `<span class="text-slate-400">${exp}</span>`;
+        } else if (typ === exp) {
+          html += `<span class="text-emerald-400">${exp}</span>`;
+        } else {
+          html += `<span class="text-rose-400 bg-rose-500/20 underline">${exp === ' ' ? '␣' : exp}</span>`;
+        }
+      }
+      document.getElementById('learn-target-display').innerHTML = html;
+
+      const nextChar = target[learnTyped.length] || '';
+      const finger = FINGER_MAP[nextChar.toLowerCase()] || 'Index / Pinky';
+      document.getElementById('learn-finger-hint').textContent = nextChar
+        ? `Next Finger: ${finger} → Key "${nextChar === ' ' ? 'SPACEBAR' : nextChar.toUpperCase()}"`
+        : 'Lesson Completed!';
+
+      renderVirtualKeyboard(nextChar.toUpperCase());
+    }
+
+    function renderVirtualKeyboard(activeKey) {
+      const kb = document.getElementById('virtual-keyboard');
+      kb.innerHTML = KEYBOARD_ROWS.map(row => `
+        <div class="flex justify-center gap-1.5">
+          ${row.map(k => {
+            const isSpace = k === 'SPACE';
+            const isMatch = (isSpace && activeKey === ' ') || k === activeKey;
+            const isHome = ['F', 'J'].includes(k);
+            return `<div class="${isSpace ? 'w-64' : 'w-11'} h-10 rounded-lg border flex items-center justify-center font-mono text-xs font-bold transition ${
+              isMatch
+                ? 'bg-cyan-400 text-slate-950 border-cyan-300 scale-105 shadow-lg shadow-cyan-500/30'
+                : isHome
+                  ? 'bg-slate-900 text-cyan-300 border-indigo-500/50'
+                  : 'bg-slate-900/90 text-slate-300 border-slate-800'
+            }">${k}</div>`;
+          }).join('')}
+        </div>
+      `).join('');
+    }
+
+    function handleLearnInput() {
+      const inp = document.getElementById('learn-input');
+      const val = inp.value;
+      const target = LEARN_LESSONS[activeLearnIdx].text;
+      if (!learnStart && val.length > 0) learnStart = Date.now();
+
+      if (val.length > learnTyped.length) {
+        const idx = val.length - 1;
+        learnTotalKeys++;
+        if (val[idx] === target[idx]) learnCorrectKeys++;
+      }
+      learnTyped = val;
+
+      const mins = learnStart ? Math.max((Date.now() - learnStart) / 60000, 0.03) : 0;
+      const wpm = mins > 0 ? Math.round((learnCorrectKeys / 5) / mins) : 0;
+      const acc = learnTotalKeys > 0 ? Math.round((learnCorrectKeys / learnTotalKeys) * 100) : 100;
+      document.getElementById('learn-wpm').textContent = wpm;
+      document.getElementById('learn-acc').textContent = `${acc}%`;
+
+      if (learnTyped.length >= target.length) {
+        document.getElementById('learn-complete-text').textContent = `${LEARN_LESSONS[activeLearnIdx].name} Passed at ${wpm} WPM (${acc}% Accuracy)!`;
+        document.getElementById('learn-complete-box').classList.remove('hidden');
+      }
+      renderLearnTarget();
+    }
+
+    function nextLearnLesson() { selectLearnLesson((activeLearnIdx + 1) % LEARN_LESSONS.length); }
+
+    function shareLearnWhatsApp() {
+      const wpm = document.getElementById('learn-wpm').textContent;
+      const acc = document.getElementById('learn-acc').textContent;
+      const text = `⌨️ I just completed ${LEARN_LESSONS[activeLearnIdx].name} at ${wpm} WPM (${acc} Accuracy) on songtyping.in! Practice free touch typing: https://songtyping.in/`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    }
+
+    async function loadLeaderboardData() {
+      const tbody = document.getElementById('leaderboard-tbody');
+      try {
+        const { data, error } = await sb
+          .from('users_profile')
+          .select('name, best_wpm, songs_completed, active_plan, pro_expires_at')
+          .order('best_wpm', { ascending: false })
+          .limit(20);
+
+        if (error) throw error;
+        if (!data || data.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">No scores recorded yet. Be the #1 typist!</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = data.map((u, i) => {
+          const rankBadge = i === 0 ? '🥇 #1' : i === 1 ? '🥈 #2' : i === 2 ? '🥉 #3' : `#${i + 1}`;
+          const isPro = u.pro_expires_at && new Date(u.pro_expires_at).getTime() > Date.now();
+          return `
+            <tr class="hover:bg-slate-900/50">
+              <td class="py-3 px-3 font-mono font-extrabold ${i < 3 ? 'text-amber-300' : 'text-slate-400'}">${rankBadge}</td>
+              <td class="py-3 px-3 font-bold text-white">${u.name || 'Typist'}</td>
+              <td class="py-3 px-3 font-mono font-extrabold text-cyan-400">${u.best_wpm || 0} WPM</td>
+              <td class="py-3 px-3 font-mono text-slate-300">${u.songs_completed || 0} tracks</td>
+              <td class="py-3 px-3">${isPro ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">PRO</span>' : '<span class="text-xs text-slate-500">Free</span>'}</td>
+            </tr>
+          `;
+        }).join('');
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-rose-400">Error loading leaderboard: ${e.message}</td></tr>`;
+      }
+    }
+
     function openPassesModal() { document.getElementById('passes-modal').classList.remove('hidden'); selectPassPlan(selectedPlanAmount, selectedPlanDays, selectedPlanName); }
     function closePassesModal() { document.getElementById('passes-modal').classList.add('hidden'); }
 
@@ -1311,7 +1828,6 @@
       alert(`${selectedPlanName} Activated!`);
     }
 
-    // ==================== PROFILE & DRILLS ====================
     function getTopWeakKeys(limit = 5) { return Object.entries(userState.weakKeys).sort((a, b) => b[1] - a[1]).slice(0, limit); }
 
     function updateStudioImproverTip() {
@@ -1328,7 +1844,7 @@
       const [k1, k2, k3, k4] = top.length > 0 ? top : ['a', 's', 'k', 'r'];
       currentSong = {
         id: 'weak-drill', title: `Weak-Key Drill (${[k1, k2, k3, k4].join(' ').toUpperCase()})`, artist: 'Progress Improver',
-        lang: 'Drill', tag: 'DRILL', targetWpm: 45, ytId: currentSong.ytId, nativeKeys: [],
+        lang: 'Drill', tag: 'DRILL', targetWpm: 45, mediaType: 'youtube', ytId: currentSong.ytId, nativeKeys: [],
         lines: [
           { start: 0, end: 8, roman: `${k1}${k2}${k1} ${k2}${k1}${k2} ${k1}${k3}${k1} ${k4}${k1}${k4} steady rhythm` },
           { start: 8, end: 16, roman: `karo ${k1}bhyas ${k2}achhi ${k3}peed ${k4}ozana` }
@@ -1341,9 +1857,11 @@
 
     function switchView(view) {
       if (view === 'admin' && !adminUnlocked) { openAdminPinModal(); return; }
-      document.getElementById('view-studio').classList.toggle('hidden', view !== 'studio');
-      document.getElementById('view-profile').classList.toggle('hidden', view !== 'profile');
-      document.getElementById('view-admin').classList.toggle('hidden', view !== 'admin');
+      ['studio', 'learn', 'leaderboard', 'profile', 'admin'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden', v !== view);
+      });
+      if (view === 'learn') initLearnAcademy();
+      if (view === 'leaderboard') loadLeaderboardData();
       if (view === 'profile') renderProfileDashboard();
     }
 
@@ -1356,6 +1874,7 @@
       document.getElementById('prof-logout-btn').classList.toggle('hidden', !userState.loggedIn);
       document.getElementById('prof-best-wpm').textContent = `${userState.bestWpm} WPM`;
       document.getElementById('prof-songs-count').textContent = userState.songsCompleted;
+      document.getElementById('prof-ref-count').textContent = `${userState.referralCount || 0} / 3`;
       const avgAcc = userState.history.length > 0 ? Math.round(userState.history.reduce((s, h) => s + h.acc, 0) / userState.history.length) : 100;
       document.getElementById('prof-avg-acc').textContent = `${avgAcc}%`;
       updateLiveSubscriptionCountdown();
@@ -1372,7 +1891,6 @@
       histList.innerHTML = (payHtml + songHtml) || `<div class="text-xs text-slate-500">No history yet.</div>`;
     }
 
-    // ==================== FULL ADMIN CONTROL FUNCTIONS ====================
     async function loadAdminDashboardData() {
       if (!adminUnlocked) return;
       try {
@@ -1384,14 +1902,17 @@
 
         adminUsersCache = users || [];
         const pList = payments || [];
-        cloudSongsCache = songs || [];
+        const allCloudSongs = songs || [];
+        pendingSongsCache = allCloudSongs.filter(s => s.status === 'pending');
+        cloudSongsCache = allCloudSongs.filter(s => !s.status || s.status === 'approved');
 
         document.getElementById('adm-total-users').textContent = adminUsersCache.length;
-        document.getElementById('adm-pending-utr').textContent = pList.filter(p => p.status === 'pending').length;
+        document.getElementById('adm-pending-songs-count').textContent = pendingSongsCache.length;
         const approvedRev = pList.filter(p => p.status === 'approved').reduce((sum, p) => sum + (p.amount_inr || 0), 0);
         document.getElementById('adm-total-rev').textContent = `₹${approvedRev}`;
         document.getElementById('adm-total-songs').textContent = cloudSongsCache.length + DEFAULT_SONGS.length;
 
+        renderPendingSongRequests();
         renderAdminUsersTable();
 
         document.getElementById('adm-payments-tbody').innerHTML = pList.length === 0
@@ -1411,17 +1932,75 @@
           `).join('');
 
         document.getElementById('adm-cloud-songs-list').innerHTML = cloudSongsCache.length === 0
-          ? `<div class="text-xs text-slate-500 py-4">No custom cloud songs added yet. Use the form on the left to publish songs!</div>`
+          ? `<div class="text-xs text-slate-500 py-4">No custom cloud songs published yet.</div>`
           : cloudSongsCache.map(s => `
             <div class="flex items-center justify-between p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs">
               <div>
                 <div class="font-bold text-white">${s.title} <span class="text-cyan-400 font-mono">(${s.lang})</span></div>
-                <div class="text-[11px] text-slate-400">${s.artist} • YT ID: ${s.yt_id}</div>
+                <div class="text-[11px] text-slate-400">${s.artist} • ${(s.media_type || 'youtube').toUpperCase()}</div>
               </div>
               <button onclick="adminDeleteSong('${s.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold">Delete</button>
             </div>
           `).join('');
       } catch (e) { alert('Admin load error: ' + e.message); }
+    }
+
+    function renderPendingSongRequests() {
+      const box = document.getElementById('adm-pending-songs-list');
+      if (pendingSongsCache.length === 0) {
+        box.innerHTML = `<p class="text-xs text-slate-500">No pending song link requests right now.</p>`;
+        return;
+      }
+
+      box.innerHTML = pendingSongsCache.map(s => `
+        <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold uppercase">${s.media_type || 'link'}</span>
+              <strong class="text-white ml-2 text-sm">${s.title}</strong>
+              <span class="text-slate-400 ml-2">(${s.lang}) • ${s.submitted_by || 'User'}</span>
+            </div>
+            <a href="${s.media_url}" target="_blank" rel="noopener" class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-300 font-bold hover:underline">Open Link ↗</a>
+          </div>
+          ${s.media_type === 'audio' ? `<audio controls src="${s.media_url}" class="w-full h-8"></audio>` : ''}
+          <textarea id="adm-approve-lyrics-${s.id}" rows="3" placeholder="Paste 2-4 lines of clean typing lyrics here (one line per row) before approving..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 font-mono text-white"></textarea>
+          <div class="flex gap-2">
+            <button onclick="adminApprovePendingSong('${s.id}')" class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold">✓ Approve & Publish Live</button>
+            <button onclick="adminRejectPendingSong('${s.id}')" class="px-4 py-2 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 font-bold">✕ Reject & Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function adminApprovePendingSong(songId) {
+      const rawLines = (document.getElementById(`adm-approve-lyrics-${songId}`).value || '').trim().split('\n').filter(Boolean);
+      if (rawLines.length === 0) {
+        alert('Approve karne se pehle kam se kam 1 line ki typing lyrics paste karein!');
+        return;
+      }
+      const formattedLines = rawLines.map((txt, idx) => ({
+        start: 10 + idx * 7,
+        end: 17 + idx * 7,
+        roman: txt.trim(),
+        native: txt.trim(),
+        missing: txt.trim()
+      }));
+
+      const { error } = await sb.from('songs_catalog').update({
+        status: 'approved',
+        lines: formattedLines
+      }).eq('id', songId);
+
+      if (error) { alert('Error: ' + error.message); return; }
+      alert('Song Approved & Published Live!');
+      await fetchCloudSongs();
+      loadAdminDashboardData();
+    }
+
+    async function adminRejectPendingSong(songId) {
+      if (!confirm('Reject and delete this song link request?')) return;
+      await sb.from('songs_catalog').delete().eq('id', songId);
+      loadAdminDashboardData();
     }
 
     function renderAdminUsersTable() {
@@ -1445,7 +2024,7 @@
             <td class="py-3 px-3 font-bold text-white">${u.name}</td>
             <td class="py-3 px-3 font-mono text-cyan-300">${u.contact}</td>
             <td class="py-3 px-3 font-mono text-amber-300 font-bold">${userPin}</td>
-            <td class="py-3 px-3 font-mono text-slate-200">${u.best_wpm || 0} WPM <span class="text-slate-500">(${u.songs_completed || 0})</span></td>
+            <td class="py-3 px-3 font-mono text-slate-200">${u.best_wpm || 0} WPM <span class="text-slate-500">(${u.referral_count || 0} refs)</span></td>
             <td class="py-3 px-3">${expText}</td>
             <td class="py-3 px-3 text-right space-x-1 whitespace-nowrap">
               <button onclick="adminInspectUser('${u.id}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Details</button>
@@ -1468,10 +2047,10 @@
           <div><span class="text-slate-400">Name:</span> <span class="text-white font-bold">${u.name}</span></div>
           <div><span class="text-slate-400">Contact:</span> <span class="text-cyan-300">${u.contact}</span></div>
           <div><span class="text-slate-400">4-Digit PIN:</span> <span class="text-amber-300 font-bold">${extractPinFromRole(u.role)}</span></div>
+          <div><span class="text-slate-400">Referral Code:</span> <span class="text-emerald-300">${u.referral_code || 'N/A'} (${u.referral_count || 0} invites)</span></div>
           <div><span class="text-slate-400">Best Speed:</span> <span class="text-emerald-400">${u.best_wpm || 0} WPM</span></div>
           <div><span class="text-slate-400">Songs Completed:</span> <span class="text-white">${u.songs_completed || 0}</span></div>
           <div><span class="text-slate-400">Active Plan:</span> <span class="text-amber-300">${u.active_plan || 'Free Plan'}</span></div>
-          <div><span class="text-slate-400">Expiry Timestamp:</span> <span class="text-white">${u.pro_expires_at || 'N/A'}</span></div>
           <div><span class="text-slate-400">Weak Keys Map:</span> <span class="text-rose-300 break-all">${weakStr}</span></div>
         </div>
       `;
@@ -1509,16 +2088,24 @@
       const artist = document.getElementById('adm-song-artist').value.trim();
       const lang = document.getElementById('adm-song-lang').value;
       const targetWpm = parseInt(document.getElementById('adm-song-wpm').value, 10) || 45;
-      const ytId = document.getElementById('adm-song-yt').value.trim();
+      const rawMedia = document.getElementById('adm-song-yt').value.trim();
       const rawLines = document.getElementById('adm-song-lyrics').value.trim().split('\n').filter(Boolean);
 
-      if (!title || !artist || ytId.length !== 11 || rawLines.length === 0) {
-        alert('Fill Title, Artist, 11-char YouTube Video ID, and at least 1 line of lyrics.');
+      if (!title || !artist || !rawMedia || rawLines.length === 0) {
+        alert('Fill Title, Artist, YT ID/Media URL, and at least 1 line of lyrics.');
         return;
       }
 
+      const isUrl = rawMedia.startsWith('http');
+      const mediaType = isUrl ? detectMediaType(rawMedia) : 'youtube';
+      const ytId = isUrl ? (extractYouTubeIdFromUrl(rawMedia) || 'AUDIO_LINK') : rawMedia;
       const formattedLines = rawLines.map((txt, idx) => ({ start: 10 + idx * 7, end: 17 + idx * 7, roman: txt.trim(), native: txt.trim(), missing: txt.trim() }));
-      const { error } = await sb.from('songs_catalog').insert({ title, artist, lang, tag: 'NEW CLOUD', target_wpm: targetWpm, yt_id: ytId, lines: formattedLines });
+
+      const { error } = await sb.from('songs_catalog').insert({
+        title, artist, lang, tag: 'NEW CLOUD', target_wpm: targetWpm,
+        yt_id: ytId, media_url: isUrl ? rawMedia : `https://www.youtube.com/watch?v=${ytId}`,
+        media_type: mediaType, status: 'approved', submitted_by: 'Admin', lines: formattedLines
+      });
 
       if (error) alert('Error: ' + error.message);
       else {
@@ -1539,7 +2126,6 @@
       loadAdminDashboardData();
     }
 
-    // ==================== AUTH MODAL CONTROLS ====================
     function openAuthModal() { document.getElementById('auth-modal').classList.remove('hidden'); }
     function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
     function logoutUser() { userState.loggedIn = false; saveLocalState(); switchView('studio'); }
@@ -1550,10 +2136,9 @@
       if (userState.bestWpm > 0) { wpmBadge.classList.remove('hidden'); wpmBadge.textContent = `${userState.bestWpm} WPM`; }
       authArea.innerHTML = userState.loggedIn
         ? `<button onclick="openProfileView()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${userState.name.split(' ')[0]}</button>`
-        : `<button onclick="openAuthModal()" class="px-4 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Login / PIN</button>`;
+        : `<button onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Login / PIN</button>`;
     }
 
-    // Initialize
     renderSongCards();
     updateSubscriptionUI();
     updateAuthUI();
