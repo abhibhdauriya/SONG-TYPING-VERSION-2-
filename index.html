@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="aae120a54a9852c7" />
-  <title>songtyping.in — India & World Music Lyrics Typing Studio</title>
+  <title>songtyping.in — Music Lyrics Typing & Arcade Games by Abhishek Singh Creation</title>
   <link rel="canonical" href="https://songtyping.in/" />
-  <link rel="icon" type="image/png" sizes="192x192" href="https://songtyping.in/logo.png" />
-  <link rel="apple-touch-icon" href="https://songtyping.in/logo.png" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="logo.png" />
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet" />
@@ -25,17 +25,8 @@
     };
   </script>
   <style>
-    body {
-      background: radial-gradient(circle at 15% 0%, #0f172a 0%, #05070d 55%, #030408 100%);
-      color: #E2E8F0;
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
-    }
-    .neo-card {
-      background: linear-gradient(160deg, rgba(17, 24, 39, 0.85), rgba(9, 13, 24, 0.96));
-      border: 1px solid rgba(99, 102, 241, 0.18);
-      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(12px);
-    }
+    body { background: radial-gradient(circle at 15% 0%, #0f172a 0%, #05070d 55%, #030408 100%); color: #E2E8F0; font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; }
+    .neo-card { background: linear-gradient(160deg, rgba(17, 24, 39, 0.85), rgba(9, 13, 24, 0.96)); border: 1px solid rgba(99, 102, 241, 0.18); box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.85); backdrop-filter: blur(12px); }
     .caret-blink { animation: blink 1s step-end infinite; }
     @keyframes blink { 50% { border-color: transparent; } }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -44,57 +35,40 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
-  <!-- Sleek Navbar (Zero Visible Admin Button) -->
+  <!-- Navbar -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#05070d]/90 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleSecretLogoTap()">
         <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-indigo-500/25 overflow-hidden">
-          <img src="logo.png" alt="♪" onerror="this.style.display='none'; this.parentElement.textContent='♪';" class="w-full h-full object-cover" />
+          <img id="navbar-logo-img" src="logo.png" alt="♪" onerror="this.style.display='none'; document.getElementById('navbar-logo-fallback').classList.remove('hidden');" class="w-full h-full object-cover" />
+          <span id="navbar-logo-fallback" class="hidden">♪</span>
         </div>
         <div>
           <div class="flex items-center gap-2">
             <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">songtyping<span class="text-cyan-400">.in</span></span>
             <span id="nav-plan-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 border border-slate-700">Free</span>
           </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Rhythm-Synced Music Typing • India & Global</p>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Abhishek Singh Creation • @abhibhdauriya</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="switchView('studio')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition">
-          Studio
-        </button>
-
-        <button onclick="switchView('battle')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-rose-500/25 to-orange-500/25 text-rose-300 border border-rose-500/40 hover:opacity-90 transition">
-          ⚔️ 1v1 Battle
-        </button>
-
-        <button onclick="switchView('learn')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">
-          Learn
-        </button>
-
-        <button onclick="switchView('leaderboard')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition">
-          Leaderboard
-        </button>
-
-        <button onclick="openPassesModal()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500/20 to-orange-500/20 hover:from-amber-500/30 hover:to-orange-500/30 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5">
+        <button onclick="switchView('studio')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition">Studio</button>
+        <button onclick="switchView('games')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-fuchsia-500/25 to-cyan-500/25 text-fuchsia-300 border border-fuchsia-500/40 hover:opacity-90 transition">🎮 Sky & Car Games</button>
+        <button onclick="switchView('battle')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-rose-500/25 to-orange-500/25 text-rose-300 border border-rose-500/40 hover:opacity-90 transition">⚔️ 1v1 Battle</button>
+        <button onclick="switchView('learn')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">Learn</button>
+        <button onclick="switchView('leaderboard')" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition">Leaderboard</button>
+        <button onclick="openPassesModal()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-500/35 transition flex items-center gap-1.5">
           <span>Passes</span>
           <span id="nav-timer-pill" class="hidden text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300"></span>
         </button>
-
         <button onclick="openProfileView()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-slate-700/80 transition flex items-center gap-1.5">
           <span>My Stats</span>
           <span id="nav-best-wpm" class="hidden text-[11px] px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">0 WPM</span>
         </button>
-
-        <button onclick="openSupportModal()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 hover:bg-slate-800 text-emerald-300 border border-emerald-500/30 transition">
-          Support
-        </button>
-
+        <button onclick="openSupportModal()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900/90 hover:bg-slate-800 text-emerald-300 border border-emerald-500/30 transition">Support</button>
         <div id="auth-area">
-          <button onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 hover:opacity-95 text-white shadow-lg shadow-indigo-500/25 transition">
-            Login / PIN
-          </button>
+          <button onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-indigo-500/25 transition">Login / PIN</button>
         </div>
       </div>
     </div>
@@ -102,31 +76,20 @@
 
   <!-- ==================== VIEW 1: TYPING STUDIO ==================== -->
   <main id="view-studio" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
-
     <div id="free-quota-bar" class="neo-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-amber-500/25">
       <div class="flex flex-wrap items-center gap-2.5 text-xs">
         <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-bold">FREE ACCESS</span>
         <span class="text-slate-300">Daily Full Songs Remaining: <strong id="free-songs-left" class="text-white font-mono">2 / 2</strong></span>
         <button onclick="openReferModal()" class="text-cyan-300 hover:underline font-semibold">• Refer 3 Friends = Free 7-Day Pro 🎁</button>
       </div>
-      <button onclick="openPassesModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 hover:opacity-95 transition">
-        Go Unlimited from ₹29 (UPI) →
-      </button>
+      <button onclick="openPassesModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 hover:opacity-95 transition">Go Unlimited from ₹29 (UPI) →</button>
     </div>
 
     <section class="neo-card rounded-2xl p-4 space-y-3.5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div class="relative flex-1">
-          <input
-            id="song-search-input"
-            type="text"
-            oninput="handleCatalogSearch()"
-            placeholder="Search song or artist (e.g., Arijit Singh, Karan Aujla, Seedhe Maut, ROSÉ, Weeknd)..."
-            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl pl-4 pr-24 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
-          />
-          <button onclick="searchOnYouTubePopup()" class="absolute right-1.5 top-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 transition">
-            YT Find ↗
-          </button>
+          <input id="song-search-input" type="text" oninput="handleCatalogSearch()" placeholder="Search song or artist (e.g., Arijit Singh, Karan Aujla, ROSÉ, Weeknd)..." class="w-full bg-slate-950/90 border border-slate-800 rounded-xl pl-4 pr-24 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+          <button onclick="searchOnYouTubePopup()" class="absolute right-1.5 top-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">YT Find ↗</button>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar" id="speed-filters">
@@ -135,9 +98,7 @@
           <button onclick="filterSpeed('beginner')" data-speed="beginner" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 shrink-0">&lt;40 WPM</button>
           <button onclick="filterSpeed('intermediate')" data-speed="intermediate" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 shrink-0">40–55</button>
           <button onclick="filterSpeed('pro')" data-speed="pro" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300 shrink-0">55+ Pro</button>
-          <button onclick="openSubmitSongModal()" class="ml-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 shrink-0">
-            + Add Song Link
-          </button>
+          <button onclick="openSubmitSongModal()" class="ml-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 shrink-0">+ Add Song Link</button>
         </div>
       </div>
 
@@ -170,9 +131,7 @@
             <span>•</span>
             <button onclick="seekToCurrentVerse()" class="text-slate-300 hover:text-cyan-300 underline">Sync to Line</button>
           </div>
-          <a id="yt-external-link" href="https://www.youtube.com/watch?v=BddP6PYo2gs" target="_blank" rel="noopener" class="text-cyan-400 hover:underline font-medium">
-            Open Media ↗
-          </a>
+          <a id="yt-external-link" href="https://www.youtube.com/watch?v=BddP6PYo2gs" target="_blank" rel="noopener" class="text-cyan-400 hover:underline font-medium">Open Media ↗</a>
         </div>
       </div>
 
@@ -258,25 +217,12 @@
           <span>Active Typing Box</span>
           <span id="char-progress" class="font-mono text-cyan-400">0 / 0 chars</span>
         </div>
-        <input
-          id="typing-input"
-          type="text"
-          autocomplete="off"
-          autocorrect="off"
-          autocapitalize="off"
-          spellcheck="false"
-          placeholder="Click here and start typing the highlighted lyrics above..."
-          class="w-full bg-slate-950 border-2 border-indigo-500/60 focus:border-cyan-400 rounded-xl px-4 py-3.5 text-base sm:text-xl font-mono text-white placeholder-slate-500 focus:outline-none shadow-lg shadow-indigo-500/10"
-        />
+        <input id="typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Click here and start typing the highlighted lyrics above..." class="w-full bg-slate-950 border-2 border-indigo-500/60 focus:border-cyan-400 rounded-xl px-4 py-3.5 text-base sm:text-xl font-mono text-white placeholder-slate-500 focus:outline-none shadow-lg shadow-indigo-500/10" />
       </div>
 
       <div id="studio-improver-tip" class="hidden flex-wrap items-center justify-between gap-3 bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-4 py-3">
-        <div class="text-xs text-indigo-200">
-          <span class="font-bold">Smart Progress Improver:</span> Your most missed keys are <span id="tip-weak-keys" class="font-mono font-bold text-amber-300"></span>.
-        </div>
-        <button onclick="startWeakKeyDrill()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">
-          Practice Weak-Key Drill
-        </button>
+        <div class="text-xs text-indigo-200"><span class="font-bold">Smart Progress Improver:</span> Most missed keys: <span id="tip-weak-keys" class="font-mono font-bold text-amber-300"></span>.</div>
+        <button onclick="startWeakKeyDrill()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">Practice Weak-Key Drill</button>
       </div>
     </section>
 
@@ -288,17 +234,101 @@
           <p id="res-summary" class="text-sm text-slate-300 mt-1"></p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button onclick="shareResultWhatsApp()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950">WhatsApp Share</button>
-          <button onclick="shareResultFacebook()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-500 text-white">Facebook Share</button>
-          <button onclick="shareScoreCard()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700">Copy Score</button>
-          <button onclick="restartSong()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">Play Again</button>
-          <button onclick="switchView('leaderboard')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950">Leaderboard</button>
+          <button onclick="shareResultWhatsApp()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950">WhatsApp Share</button>
+          <button onclick="shareResultFacebook()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Facebook Share</button>
+          <button onclick="shareScoreCard()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-cyan-300 border border-slate-700">Copy Score</button>
+          <button onclick="restartSong()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white">Play Again</button>
+          <button onclick="switchView('leaderboard')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950">Leaderboard</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== VIEW 2: 1v1 FREE FIRE STYLE BATTLE ROOM ==================== -->
+  <!-- ==================== VIEW 2: ARCADE GAMES (SKY SHOOTER & NITRO CAR RACE) ==================== -->
+  <main id="view-games" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+    <section class="neo-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border border-fuchsia-500/35">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-400">Arcade Typing Arena • Abhishek Singh Creation</span>
+        <h1 class="text-2xl font-extrabold text-white mt-0.5">Sky Meteor Shooter & Nitro Car Typing Race</h1>
+        <p class="text-xs text-slate-400 mt-1">Boost your typing reflexes with classic Sky Falling Words and Turbo Car Racing games!</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="arcade-pack-select" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-cyan-300 font-semibold">
+          <option value="default">Default Mixed Pack (Bollywood & Speed)</option>
+        </select>
+        <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+          <button onclick="selectArcadeMode('sky')" id="tab-game-sky" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-400 text-slate-950">🚀 Sky Word Shooter</button>
+          <button onclick="selectArcadeMode('car')" id="tab-game-car" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold text-slate-400">🏎️ Nitro Car Race</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME A: SKY WORD SHOOTER -->
+    <section id="arena-sky-game" class="neo-card rounded-2xl p-6 space-y-4 border border-cyan-500/35">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-5 font-mono">
+          <div><span class="text-[10px] text-slate-400 block">SCORE</span><span id="sky-score" class="text-2xl font-extrabold text-cyan-400">0</span></div>
+          <div><span class="text-[10px] text-slate-400 block">LEVEL</span><span id="sky-level" class="text-2xl font-extrabold text-amber-400">1</span></div>
+          <div><span class="text-[10px] text-slate-400 block">SHIELD LIVES</span><span id="sky-lives" class="text-xl font-extrabold text-rose-400">❤️❤️❤️</span></div>
+        </div>
+        <button onclick="startSkyGame()" id="sky-start-btn" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-400 to-indigo-600 text-slate-950 shadow-lg">Start Sky Mission 🚀</button>
+      </div>
+
+      <div id="sky-canvas" class="relative w-full h-80 rounded-2xl bg-gradient-to-b from-[#040714] via-[#0a122e] to-[#111936] border border-slate-800 overflow-hidden">
+        <div id="sky-words-layer" class="w-full h-full relative"></div>
+        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 text-2xl select-none">🚀</div>
+        <div id="sky-overlay" class="absolute inset-0 bg-slate-950/80 flex flex-col items-center justify-center text-center p-4">
+          <h3 class="text-xl font-extrabold text-white">Sky Meteor Word Shooter</h3>
+          <p class="text-xs text-slate-400 mt-1 max-w-md">Type the falling words before they hit the bottom shield! Click Start Sky Mission above.</p>
+        </div>
+      </div>
+
+      <input id="sky-input" type="text" disabled oninput="handleSkyTyping()" autocomplete="off" placeholder="Type falling words here to blast them..." class="w-full bg-slate-950 border-2 border-cyan-500/50 focus:border-cyan-400 rounded-xl px-4 py-3 text-lg font-mono text-white focus:outline-none disabled:opacity-50" />
+    </section>
+
+    <!-- GAME B: NITRO CAR RACE -->
+    <section id="arena-car-game" class="hidden neo-card rounded-2xl p-6 space-y-5 border border-amber-500/35">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">Turbo Highway Typing Race</h2>
+          <p class="text-xs text-slate-400">Type the road prompt accurately to accelerate your Nitro Car past the Rival Bot!</p>
+        </div>
+        <div class="flex items-center gap-4 font-mono">
+          <span id="car-wpm-readout" class="text-lg font-extrabold text-cyan-400">0 WPM</span>
+          <button onclick="startCarRace()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">Start Race 🏁</button>
+        </div>
+      </div>
+
+      <!-- Race Track -->
+      <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-bold"><span class="text-cyan-300">🏎️ Your Nitro Car</span><span id="car-player-pct" class="font-mono text-cyan-300">0%</span></div>
+          <div class="relative w-full h-7 rounded-full bg-slate-900 border border-slate-800 flex items-center px-2 overflow-hidden">
+            <div id="car-player-bar" class="h-full bg-cyan-500/20 rounded-full transition-all duration-150" style="width: 0%"></div>
+            <span id="car-player-icon" class="absolute text-xl transition-all duration-150" style="left: 2%">🏎️</span>
+            <span class="ml-auto text-xs font-mono text-slate-500">🏁</span>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs font-bold"><span class="text-rose-400">🚘 Rival Turbo Bot (42 WPM)</span><span id="car-bot-pct" class="font-mono text-rose-400">0%</span></div>
+          <div class="relative w-full h-7 rounded-full bg-slate-900 border border-slate-800 flex items-center px-2 overflow-hidden">
+            <div id="car-bot-bar" class="h-full bg-rose-500/20 rounded-full transition-all duration-150" style="width: 0%"></div>
+            <span id="car-bot-icon" class="absolute text-xl transition-all duration-150" style="left: 2%">🚘</span>
+            <span class="ml-auto text-xs font-mono text-slate-500">🏁</span>
+          </div>
+        </div>
+      </div>
+
+      <div onclick="document.getElementById('car-input').focus()" class="rounded-2xl bg-slate-950 border border-slate-800 p-5 cursor-text">
+        <div id="car-target-text" class="text-lg sm:text-2xl font-mono font-bold leading-relaxed break-words text-slate-300">Click Start Race to hit the highway!</div>
+      </div>
+
+      <input id="car-input" type="text" disabled oninput="handleCarTyping()" autocomplete="off" placeholder="Race starts when you click Start Race..." class="w-full bg-slate-950 border-2 border-amber-500/50 focus:border-amber-400 rounded-xl px-4 py-3 text-lg font-mono text-white focus:outline-none disabled:opacity-50" />
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 3: 1v1 FREE FIRE STYLE BATTLE ROOM ==================== -->
   <main id="view-battle" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
     <section id="battle-lobby" class="neo-card rounded-2xl p-6 space-y-6 border border-rose-500/35">
       <div class="flex flex-wrap items-center justify-between gap-3">
@@ -315,18 +345,14 @@
           <h2 class="text-base font-extrabold text-cyan-300">1. Create Custom Room</h2>
           <input id="btl-host-name" type="text" placeholder="Your Nickname (e.g. Abhishek)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
           <select id="btl-song-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white"></select>
-          <button onclick="createBattleRoom()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg">
-            Create Room & Get ID
-          </button>
+          <button onclick="createBattleRoom()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg">Create Room & Get ID</button>
         </div>
 
         <div class="p-5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-3">
           <h2 class="text-base font-extrabold text-amber-300">2. Join Friend's Room ID</h2>
           <input id="btl-guest-name" type="text" placeholder="Your Nickname (e.g. Shivsaran)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white" />
           <input id="btl-join-code" type="text" maxlength="6" placeholder="Enter 6-Digit Room ID (e.g. FF8492)" class="w-full bg-slate-900 border border-amber-500/50 rounded-xl px-3.5 py-2.5 text-sm font-mono uppercase tracking-widest text-white" />
-          <button onclick="joinBattleRoom()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-lg">
-            Join Battle Now →
-          </button>
+          <button onclick="joinBattleRoom()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow-lg">Join Battle Now →</button>
         </div>
       </div>
     </section>
@@ -343,9 +369,7 @@
           <p id="btl-song-heading" class="text-sm font-bold text-white mt-2">Track: Kesariya</p>
         </div>
         <div class="flex items-center gap-2">
-          <button id="btl-start-btn" onclick="hostStartBattle()" class="hidden px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-500 text-slate-950 animate-pulse">
-            START BATTLE ⚔️
-          </button>
+          <button id="btl-start-btn" onclick="hostStartBattle()" class="hidden px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-500 text-slate-950 animate-pulse">START BATTLE ⚔️</button>
           <button onclick="leaveBattleRoom()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300">Exit Room</button>
         </div>
       </div>
@@ -356,9 +380,7 @@
             <span id="btl-p1-name" class="text-cyan-300">Player 1 (Host)</span>
             <span id="btl-p1-stats" class="font-mono text-white">0 WPM • 0%</span>
           </div>
-          <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden">
-            <div id="btl-p1-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-indigo-500 transition-all duration-200"></div>
-          </div>
+          <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden"><div id="btl-p1-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-indigo-500 transition-all duration-200"></div></div>
         </div>
 
         <div class="p-4 rounded-xl bg-slate-950 border border-rose-500/40 space-y-2">
@@ -366,91 +388,49 @@
             <span id="btl-p2-name" class="text-rose-300">Waiting for opponent...</span>
             <span id="btl-p2-stats" class="font-mono text-white">0 WPM • 0%</span>
           </div>
-          <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden">
-            <div id="btl-p2-bar" class="h-full w-0 bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-200"></div>
-          </div>
+          <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden"><div id="btl-p2-bar" class="h-full w-0 bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-200"></div></div>
         </div>
       </div>
 
       <div id="btl-play-zone" class="space-y-3">
-        <div id="btl-status-banner" class="text-center py-2 px-4 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold text-indigo-200">
-          Waiting for friend to join Room ID... Share the WhatsApp invite link above!
-        </div>
-
+        <div id="btl-status-banner" class="text-center py-2 px-4 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-xs font-bold text-indigo-200">Waiting for friend to join Room ID... Share the WhatsApp invite link above!</div>
         <div onclick="document.getElementById('btl-typing-input').focus()" class="rounded-2xl bg-slate-950 border border-slate-800 p-5 cursor-text">
           <div id="btl-lyrics-display" class="text-lg sm:text-2xl font-mono font-bold leading-relaxed break-words text-slate-300"></div>
         </div>
-
-        <input id="btl-typing-input" type="text" disabled oninput="handleBattleTyping()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-          placeholder="Typing box unlocks as soon as battle starts..."
-          class="w-full bg-slate-950 border-2 border-rose-500/50 focus:border-cyan-400 rounded-xl px-4 py-3 text-lg font-mono text-white focus:outline-none disabled:opacity-50" />
+        <input id="btl-typing-input" type="text" disabled oninput="handleBattleTyping()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Typing box unlocks as soon as battle starts..." class="w-full bg-slate-950 border-2 border-rose-500/50 focus:border-cyan-400 rounded-xl px-4 py-3 text-lg font-mono text-white focus:outline-none disabled:opacity-50" />
       </div>
 
       <div id="btl-winner-box" class="hidden p-5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-emerald-500/20 to-cyan-500/20 border border-amber-400 text-center space-y-3">
         <div class="text-2xl sm:text-3xl font-extrabold text-amber-300" id="btl-winner-title">🏆 BOOYAH! WINNER!</div>
         <p class="text-xs sm:text-sm text-slate-200" id="btl-winner-sub"></p>
-        <button onclick="shareBattleResultWhatsApp()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">
-          Share Booyah Result on WhatsApp
-        </button>
+        <button onclick="shareBattleResultWhatsApp()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">Share Booyah Result on WhatsApp</button>
       </div>
     </section>
   </main>
 
-  <!-- ==================== VIEW 3: TYPING MASTER LEARN ACADEMY ==================== -->
+  <!-- ==================== VIEW 4: LEARN ACADEMY ==================== -->
   <main id="view-learn" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
     <section class="neo-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border border-cyan-500/30">
-      <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Touch Typing Academy (Typing Master Mode)</span>
-        <h1 class="text-2xl font-extrabold text-white mt-0.5">Learn Fast Touch Typing Step-by-Step</h1>
-        <p class="text-xs text-slate-400 mt-1">Follow the highlighted key and finger guide below without looking at your physical keyboard.</p>
-      </div>
+      <div><span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Touch Typing Academy</span><h1 class="text-2xl font-extrabold text-white mt-0.5">Learn Fast Touch Typing Step-by-Step</h1></div>
       <div class="flex items-center gap-3 font-mono">
-        <div class="bg-slate-950 border border-slate-800 px-3.5 py-2 rounded-xl text-center">
-          <span class="text-[10px] text-slate-400 block">LESSON WPM</span>
-          <span id="learn-wpm" class="text-lg font-extrabold text-cyan-400">0</span>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 px-3.5 py-2 rounded-xl text-center">
-          <span class="text-[10px] text-slate-400 block">ACCURACY</span>
-          <span id="learn-acc" class="text-lg font-extrabold text-emerald-400">100%</span>
-        </div>
+        <div class="bg-slate-950 border border-slate-800 px-3.5 py-2 rounded-xl text-center"><span class="text-[10px] text-slate-400 block">LESSON WPM</span><span id="learn-wpm" class="text-lg font-extrabold text-cyan-400">0</span></div>
+        <div class="bg-slate-950 border border-slate-800 px-3.5 py-2 rounded-xl text-center"><span class="text-[10px] text-slate-400 block">ACCURACY</span><span id="learn-acc" class="text-lg font-extrabold text-emerald-400">100%</span></div>
       </div>
     </section>
-
     <section class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="learn-lesson-cards"></section>
-
     <section class="neo-card rounded-2xl p-6 space-y-5 border border-indigo-500/30">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 id="learn-lesson-title" class="text-lg font-extrabold text-white">Lesson 1: Home Row Foundation (ASDF JKL;)</h2>
           <p id="learn-finger-hint" class="text-xs font-semibold text-amber-300 mt-0.5">Next Finger: Left Pinky → Key "A"</p>
         </div>
-        <button onclick="resetLearnLesson()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200">Reset Lesson</button>
+        <button onclick="resetLearnLesson()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-200">Reset Lesson</button>
       </div>
-
       <div onclick="document.getElementById('learn-input').focus()" class="rounded-2xl bg-slate-950 border border-slate-800 p-5 cursor-text">
         <div id="learn-target-display" class="text-xl sm:text-3xl font-mono font-bold tracking-wider leading-relaxed break-words"></div>
       </div>
-
-      <input
-        id="learn-input"
-        type="text"
-        autocomplete="off"
-        autocorrect="off"
-        autocapitalize="off"
-        spellcheck="false"
-        oninput="handleLearnInput()"
-        placeholder="Type the lesson characters shown above..."
-        class="w-full bg-slate-950 border-2 border-cyan-500/50 focus:border-cyan-400 rounded-xl px-4 py-3 text-lg font-mono text-white focus:outline-none"
-      />
-
-      <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 sm:p-4 space-y-2 select-none overflow-x-auto">
-        <div id="virtual-keyboard" class="min-w-[540px] space-y-1.5"></div>
-        <div class="flex flex-wrap justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-800/70">
-          <span>Left Hand: Pinky (Q A Z) • Ring (W S X) • Middle (E D C) • Index (R T F G V B)</span>
-          <span>Right Hand: Index (Y U H J N M) • Middle (I K ,) • Ring (O L .) • Pinky (P ;)</span>
-        </div>
-      </div>
-
+      <input id="learn-input" type="text" autocomplete="off" oninput="handleLearnInput()" placeholder="Type the lesson characters shown above..." class="w-full bg-slate-950 border-2 border-cyan-500/50 rounded-xl px-4 py-3 text-lg font-mono text-white focus:outline-none" />
+      <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 sm:p-4 space-y-2 select-none overflow-x-auto"><div id="virtual-keyboard" class="min-w-[540px] space-y-1.5"></div></div>
       <div id="learn-complete-box" class="hidden p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
         <div class="text-xs sm:text-sm text-emerald-200 font-bold" id="learn-complete-text">Lesson Completed!</div>
         <div class="flex gap-2">
@@ -461,76 +441,52 @@
     </section>
   </main>
 
-  <!-- ==================== VIEW 4: GLOBAL LIVE LEADERBOARD ==================== -->
+  <!-- ==================== VIEW 5: LEADERBOARD ==================== -->
   <main id="view-leaderboard" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
     <section class="neo-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border border-amber-500/35">
-      <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Live Global Rankings</span>
-        <h1 class="text-2xl font-extrabold text-white mt-0.5">Top Speed Typists on songtyping.in</h1>
-        <p class="text-xs text-slate-400 mt-1">Complete any song in Studio to climb the leaderboard and share your rank!</p>
-      </div>
+      <div><span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Live Global Rankings</span><h1 class="text-2xl font-extrabold text-white mt-0.5">Top Speed Typists on songtyping.in</h1></div>
       <div class="flex gap-2">
-        <button onclick="loadLeaderboardData()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-cyan-300">Refresh</button>
+        <button onclick="loadLeaderboardData()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-cyan-300">Refresh</button>
         <button onclick="switchView('studio')" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Beat the Record →</button>
       </div>
     </section>
-
     <section class="neo-card rounded-2xl p-5 overflow-x-auto">
       <table class="w-full text-left text-xs sm:text-sm">
-        <thead class="border-b border-slate-800 text-slate-400">
-          <tr>
-            <th class="py-3 px-3">Rank</th>
-            <th class="py-3 px-3">Typist Name</th>
-            <th class="py-3 px-3">Best Speed</th>
-            <th class="py-3 px-3">Tracks Completed</th>
-            <th class="py-3 px-3">Plan Badge</th>
-          </tr>
-        </thead>
-        <tbody id="leaderboard-tbody" class="divide-y divide-slate-800/70">
-          <tr><td colspan="5" class="py-6 text-center text-slate-500">Loading live rankings...</td></tr>
-        </tbody>
+        <thead class="border-b border-slate-800 text-slate-400"><tr><th class="py-3 px-3">Rank</th><th class="py-3 px-3">Typist Name</th><th class="py-3 px-3">Best Speed</th><th class="py-3 px-3">Tracks</th><th class="py-3 px-3">Badge</th></tr></thead>
+        <tbody id="leaderboard-tbody" class="divide-y divide-slate-800/70"></tbody>
       </table>
     </section>
   </main>
 
-  <!-- ==================== VIEW 5: USER PROFILE & PROGRESS ==================== -->
+  <!-- ==================== VIEW 6: PROFILE ==================== -->
   <main id="view-profile" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
     <section class="neo-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
         <div id="prof-avatar" class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-400 to-indigo-600 flex items-center justify-center text-2xl font-extrabold text-slate-950">U</div>
         <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h1 id="prof-name" class="text-xl sm:text-2xl font-extrabold text-white">Guest Typist</h1>
-            <span id="prof-sub-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">Free Plan</span>
-          </div>
-          <p id="prof-contact" class="text-xs text-slate-400 mt-0.5">Login to sync your stats across devices</p>
+          <h1 id="prof-name" class="text-xl sm:text-2xl font-extrabold text-white">Guest Typist</h1>
+          <p id="prof-contact" class="text-xs text-slate-400 mt-0.5">Login to sync stats</p>
           <p id="prof-sub-countdown" class="text-xs font-mono text-emerald-400 mt-1 hidden"></p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
         <button onclick="openReferModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-500/20 border border-cyan-500/40 text-cyan-300">Refer & Earn 🎁</button>
-        <button onclick="openPassesModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">Buy / Extend Pass</button>
-        <button onclick="switchView('studio')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">← Studio</button>
+        <button onclick="openPassesModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">Buy Pass</button>
+        <button onclick="switchView('studio')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white">← Studio</button>
         <button id="prof-logout-btn" onclick="logoutUser()" class="hidden px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-300 border border-rose-500/30">Logout</button>
       </div>
     </section>
-
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Personal Best</span><div id="prof-best-wpm" class="text-3xl font-extrabold text-cyan-400 font-mono mt-1">0 WPM</div></div>
-      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Average Accuracy</span><div id="prof-avg-acc" class="text-3xl font-extrabold text-emerald-400 font-mono mt-1">100%</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Avg Accuracy</span><div id="prof-avg-acc" class="text-3xl font-extrabold text-emerald-400 font-mono mt-1">100%</div></div>
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Tracks Completed</span><div id="prof-songs-count" class="text-3xl font-extrabold text-indigo-400 font-mono mt-1">0</div></div>
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Referrals Earned</span><div id="prof-ref-count" class="text-2xl font-extrabold text-amber-400 font-mono mt-1">0 / 3</div></div>
     </section>
-
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div class="lg:col-span-6 neo-card rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <div><h2 class="text-base font-extrabold text-white">Weak-Key Progress Improver</h2><p class="text-xs text-slate-400">Most missed characters</p></div>
-          <button onclick="startWeakKeyDrill()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Start Custom Drill</button>
-        </div>
+        <div class="flex items-center justify-between"><h2 class="text-base font-extrabold text-white">Weak-Key Improver</h2><button onclick="startWeakKeyDrill()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white">Start Drill</button></div>
         <div id="weak-keys-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2 pt-1"></div>
       </div>
-
       <div class="lg:col-span-6 neo-card rounded-2xl p-5 space-y-4">
         <h2 class="text-base font-extrabold text-white">Typing History & UPI Receipts</h2>
         <div id="session-history-list" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
@@ -538,128 +494,126 @@
     </section>
   </main>
 
-  <!-- ==================== VIEW 6: HIDDEN FULL-CONTROL ADMIN PANEL ==================== -->
+  <!-- ==================== VIEW 7: HIDDEN FULL-CONTROL ADMIN PANEL ==================== -->
   <main id="view-admin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
     <section class="neo-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4 border border-fuchsia-500/40">
       <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-400">Hidden Owner Control Center (Ctrl+Shift+A / 5-Tap Logo)</span>
-        <h1 class="text-2xl font-extrabold text-white mt-0.5">Full Admin Control — Users, Songs & UPI</h1>
-        <p class="text-xs text-slate-400">Approve/Reject user song links (YouTube/Insta/Audio), inspect users, grant Pro passes, and verify UTRs.</p>
+        <span class="text-[11px] font-bold uppercase tracking-wider text-fuchsia-400">Abhishek Singh Creation (@abhibhdauriya) • Owner Control</span>
+        <h1 class="text-2xl font-extrabold text-white mt-0.5">Full Admin Control — Logo, Games, Users & Songs</h1>
       </div>
       <div class="flex flex-wrap gap-2">
         <button onclick="loadAdminDashboardData()" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950">Refresh Live Data</button>
-        <button onclick="lockAdminAndExit()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">Lock & Exit Admin</button>
+        <button onclick="lockAdminAndExit()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">Lock & Exit</button>
       </div>
     </section>
 
     <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Total Users</span><div id="adm-total-users" class="text-3xl font-extrabold text-cyan-400 font-mono mt-1">0</div></div>
-      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Pending Song Requests</span><div id="adm-pending-songs-count" class="text-3xl font-extrabold text-amber-400 font-mono mt-1">0</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Pending Songs</span><div id="adm-pending-songs-count" class="text-3xl font-extrabold text-amber-400 font-mono mt-1">0</div></div>
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Approved Revenue</span><div id="adm-total-rev" class="text-3xl font-extrabold text-emerald-400 font-mono mt-1">₹0</div></div>
-      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Live Approved Songs</span><div id="adm-total-songs" class="text-3xl font-extrabold text-indigo-400 font-mono mt-1">0</div></div>
+      <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Live Songs</span><div id="adm-total-songs" class="text-3xl font-extrabold text-indigo-400 font-mono mt-1">0</div></div>
     </section>
 
-    <section class="neo-card rounded-2xl p-5 space-y-4 border border-amber-500/35">
+    <!-- CHANGE WEBSITE LOGO & BROWSER GLOBE ICON -->
+    <section class="neo-card rounded-2xl p-5 space-y-3 border border-cyan-500/35">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-base font-extrabold text-amber-300">Pending User Song Link Requests (YouTube / Instagram Reel / Audio)</h2>
-          <p class="text-xs text-slate-400">Open the submitted link, paste clean typing lyrics (1 line per row), and click Approve & Publish or Reject.</p>
+          <h2 class="text-base font-extrabold text-cyan-300">Change Website Logo & Browser Globe Icon</h2>
+          <p class="text-xs text-slate-400">Upload a square logo image from your device or paste an image link to update the top logo & browser tab icon.</p>
         </div>
-        <button onclick="loadAdminDashboardData()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-cyan-300">Refresh Requests</button>
+        <label class="px-4 py-2 rounded-xl text-xs font-extrabold bg-cyan-400 text-slate-950 cursor-pointer">
+          📁 Upload Logo Image
+          <input type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoFileUpload(event)" class="hidden" />
+        </label>
       </div>
-      <div id="adm-pending-songs-list" class="space-y-3">
-        <p class="text-xs text-slate-500">No pending song link requests.</p>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="adm-logo-url-input" type="text" placeholder="Or paste direct logo image URL (e.g. https://songtyping.in/logo.png)..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white" />
+        <button onclick="adminSaveCustomLogo()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">Save & Apply Logo</button>
       </div>
     </section>
 
+    <!-- ADMIN ADD ARCADE GAME WORD PACKS (SKY / CAR) -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <div class="lg:col-span-5 neo-card rounded-2xl p-5 space-y-3 border border-fuchsia-500/30">
+        <h2 class="text-base font-extrabold text-fuchsia-300">Add Custom Sky / Car Game Word Pack</h2>
+        <input id="adm-game-title" type="text" placeholder="Pack Name (e.g. Punjabi Hit Words)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
+        <textarea id="adm-game-words" rows="3" placeholder="Comma-separated words/phrases (e.g. kesariya, tauba, arijit, rhythm, nitro, victory)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-white"></textarea>
+        <button onclick="adminAddArcadePack()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-fuchsia-500 to-cyan-500 text-slate-950">Publish Game Pack Live</button>
+      </div>
+      <div class="lg:col-span-7 neo-card rounded-2xl p-5 space-y-3">
+        <h2 class="text-base font-extrabold text-white">Published Arcade Game Packs</h2>
+        <div id="adm-arcade-packs-list" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs text-slate-400">Default pack active. Add custom packs on the left!</div>
+      </div>
+    </section>
+
+    <!-- PENDING SONG LINKS -->
+    <section class="neo-card rounded-2xl p-5 space-y-4 border border-amber-500/35">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-base font-extrabold text-amber-300">Pending User Song Link Requests</h2>
+        <button onclick="loadAdminDashboardData()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-cyan-300">Refresh Requests</button>
+      </div>
+      <div id="adm-pending-songs-list" class="space-y-3"></div>
+    </section>
+
+    <!-- FULL USER DATABASE -->
     <section class="neo-card rounded-2xl p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-base font-extrabold text-white">Full User Database & Direct Controls</h2>
-          <p class="text-xs text-slate-400">View complete user records, 4-digit PIN, referrals, grant Pro passes, or delete accounts.</p>
-        </div>
-        <input
-          id="adm-user-search"
-          type="text"
-          oninput="renderAdminUsersTable()"
-          placeholder="Search user by name or phone/email..."
-          class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white w-full sm:w-72 focus:outline-none focus:border-cyan-400"
-        />
+        <h2 class="text-base font-extrabold text-white">Full User Database</h2>
+        <input id="adm-user-search" type="text" oninput="renderAdminUsersTable()" placeholder="Search user..." class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-xs text-white w-full sm:w-72" />
       </div>
-
       <div class="overflow-x-auto max-h-96 overflow-y-auto">
         <table class="w-full text-left text-xs">
           <thead class="border-b border-slate-800 text-slate-400 sticky top-0 bg-[#090d18]">
-            <tr>
-              <th class="py-2.5 px-3">User Name</th>
-              <th class="py-2.5 px-3">Phone / Email</th>
-              <th class="py-2.5 px-3">4-Digit PIN</th>
-              <th class="py-2.5 px-3">Stats (WPM / Refs)</th>
-              <th class="py-2.5 px-3">Subscription & Expiry</th>
-              <th class="py-2.5 px-3 text-right">Admin Actions</th>
-            </tr>
+            <tr><th class="py-2.5 px-3">User Name</th><th class="py-2.5 px-3">Contact</th><th class="py-2.5 px-3">PIN</th><th class="py-2.5 px-3">WPM / Refs</th><th class="py-2.5 px-3">Plan</th><th class="py-2.5 px-3 text-right">Actions</th></tr>
           </thead>
           <tbody id="adm-users-tbody" class="divide-y divide-slate-800/70"></tbody>
         </table>
       </div>
     </section>
 
+    <!-- UPI UTR VERIFICATION -->
     <section class="neo-card rounded-2xl p-5 space-y-3">
-      <h2 class="text-base font-extrabold text-white">UPI Payment & UTR Verification Queue</h2>
+      <h2 class="text-base font-extrabold text-white">UPI UTR Verification Queue</h2>
       <div class="overflow-x-auto">
         <table class="w-full text-left text-xs">
-          <thead class="border-b border-slate-800 text-slate-400">
-            <tr>
-              <th class="py-2 px-3">User</th>
-              <th class="py-2 px-3">Plan</th>
-              <th class="py-2 px-3">Amount</th>
-              <th class="py-2 px-3">UTR Number</th>
-              <th class="py-2 px-3">Status</th>
-              <th class="py-2 px-3">Action</th>
-            </tr>
-          </thead>
+          <thead class="border-b border-slate-800 text-slate-400"><tr><th class="py-2 px-3">User</th><th class="py-2 px-3">Plan</th><th class="py-2 px-3">Amount</th><th class="py-2 px-3">UTR</th><th class="py-2 px-3">Status</th><th class="py-2 px-3">Action</th></tr></thead>
           <tbody id="adm-payments-tbody" class="divide-y divide-slate-800/70"></tbody>
         </table>
       </div>
     </section>
 
+    <!-- DIRECT PUBLISH SONG -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div class="lg:col-span-5 neo-card rounded-2xl p-5 space-y-3">
         <h2 class="text-base font-extrabold text-white">Publish New Song Directly</h2>
-        <input id="adm-song-title" type="text" placeholder="Song Title (e.g. Apna Bana Le)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
-        <input id="adm-song-artist" type="text" placeholder="Artist (e.g. Arijit Singh)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
+        <input id="adm-song-title" type="text" placeholder="Song Title" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
+        <input id="adm-song-artist" type="text" placeholder="Artist" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
         <div class="grid grid-cols-3 gap-2">
           <select id="adm-song-lang" class="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white">
-            <option value="Hindi">Hindi</option>
-            <option value="Punjabi">Punjabi</option>
-            <option value="Marathi">Marathi</option>
-            <option value="Bengali">Bengali</option>
-            <option value="English">English</option>
-            <option value="Korean">Korean</option>
+            <option value="Hindi">Hindi</option><option value="Punjabi">Punjabi</option><option value="Marathi">Marathi</option><option value="Bengali">Bengali</option><option value="English">English</option><option value="Korean">Korean</option>
           </select>
           <input id="adm-song-wpm" type="number" value="45" placeholder="Target WPM" class="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white" />
           <input id="adm-song-yt" type="text" placeholder="YT ID / Audio URL" class="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white" />
         </div>
-        <textarea id="adm-song-lyrics" rows="4" placeholder="Paste 3 to 4 lines of lyrics (one line per row)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-white"></textarea>
-        <button onclick="adminAddSong()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">
-          Publish Song Live
-        </button>
+        <textarea id="adm-song-lyrics" rows="4" placeholder="Paste lyrics (one line per row)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs font-mono text-white"></textarea>
+        <button onclick="adminAddSong()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Publish Song Live</button>
       </div>
-
       <div class="lg:col-span-7 neo-card rounded-2xl p-5 space-y-3">
-        <h2 class="text-base font-extrabold text-white">Live Cloud Songs (Delete Anytime)</h2>
+        <h2 class="text-base font-extrabold text-white">Live Cloud Songs</h2>
         <div id="adm-cloud-songs-list" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== CUSTOMER SUPPORT & SOCIAL FOOTER ==================== -->
+  <!-- Footer -->
   <footer class="border-t border-slate-800/80 bg-[#05070d]/95 mt-8">
     <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
       <div class="flex flex-wrap items-center gap-3">
         <span class="font-bold text-white">songtyping<span class="text-cyan-400">.in</span></span>
-        <button onclick="shareSiteWhatsApp()" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">Share on WhatsApp</button>
-        <button onclick="shareSiteFacebook()" class="px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-300 border border-blue-500/30 font-semibold">Share on Facebook</button>
+        <span class="text-slate-500">•</span>
+        <span class="font-semibold text-indigo-300">Abhishek Singh Creation (@abhibhdauriya)</span>
+        <button onclick="shareSiteWhatsApp()" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">WhatsApp</button>
+        <button onclick="shareSiteFacebook()" class="px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-300 border border-blue-500/30 font-semibold">Facebook</button>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
         <span>Support:</span>
@@ -670,119 +624,63 @@
     </div>
   </footer>
 
-  <!-- ==================== MODAL: USER SUBMIT SONG LINK ==================== -->
+  <!-- Modals -->
   <div id="submit-song-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="neo-card rounded-2xl max-w-md w-full p-6 space-y-4 relative border border-emerald-500/40">
       <button onclick="closeSubmitSongModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
-      <div>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">Community Song Request</span>
-        <h2 class="text-xl font-extrabold text-white mt-0.5">Submit Song Link</h2>
-        <p class="text-xs text-slate-400 mt-1">Paste a YouTube video, Instagram Reel, or direct MP3 audio link. Admin will review & publish it live!</p>
-      </div>
+      <h2 class="text-xl font-extrabold text-white">Submit Song Link</h2>
       <div class="space-y-3 text-xs">
-        <input id="usr-sub-title" type="text" placeholder="Song Name & Singer (e.g. Bairan - Trending Reel)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-400" />
-        <select id="usr-sub-lang" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white">
-          <option value="Hindi">Hindi</option>
-          <option value="Punjabi">Punjabi</option>
-          <option value="Haryanvi">Haryanvi</option>
-          <option value="English">English</option>
-          <option value="Korean">Korean</option>
-          <option value="Marathi">Marathi</option>
-          <option value="Bengali">Bengali</option>
-        </select>
-        <input id="usr-sub-url" type="url" placeholder="Paste YouTube, Instagram Reel, or Audio Link..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-cyan-400" />
-        <button id="usr-sub-btn" onclick="submitUserSongLink()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-500 text-slate-950">
-          Submit Link for Admin Approval
-        </button>
+        <input id="usr-sub-title" type="text" placeholder="Song Name & Singer" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white" />
+        <select id="usr-sub-lang" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white"><option value="Hindi">Hindi</option><option value="Punjabi">Punjabi</option><option value="Haryanvi">Haryanvi</option><option value="English">English</option><option value="Korean">Korean</option></select>
+        <input id="usr-sub-url" type="url" placeholder="Paste YouTube, Instagram Reel, or Audio Link..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white" />
+        <button id="usr-sub-btn" onclick="submitUserSongLink()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-cyan-500 text-slate-950">Submit Link for Approval</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: REFER & EARN ==================== -->
   <div id="refer-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="neo-card rounded-2xl max-w-md w-full p-6 space-y-4 relative border border-cyan-500/40">
       <button onclick="document.getElementById('refer-modal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
-      <div>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-cyan-400">Refer & Earn Pro Pass</span>
-        <h2 class="text-xl font-extrabold text-white mt-0.5">Invite 3 Friends → Get 7-Day Pro Free!</h2>
-        <p class="text-xs text-slate-400 mt-1">Share your personal invite link on WhatsApp or Facebook. Every 3 friends who sign up unlock 7 days of Unlimited Pro access automatically.</p>
-      </div>
+      <h2 class="text-xl font-extrabold text-white">Invite 3 Friends → Get 7-Day Pro Free!</h2>
       <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-        <div class="flex justify-between text-xs">
-          <span class="text-slate-400">Your Referral Progress:</span>
-          <span id="refer-modal-count" class="font-mono font-bold text-amber-300">0 / 3 Friends Joined</span>
-        </div>
-        <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden">
-          <div id="refer-modal-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-emerald-400"></div>
-        </div>
+        <div class="flex justify-between text-xs"><span class="text-slate-400">Progress:</span><span id="refer-modal-count" class="font-mono font-bold text-amber-300">0 / 3</span></div>
+        <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden"><div id="refer-modal-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-emerald-400"></div></div>
       </div>
-      <div class="space-y-2">
-        <input id="refer-link-box" type="text" readonly class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono text-cyan-300" />
-        <div class="grid grid-cols-3 gap-2">
-          <button onclick="copyReferralLink()" class="py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white">Copy Link</button>
-          <button onclick="shareReferralWhatsApp()" class="py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950">WhatsApp</button>
-          <button onclick="shareReferralFacebook()" class="py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Facebook</button>
-        </div>
+      <input id="refer-link-box" type="text" readonly class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono text-cyan-300" />
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="copyReferralLink()" class="py-2 rounded-xl text-xs font-bold bg-slate-800 text-white">Copy</button>
+        <button onclick="shareReferralWhatsApp()" class="py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950">WhatsApp</button>
+        <button onclick="shareReferralFacebook()" class="py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Facebook</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== CUSTOMER SUPPORT MODAL ==================== -->
   <div id="support-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="neo-card rounded-2xl max-w-md w-full p-6 space-y-4 relative border border-emerald-500/40">
       <button onclick="closeSupportModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
-      <div>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400">24/7 Help Desk</span>
-        <h2 class="text-xl font-extrabold text-white mt-0.5">Customer Support</h2>
-        <p class="text-xs text-slate-400 mt-1">For UPI Pass activation, account help, or song requests, reach out directly:</p>
-      </div>
+      <h2 class="text-xl font-extrabold text-white">Customer Support</h2>
       <div class="space-y-2.5 text-xs">
         <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
-          <div>
-            <span class="text-slate-400 block">Phone / WhatsApp Support</span>
-            <span class="text-sm font-mono font-bold text-emerald-300">+91 8810915344</span>
-          </div>
-          <div class="flex gap-1.5">
-            <a href="tel:+918810915344" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold">Call</a>
-            <a href="https://wa.me/918810915344?text=Hello%20songtyping.in%20Support" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold">WhatsApp</a>
-          </div>
+          <div><span class="text-slate-400 block">Phone / WhatsApp</span><span class="text-sm font-mono font-bold text-emerald-300">+91 8810915344</span></div>
+          <div class="flex gap-1.5"><a href="tel:+918810915344" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white font-bold">Call</a><a href="https://wa.me/918810915344" target="_blank" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold">WhatsApp</a></div>
         </div>
         <div class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
-          <div>
-            <span class="text-slate-400 block">Official Support Email</span>
-            <span class="text-sm font-mono font-bold text-cyan-300">singha36161@gmail.com</span>
-          </div>
-          <a href="mailto:singha36161@gmail.com" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 font-bold">Email ↗</a>
+          <div><span class="text-slate-400 block">Email</span><span class="text-sm font-mono font-bold text-cyan-300">singha36161@gmail.com</span></div>
+          <a href="mailto:singha36161@gmail.com" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-200 font-bold">Email ↗</a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== SECRET ADMIN PIN MODAL ==================== -->
   <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="neo-card rounded-2xl max-w-sm w-full p-6 space-y-4 relative border border-fuchsia-500/40">
       <button onclick="closeAdminPinModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
-      <div>
-        <span class="text-[10px] font-bold uppercase tracking-widest text-fuchsia-400">Restricted Access</span>
-        <h2 class="text-lg font-extrabold text-white mt-0.5">Owner Verification PIN</h2>
-        <p class="text-xs text-slate-400 mt-1">Enter your secret admin PIN to unlock full database control.</p>
-      </div>
-      <input
-        id="admin-pin-input"
-        type="password"
-        inputmode="numeric"
-        maxlength="10"
-        onkeydown="if(event.key==='Enter') verifyAdminPin()"
-        placeholder="••••••"
-        class="w-full bg-slate-950 border border-fuchsia-500/50 rounded-xl px-4 py-3 text-center text-2xl tracking-widest font-mono text-white focus:outline-none"
-      />
-      <button onclick="verifyAdminPin()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-fuchsia-500 to-indigo-600 text-white shadow-lg">
-        Unlock Admin Control
-      </button>
+      <h2 class="text-lg font-extrabold text-white">Owner Verification PIN</h2>
+      <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="10" onkeydown="if(event.key==='Enter') verifyAdminPin()" placeholder="••••••" class="w-full bg-slate-950 border border-fuchsia-500/50 rounded-xl px-4 py-3 text-center text-2xl tracking-widest font-mono text-white" />
+      <button onclick="verifyAdminPin()" class="w-full py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-fuchsia-500 to-indigo-600 text-white">Unlock Admin Control</button>
     </div>
   </div>
 
-  <!-- ==================== USER DETAILS INSPECTOR MODAL ==================== -->
   <div id="user-detail-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
     <div class="neo-card rounded-2xl max-w-lg w-full p-6 space-y-4 relative border border-cyan-500/40">
       <button onclick="document.getElementById('user-detail-modal').classList.add('hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
@@ -791,109 +689,49 @@
     </div>
   </div>
 
-  <!-- ==================== PASSES & UPI MODAL ==================== -->
   <div id="passes-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="neo-card rounded-2xl max-w-3xl w-full p-6 space-y-5 relative my-auto">
       <button onclick="closePassesModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Zero-Subscription One-Time Passes</span>
-          <h2 class="text-2xl font-extrabold text-white mt-0.5">Unlock Unlimited Songs & Ad-Free Studio</h2>
-        </div>
-        <button onclick="closePassesModal(); openReferModal();" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">Or Get Free via Refer & Earn 🎁</button>
+        <h2 class="text-2xl font-extrabold text-white">Unlock Unlimited Songs & Ad-Free Studio</h2>
+        <button onclick="closePassesModal(); openReferModal();" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/20 text-cyan-300">Refer & Earn 🎁</button>
       </div>
-
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div onclick="selectPassPlan(29, 7, '7-Day Starter Pass')" id="plan-29" class="plan-card cursor-pointer rounded-xl p-4 bg-slate-950 border-2 border-slate-800">
-          <div class="text-xs font-bold text-slate-400">7-Day Starter</div>
-          <div class="text-2xl font-extrabold text-white font-mono mt-1">₹29 <span class="text-xs font-normal text-slate-400">/ 7d</span></div>
-        </div>
-        <div onclick="selectPassPlan(79, 30, '30-Day Viral Pro Pass')" id="plan-79" class="plan-card cursor-pointer rounded-xl p-4 bg-cyan-500/10 border-2 border-cyan-400">
-          <div class="text-xs font-bold text-cyan-300">30-Day Viral Pro</div>
-          <div class="text-2xl font-extrabold text-white font-mono mt-1">₹79 <span class="text-xs font-normal text-slate-400">/ 30d</span></div>
-        </div>
-        <div onclick="selectPassPlan(299, 365, '365-Day Annual Master Pass')" id="plan-299" class="plan-card cursor-pointer rounded-xl p-4 bg-slate-950 border-2 border-slate-800">
-          <div class="text-xs font-bold text-indigo-300">365-Day Annual</div>
-          <div class="text-2xl font-extrabold text-white font-mono mt-1">₹299 <span class="text-xs font-normal text-slate-400">/ 1yr</span></div>
-        </div>
+        <div onclick="selectPassPlan(29, 7, '7-Day Starter Pass')" id="plan-29" class="plan-card cursor-pointer rounded-xl p-4 bg-slate-950 border-2 border-slate-800"><div class="text-xs font-bold text-slate-400">7-Day Starter</div><div class="text-2xl font-extrabold text-white font-mono mt-1">₹29</div></div>
+        <div onclick="selectPassPlan(79, 30, '30-Day Viral Pro Pass')" id="plan-79" class="plan-card cursor-pointer rounded-xl p-4 bg-cyan-500/10 border-2 border-cyan-400"><div class="text-xs font-bold text-cyan-300">30-Day Viral Pro</div><div class="text-2xl font-extrabold text-white font-mono mt-1">₹79</div></div>
+        <div onclick="selectPassPlan(299, 365, '365-Day Annual Master Pass')" id="plan-299" class="plan-card cursor-pointer rounded-xl p-4 bg-slate-950 border-2 border-slate-800"><div class="text-xs font-bold text-indigo-300">365-Day Annual</div><div class="text-2xl font-extrabold text-white font-mono mt-1">₹299</div></div>
       </div>
-
       <div class="rounded-2xl bg-slate-950 border border-slate-800 p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-        <div class="md:col-span-4 flex flex-col items-center justify-center bg-white p-3 rounded-xl">
-          <img id="upi-qr-img" src="" alt="Scan UPI QR" class="w-40 h-40 object-contain" />
-          <span class="text-[10px] font-bold text-slate-900 mt-1">Scan with GPay / PhonePe / Paytm</span>
-        </div>
-
+        <div class="md:col-span-4 flex flex-col items-center justify-center bg-white p-3 rounded-xl"><img id="upi-qr-img" src="" alt="UPI QR" class="w-40 h-40 object-contain" /></div>
         <div class="md:col-span-8 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] text-slate-400 block">Selected Plan</span>
-              <span id="checkout-plan-label" class="text-base font-extrabold text-white">30-Day Viral Pro Pass — ₹79</span>
-            </div>
+            <span id="checkout-plan-label" class="text-base font-extrabold text-white">30-Day Viral Pro Pass — ₹79</span>
             <select id="upi-handle-select" onchange="refreshUpiQr()" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-mono text-cyan-300">
-              <option value="abhibhdauriya@ybl">abhibhdauriya@ybl</option>
-              <option value="abhibhdauriya@oksbi">abhibhdauriya@oksbi</option>
-              <option value="abhibhdauriya@okicici">abhibhdauriya@okicici</option>
-              <option value="abhibhdauriya@paytm">abhibhdauriya@paytm</option>
+              <option value="abhibhdauriya@ybl">abhibhdauriya@ybl</option><option value="abhibhdauriya@oksbi">abhibhdauriya@oksbi</option><option value="abhibhdauriya@okicici">abhibhdauriya@okicici</option><option value="abhibhdauriya@paytm">abhibhdauriya@paytm</option>
             </select>
           </div>
-
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <button onclick="copyTextValue(document.getElementById('upi-handle-select').value, 'UPI ID')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-cyan-300 font-mono">Copy UPI ID</button>
-            <button onclick="copyTextValue('8810915344', 'UPI Number')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300 font-mono">Copy: 8810915344</button>
-            <a id="upi-mobile-intent" href="#" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-500/40 text-cyan-200 font-bold">Open UPI App ↗</a>
+            <button onclick="copyTextValue(document.getElementById('upi-handle-select').value, 'UPI ID')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-cyan-300 font-mono">Copy UPI ID</button>
+            <button onclick="copyTextValue('8810915344', 'UPI Number')" class="px-3 py-1.5 rounded-lg bg-slate-900 text-emerald-300 font-mono">Copy: 8810915344</button>
+            <a id="upi-mobile-intent" href="#" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 text-cyan-200 font-bold">Open UPI App ↗</a>
           </div>
-
-          <div class="pt-2 border-t border-slate-800 space-y-2">
-            <label class="text-xs text-slate-300 font-semibold block">Enter 12-Digit UPI UTR Number:</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="utr-input" type="text" maxlength="16" placeholder="e.g. 434512987654" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm font-mono text-white" />
-              <button onclick="activatePassWithUtr()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950">Verify & Unlock</button>
-            </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="utr-input" type="text" maxlength="16" placeholder="12-Digit UPI UTR Number" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2 text-sm font-mono text-white" />
+            <button onclick="activatePassWithUtr()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-gradient-to-r from-emerald-400 to-teal-500 text-slate-950">Verify & Unlock</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== 4-DIGIT PIN LOGIN / REGISTER MODAL ==================== -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="neo-card rounded-2xl max-w-md w-full p-6 space-y-5 relative">
+    <div class="neo-card rounded-2xl max-w-md w-full p-6 space-y-4 relative">
       <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-lg font-bold">✕</button>
-      <div>
-        <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Instant Cloud Login</span>
-        <h2 class="text-xl font-extrabold text-white mt-0.5">Login or Create Account</h2>
-        <p class="text-xs text-slate-400 mt-1">Enter your Name, Mobile/Email, and choose a 4-digit PIN to save your stats & referrals.</p>
-      </div>
-
-      <div class="space-y-3">
-        <div>
-          <label class="text-[11px] text-slate-400 block mb-1">Full Name</label>
-          <input id="pin-auth-name" type="text" placeholder="e.g. Abhishek Singh" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-cyan-400" />
-        </div>
-
-        <div>
-          <label class="text-[11px] text-slate-400 block mb-1">Mobile Number or Email</label>
-          <input id="pin-auth-contact" type="text" placeholder="e.g. 9876543210 or you@gmail.com" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono focus:outline-none focus:border-cyan-400" />
-        </div>
-
-        <div>
-          <label class="text-[11px] text-slate-400 block mb-1">Choose 4-Digit PIN (Remember this PIN for future login)</label>
-          <input
-            id="pin-auth-code"
-            type="password"
-            inputmode="numeric"
-            maxlength="4"
-            onkeydown="if(event.key==='Enter') handleFourDigitPinAuth()"
-            placeholder="••••"
-            class="w-full bg-slate-950 border border-cyan-500/50 rounded-xl px-4 py-2.5 text-center text-2xl tracking-[0.5em] font-mono text-white focus:outline-none"
-          />
-        </div>
-
-        <button id="pin-auth-submit-btn" onclick="handleFourDigitPinAuth()" class="w-full py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg">
-          Continue with 4-Digit PIN
-        </button>
-      </div>
+      <h2 class="text-xl font-extrabold text-white">Login or Create Account (4-Digit PIN)</h2>
+      <input id="pin-auth-name" type="text" placeholder="Full Name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+      <input id="pin-auth-contact" type="text" placeholder="Mobile Number or Email" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white font-mono" />
+      <input id="pin-auth-code" type="password" inputmode="numeric" maxlength="4" onkeydown="if(event.key==='Enter') handleFourDigitPinAuth()" placeholder="4-Digit PIN (••••)" class="w-full bg-slate-950 border border-cyan-500/50 rounded-xl px-4 py-2.5 text-center text-2xl tracking-[0.5em] font-mono text-white" />
+      <button id="pin-auth-submit-btn" onclick="handleFourDigitPinAuth()" class="w-full py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Continue with 4-Digit PIN</button>
     </div>
   </div>
 
@@ -909,416 +747,350 @@
     if (incomingRefCode) localStorage.setItem('songtyping_incoming_ref', incomingRefCode);
 
     const DEFAULT_SONGS = [
-      {
-        id: 'kesariya',
-        title: 'Kesariya (Brahmastra)',
-        artist: 'Arijit Singh • Pritam',
-        lang: 'Hindi',
-        tag: 'SUPERHIT',
-        targetWpm: 42,
-        mediaType: 'youtube',
-        ytId: 'BddP6PYo2gs',
-        nativeKeys: ['क', 'स', 'र', 'य', 'ा', 'ि', 'ी', 'े', 'ै', 'ो', 'ं', 'ह', 'प'],
-        lines: [
-          { start: 14, end: 20, roman: 'Mujhko itna bataye koi', native: 'मुझको इतना बताये कोई', missing: 'Mujhko _____ bataye koi' },
-          { start: 20, end: 27, roman: 'Kaise tujhse dil na lagaye koi', native: 'कैसे तुझसे दिल ना लगाये कोई', missing: 'Kaise tujhse ___ na lagaye koi' },
-          { start: 27, end: 33, roman: 'Rabba ne tujhko banane mein', native: 'रब्बा ने तुझको बनाने में', missing: 'Rabba ne tujhko ______ mein' },
-          { start: 33, end: 41, roman: 'Kar di hain husn ki khaali tijoriyan', native: 'कर दी हैं हुस्न की खाली तिजोरियाँ', missing: 'Kar di hain husn ki ______ tijoriyan' }
-        ]
-      },
-      {
-        id: 'tauba',
-        title: 'Tauba Tauba (Viral Reel)',
-        artist: 'Karan Aujla • Bad Newz',
-        lang: 'Punjabi',
-        tag: 'VIRAL REEL',
-        targetWpm: 58,
-        mediaType: 'youtube',
-        ytId: 'LK7-_dgAVQE',
-        nativeKeys: ['ਤ', 'ੌ', 'ਬ', 'ਾ', 'ਹ', 'ੁ', 'ਸ', 'ਨ', 'ਿ', 'ਕ', 'ਲ', 'ਗ', 'ਈ'],
-        lines: [
-          { start: 16, end: 22, roman: 'Husn tera tauba tauba tauba tauba', native: 'ਹੁਸਨ ਤੇਰਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ', missing: 'Husn tera _____ tauba tauba tauba' },
-          { start: 22, end: 28, roman: 'Uff ni aakad teri ni', native: 'ਉੱਫ ਨੀ ਆਕੜ ਤੇਰੀ ਨੀ', missing: 'Uff ni _____ teri ni' },
-          { start: 28, end: 34, roman: 'Gabhru nu maar mukaundi ni', native: 'ਗੱਭਰੂ ਨੂੰ ਮਾਰ ਮੁਕਾਉਂਦੀ ਨੀ', missing: 'Gabhru nu ____ mukaundi ni' },
-          { start: 34, end: 40, roman: 'Akh teri surme bhari ni', native: 'ਅੱਖ ਤੇਰੀ ਸੁਰਮੇ ਭਰੀ ਨੀ', missing: 'Akh teri _____ bhari ni' }
-        ]
-      },
-      {
-        id: 'husn',
-        title: 'Husn (Insta Trending)',
-        artist: 'Anuv Jain',
-        lang: 'Hindi',
-        tag: 'BEGINNER',
-        targetWpm: 36,
-        mediaType: 'youtube',
-        ytId: 'gJLVT_THnog',
-        nativeKeys: ['द', 'ख', 'ो', 'ह', 'ु', 'स', 'न', 'क', 'ा', 'ि', 'े', 'म', 'ल'],
-        lines: [
-          { start: 12, end: 18, roman: 'Dekho dekho kaisi baatein yahan ki', native: 'देखो देखो कैसी बातें यहाँ की', missing: 'Dekho dekho kaisi ______ yahan ki' },
-          { start: 18, end: 24, roman: 'Hain saath par hain saath na bhi', native: 'हैं साथ पर हैं साथ ना भी', missing: 'Hain saath par hain _____ na bhi' },
-          { start: 24, end: 30, roman: 'Kya itni aasaan hain', native: 'क्या इतनी आसान हैं', missing: 'Kya itni ______ hain' },
-          { start: 30, end: 37, roman: 'Dekho dekho jaise mere iraadey', native: 'देखो देखो जैसे मेरे इरादे', missing: 'Dekho dekho jaise mere ______' }
-        ]
-      },
-      {
-        id: 'apt',
-        title: 'APT. (Global Viral Reel)',
-        artist: 'ROSÉ & Bruno Mars',
-        lang: 'Korean',
-        tag: 'GLOBAL VIRAL',
-        targetWpm: 62,
-        mediaType: 'youtube',
-        ytId: 'ekr2nIex040',
-        nativeKeys: ['아', '파', '트', '채', '영', '이', '가', '좋', '아', '하', '는'],
-        lines: [
-          { start: 10, end: 16, roman: 'Chaeyeongi ga johahaneun random game', native: '채영이가 좋아하는 랜덤 게임', missing: 'Chaeyeongi ga johahaneun ______ game' },
-          { start: 16, end: 22, roman: 'Apateu apateu apateu apateu', native: '아파트 아파트 아파트 아파트', missing: 'Apateu ______ apateu apateu' },
-          { start: 22, end: 28, roman: 'Kissy face kissy face sent to your phone', native: '키시 페이스 보냈어 네 폰으로', missing: 'Kissy face kissy face ____ to your phone' },
-          { start: 28, end: 35, roman: 'Hold on hold on I am on my way', native: '잠깐만 기다려 내가 가고 있어', missing: 'Hold on hold on I am on my ___' }
-        ]
-      },
-      {
-        id: 'blinding',
-        title: 'Blinding Lights (Global Classic)',
-        artist: 'The Weeknd',
-        lang: 'English',
-        tag: 'PRO SPEED',
-        targetWpm: 65,
-        mediaType: 'youtube',
-        ytId: '4NRXx6U8ABQ',
-        nativeKeys: [],
-        lines: [
-          { start: 27, end: 34, roman: 'I have been tryna call I have been on my own for long enough', native: 'I have been tryna call I have been on my own for long enough', missing: 'I have been _____ call I have been on my own' },
-          { start: 54, end: 61, roman: 'I said ooh I am blinded by the lights', native: 'I said ooh I am blinded by the lights', missing: 'I said ooh I am _______ by the lights' },
-          { start: 61, end: 68, roman: 'No I cannot sleep until I feel your touch', native: 'No I cannot sleep until I feel your touch', missing: 'No I cannot _____ until I feel your touch' },
-          { start: 68, end: 76, roman: 'I am running out of time cause I can see the sun light up the sky', native: 'I am running out of time cause I can see the sun light up the sky', missing: 'I am running out of ____ cause I can see the sun' }
-        ]
-      }
+      { id: 'kesariya', title: 'Kesariya (Brahmastra)', artist: 'Arijit Singh • Pritam', lang: 'Hindi', tag: 'SUPERHIT', targetWpm: 42, mediaType: 'youtube', ytId: 'BddP6PYo2gs', nativeKeys: ['क','स','र','य','ा','ि','ी','े','ै','ो','ं','ह','प'], lines: [{ start: 14, end: 20, roman: 'Mujhko itna bataye koi', native: 'मुझको इतना बताये कोई', missing: 'Mujhko _____ bataye koi' }, { start: 20, end: 27, roman: 'Kaise tujhse dil na lagaye koi', native: 'कैसे तुझसे दिल ना लगाये कोई', missing: 'Kaise tujhse ___ na lagaye koi' }, { start: 27, end: 33, roman: 'Rabba ne tujhko banane mein', native: 'रब्बा ने तुझको बनाने में', missing: 'Rabba ne tujhko ______ mein' }, { start: 33, end: 41, roman: 'Kar di hain husn ki khaali tijoriyan', native: 'कर दी हैं हुस्न की खाली तिजोरियाँ', missing: 'Kar di hain husn ki ______ tijoriyan' }] },
+      { id: 'tauba', title: 'Tauba Tauba (Viral Reel)', artist: 'Karan Aujla • Bad Newz', lang: 'Punjabi', tag: 'VIRAL REEL', targetWpm: 58, mediaType: 'youtube', ytId: 'LK7-_dgAVQE', nativeKeys: ['ਤ','ੌ','ਬ','ਾ','ਹ','ੁ','ਸ','ਨ','ਿ','ਕ','ਲ','ਗ','ਈ'], lines: [{ start: 16, end: 22, roman: 'Husn tera tauba tauba tauba tauba', native: 'ਹੁਸਨ ਤੇਰਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ', missing: 'Husn tera _____ tauba tauba tauba' }, { start: 22, end: 28, roman: 'Uff ni aakad teri ni', native: 'ਉੱਫ ਨੀ ਆਕੜ ਤੇਰੀ ਨੀ', missing: 'Uff ni _____ teri ni' }, { start: 28, end: 34, roman: 'Gabhru nu maar mukaundi ni', native: 'ਗੱਭਰੂ ਨੂੰ ਮਾਰ ਮੁਕਾਉਂਦੀ ਨੀ', missing: 'Gabhru nu ____ mukaundi ni' }, { start: 34, end: 40, roman: 'Akh teri surme bhari ni', native: 'ਅੱਖ ਤੇਰੀ ਸੁਰਮੇ ਭਰੀ ਨੀ', missing: 'Akh teri _____ bhari ni' }] },
+      { id: 'husn', title: 'Husn (Insta Trending)', artist: 'Anuv Jain', lang: 'Hindi', tag: 'BEGINNER', targetWpm: 36, mediaType: 'youtube', ytId: 'gJLVT_THnog', nativeKeys: ['द','ख','ो','ह','ु','स','न','क','ा','ि','े','म','ल'], lines: [{ start: 12, end: 18, roman: 'Dekho dekho kaisi baatein yahan ki', native: 'देखो देखो कैसी बातें यहाँ की', missing: 'Dekho dekho kaisi ______ yahan ki' }, { start: 18, end: 24, roman: 'Hain saath par hain saath na bhi', native: 'हैं साथ पर हैं साथ ना भी', missing: 'Hain saath par hain _____ na bhi' }, { start: 24, end: 30, roman: 'Kya itni aasaan hain', native: 'क्या इतनी आसान हैं', missing: 'Kya itni ______ hain' }, { start: 30, end: 37, roman: 'Dekho dekho jaise mere iraadey', native: 'देखो देखो जैसे मेरे इरादे', missing: 'Dekho dekho jaise mere ______' }] },
+      { id: 'apt', title: 'APT. (Global Viral Reel)', artist: 'ROSÉ & Bruno Mars', lang: 'Korean', tag: 'GLOBAL VIRAL', targetWpm: 62, mediaType: 'youtube', ytId: 'ekr2nIex040', nativeKeys: ['아','파','트','채','영','이','가','좋','아','하','는'], lines: [{ start: 10, end: 16, roman: 'Chaeyeongi ga johahaneun random game', native: '채영이가 좋아하는 랜덤 게임', missing: 'Chaeyeongi ga johahaneun ______ game' }, { start: 16, end: 22, roman: 'Apateu apateu apateu apateu', native: '아파트 아파트 아파트 아파트', missing: 'Apateu ______ apateu apateu' }, { start: 22, end: 28, roman: 'Kissy face kissy face sent to your phone', native: '키시 페이스 보냈어 네 폰으로', missing: 'Kissy face kissy face ____ to your phone' }, { start: 28, end: 35, roman: 'Hold on hold on I am on my way', native: '잠깐만 기다려 내가 가고 있어', missing: 'Hold on hold on I am on my ___' }] },
+      { id: 'blinding', title: 'Blinding Lights (Global Classic)', artist: 'The Weeknd', lang: 'English', tag: 'PRO SPEED', targetWpm: 65, mediaType: 'youtube', ytId: '4NRXx6U8ABQ', nativeKeys: [], lines: [{ start: 27, end: 34, roman: 'I have been tryna call I have been on my own for long enough', native: 'I have been tryna call I have been on my own for long enough', missing: 'I have been _____ call I have been on my own' }, { start: 54, end: 61, roman: 'I said ooh I am blinded by the lights', native: 'I said ooh I am blinded by the lights', missing: 'I said ooh I am _______ by the lights' }, { start: 61, end: 68, roman: 'No I cannot sleep until I feel your touch', native: 'No I cannot sleep until I feel your touch', missing: 'No I cannot _____ until I feel your touch' }, { start: 68, end: 76, roman: 'I am running out of time cause I can see the sun light up the sky', native: 'I am running out of time cause I can see the sun light up the sky', missing: 'I am running out of ____ cause I can see the sun' }] }
     ];
 
-    let SONGS = [...DEFAULT_SONGS];
-    let cloudSongsCache = [];
-    let pendingSongsCache = [];
-    let adminUsersCache = [];
-    let adminUnlocked = false;
-    let logoTapCount = 0;
-    let logoTapTimer = null;
-
-    let ytPlayer = null;
-    let ytReady = false;
-    let currentSong = SONGS[0];
-    let currentLangFilter = 'all';
-    let currentSpeedFilter = 'all';
-    let searchQuery = '';
-    let gameMode = 'full';
-    let scriptMode = 'roman';
-    let loopLine = false;
-    let rhythmSyncPause = false;
-    let lineIndex = 0;
-    let typedText = '';
-    let startTime = null;
-    let totalKeystrokes = 0;
-    let correctKeystrokes = 0;
-    let streak = 0;
-    let lastCompletedResult = { song: '', wpm: 0, acc: 100 };
-
-    let selectedPlanAmount = 79;
-    let selectedPlanDays = 30;
-    let selectedPlanName = '30-Day Viral Pro Pass';
+    let SONGS = [...DEFAULT_SONGS], cloudSongsCache = [], pendingSongsCache = [], adminUsersCache = [], arcadePacksCache = [], adminUnlocked = false, logoTapCount = 0, logoTapTimer = null;
+    let ytPlayer = null, ytReady = false, currentSong = SONGS[0], currentLangFilter = 'all', currentSpeedFilter = 'all', searchQuery = '', gameMode = 'full', scriptMode = 'roman', loopLine = false, rhythmSyncPause = false;
+    let lineIndex = 0, typedText = '', startTime = null, totalKeystrokes = 0, correctKeystrokes = 0, streak = 0, lastCompletedResult = { song: '', wpm: 0, acc: 100 };
+    let selectedPlanAmount = 79, selectedPlanDays = 30, selectedPlanName = '30-Day Viral Pro Pass';
 
     let userState = JSON.parse(localStorage.getItem('songtyping_v2_user')) || {
-      loggedIn: false,
-      name: 'Guest Typist',
-      contact: '',
-      pin: '',
-      referralCode: '',
-      referralCount: 0,
-      bestWpm: 0,
-      songsCompleted: 0,
-      todayCount: 0,
-      todayDate: new Date().toDateString(),
-      proExpiresAt: 0,
-      activePlanName: 'Free Plan',
-      weakKeys: {},
-      history: [],
-      payments: []
+      loggedIn: false, name: 'Guest Typist', contact: '', pin: '', referralCode: '', referralCount: 0,
+      bestWpm: 0, songsCompleted: 0, todayCount: 0, todayDate: new Date().toDateString(),
+      proExpiresAt: 0, activePlanName: 'Free Plan', weakKeys: {}, history: [], payments: []
     };
-
-    if (userState.todayDate !== new Date().toDateString()) {
-      userState.todayCount = 0;
-      userState.todayDate = new Date().toDateString();
-      saveLocalState();
-    }
+    if (userState.todayDate !== new Date().toDateString()) { userState.todayCount = 0; userState.todayDate = new Date().toDateString(); saveLocalState(); }
 
     function isProActive() { return userState.proExpiresAt && userState.proExpiresAt > Date.now(); }
+    function saveLocalState() { localStorage.setItem('songtyping_v2_user', JSON.stringify(userState)); updateSubscriptionUI(); updateAuthUI(); }
 
-    function saveLocalState() {
-      localStorage.setItem('songtyping_v2_user', JSON.stringify(userState));
-      updateSubscriptionUI();
-      updateAuthUI();
+    // ==================== DYNAMIC LOGO & FAVICON CHANGER ====================
+    function applySiteLogo(url) {
+      if (!url) return;
+      const navImg = document.getElementById('navbar-logo-img');
+      const fallback = document.getElementById('navbar-logo-fallback');
+      if (navImg) { navImg.src = url; navImg.style.display = 'block'; }
+      if (fallback) fallback.classList.add('hidden');
+      const fav = document.getElementById('dynamic-favicon'), appIcon = document.getElementById('dynamic-apple-icon');
+      if (fav) fav.href = url;
+      if (appIcon) appIcon.href = url;
     }
 
-    // ==================== SOCIAL SHARE & REFER ====================
-    function shareResultWhatsApp() {
-      const text = `🎵 I just typed "${lastCompletedResult.song}" at ${lastCompletedResult.wpm} WPM (${lastCompletedResult.acc}% Accuracy) on songtyping.in! Can you beat my speed? Play free here: https://songtyping.in/`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    async function loadSavedSiteLogo() {
+      try {
+        const { data } = await sb.from('site_settings').select('logo_url').eq('id', 'main').maybeSingle();
+        if (data && data.logo_url) applySiteLogo(data.logo_url);
+      } catch (e) { console.warn(e); }
     }
 
-    function shareResultFacebook() {
-      const shareUrl = `https://songtyping.in/`;
-      const quote = `I typed "${lastCompletedResult.song}" at ${lastCompletedResult.wpm} WPM (${lastCompletedResult.acc}% Accuracy) on songtyping.in!`;
-      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}&quote=${encodeURIComponent(quote)}`, '_blank', 'noopener');
+    async function adminSaveCustomLogo() {
+      const url = document.getElementById('adm-logo-url-input').value.trim();
+      if (!url) { alert('Logo image URL paste karein ya upload karein!'); return; }
+      const { error } = await sb.from('site_settings').upsert({ id: 'main', logo_url: url });
+      if (error) { alert('Error: ' + error.message); return; }
+      applySiteLogo(url);
+      alert('Website Logo aur Browser Tab Icon update ho gaya!');
     }
 
-    function shareSiteWhatsApp() {
-      const text = `🎶 Type along to your favorite Bollywood, Punjabi & Global hits on songtyping.in! Test your typing speed free: https://songtyping.in/`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    function handleLogoFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 450 * 1024) { alert('Image size 450KB se kam rakhein.'); return; }
+      const reader = new FileReader();
+      reader.onload = function(e) { document.getElementById('adm-logo-url-input').value = e.target.result; adminSaveCustomLogo(); };
+      reader.readAsDataURL(file);
     }
 
-    function shareSiteFacebook() {
-      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://songtyping.in/')}`, '_blank', 'noopener');
+    // ==================== ARCADE GAMES (SKY SHOOTER & NITRO CAR RACE) ====================
+    const DEFAULT_ARCADE_WORDS = ['kesariya', 'tauba', 'arijit', 'rhythm', 'music', 'bollywood', 'punjabi', 'speed', 'turbo', 'nitro', 'melody', 'chorus', 'lyrics', 'winner', 'champion', 'abhishek', 'songtyping', 'galaxy', 'meteor', 'rocket'];
+    let skyWords = [], skyTimer = null, skySpawnTimer = null, skyScore = 0, skyLives = 3, skyLevel = 1;
+    let carTimer = null, carBotPos = 0, carPlayerPos = 0, carPromptText = '', carStartTime = null;
+
+    function getSelectedArcadeWords() {
+      const sel = document.getElementById('arcade-pack-select')?.value || 'default';
+      if (sel === 'default') return DEFAULT_ARCADE_WORDS;
+      const found = arcadePacksCache.find(p => p.id === sel);
+      return (found && found.words_list && found.words_list.length > 0) ? found.words_list : DEFAULT_ARCADE_WORDS;
     }
 
-    function shareScoreCard() {
-      copyTextValue(`I typed "${lastCompletedResult.song}" at ${lastCompletedResult.wpm} WPM (${lastCompletedResult.acc}% Accuracy) on songtyping.in!`, 'Score Text');
+    function selectArcadeMode(mode) {
+      document.getElementById('arena-sky-game').classList.toggle('hidden', mode !== 'sky');
+      document.getElementById('arena-car-game').classList.toggle('hidden', mode !== 'car');
+      document.getElementById('tab-game-sky').className = `px-3.5 py-1.5 rounded-lg text-xs font-extrabold ${mode === 'sky' ? 'bg-cyan-400 text-slate-950' : 'text-slate-400'}`;
+      document.getElementById('tab-game-car').className = `px-3.5 py-1.5 rounded-lg text-xs font-extrabold ${mode === 'car' ? 'bg-amber-400 text-slate-950' : 'text-slate-400'}`;
     }
 
-    function getMyReferralLink() {
-      const code = userState.referralCode || (userState.contact ? userState.contact.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase() : 'SONGS1');
-      return `https://songtyping.in/?ref=${code}`;
+    function startSkyGame() {
+      clearInterval(skyTimer); clearInterval(skySpawnTimer);
+      skyWords = []; skyScore = 0; skyLives = 3; skyLevel = 1;
+      document.getElementById('sky-score').textContent = '0';
+      document.getElementById('sky-level').textContent = '1';
+      document.getElementById('sky-lives').textContent = '❤️❤️❤️';
+      document.getElementById('sky-overlay').classList.add('hidden');
+      const inp = document.getElementById('sky-input'); inp.disabled = false; inp.value = ''; inp.focus();
+      spawnSkyWord();
+      skySpawnTimer = setInterval(spawnSkyWord, 2200);
+      skyTimer = setInterval(updateSkyGameLoop, 80);
     }
 
+    function spawnSkyWord() {
+      const pool = getSelectedArcadeWords();
+      const word = pool[Math.floor(Math.random() * pool.length)];
+      skyWords.push({ id: Date.now() + Math.random(), text: word, x: 10 + Math.random() * 72, y: 0 });
+    }
+
+    function updateSkyGameLoop() {
+      const speed = 1.1 + (skyLevel * 0.25);
+      skyWords.forEach(w => w.y += speed);
+      const missed = skyWords.filter(w => w.y >= 88);
+      if (missed.length > 0) {
+        skyLives -= missed.length;
+        skyWords = skyWords.filter(w => w.y < 88);
+        document.getElementById('sky-lives').textContent = skyLives > 0 ? '❤️'.repeat(skyLives) : '💀';
+        if (skyLives <= 0) {
+          clearInterval(skyTimer); clearInterval(skySpawnTimer);
+          document.getElementById('sky-input').disabled = true;
+          const ov = document.getElementById('sky-overlay');
+          ov.classList.remove('hidden');
+          ov.innerHTML = `<h3 class="text-2xl font-extrabold text-rose-400">GAME OVER!</h3><p class="text-sm text-white mt-1">Final Sky Score: ${skyScore} Points</p><button onclick="startSkyGame()" class="mt-3 px-4 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950">Play Again</button>`;
+          return;
+        }
+      }
+      document.getElementById('sky-words-layer').innerHTML = skyWords.map(w => `<div style="left:${w.x}%; top:${w.y}%;" class="absolute px-2.5 py-1 rounded-lg bg-indigo-600/90 border border-cyan-400 font-mono text-xs sm:text-sm font-bold text-white shadow-lg">☄️ ${w.text}</div>`).join('');
+    }
+
+    function handleSkyTyping() {
+      const inp = document.getElementById('sky-input'), val = inp.value.trim().toLowerCase();
+      const idx = skyWords.findIndex(w => w.text.toLowerCase() === val);
+      if (idx !== -1) {
+        skyWords.splice(idx, 1);
+        skyScore += 10;
+        skyLevel = 1 + Math.floor(skyScore / 50);
+        document.getElementById('sky-score').textContent = skyScore;
+        document.getElementById('sky-level').textContent = skyLevel;
+        inp.value = '';
+      }
+    }
+
+    function startCarRace() {
+      clearInterval(carTimer);
+      const pool = getSelectedArcadeWords();
+      carPromptText = Array.from({ length: 8 }, () => pool[Math.floor(Math.random() * pool.length)]).join(' ');
+      carPlayerPos = 0; carBotPos = 0; carStartTime = Date.now();
+      document.getElementById('car-player-bar').style.width = '0%'; document.getElementById('car-player-icon').style.left = '2%'; document.getElementById('car-player-pct').textContent = '0%';
+      document.getElementById('car-bot-bar').style.width = '0%'; document.getElementById('car-bot-icon').style.left = '2%'; document.getElementById('car-bot-pct').textContent = '0%';
+      renderCarTarget('');
+      const inp = document.getElementById('car-input'); inp.disabled = false; inp.value = ''; inp.focus();
+      carTimer = setInterval(() => {
+        carBotPos = Math.min(100, carBotPos + 1.4);
+        document.getElementById('car-bot-bar').style.width = `${carBotPos}%`;
+        document.getElementById('car-bot-icon').style.left = `${Math.min(90, carBotPos)}%`;
+        document.getElementById('car-bot-pct').textContent = `${Math.round(carBotPos)}%`;
+        if (carBotPos >= 100 && carPlayerPos < 100) {
+          clearInterval(carTimer); inp.disabled = true;
+          document.getElementById('car-target-text').innerHTML = `<span class="text-rose-400">🚘 Rival Bot Won the Race! Click Start Race to try again.</span>`;
+        }
+      }, 300);
+    }
+
+    function renderCarTarget(typed) {
+      let html = '';
+      for (let i = 0; i < carPromptText.length; i++) {
+        const exp = carPromptText[i], typ = typed[i];
+        if (typ === undefined) html += i === typed.length ? `<span class="border-b-2 border-amber-400 text-white bg-amber-500/20 px-0.5">${exp === ' ' ? '&nbsp;' : exp}</span>` : `<span class="text-slate-400">${exp}</span>`;
+        else if (typ === exp) html += `<span class="text-emerald-400">${exp}</span>`;
+        else html += `<span class="text-rose-400 bg-rose-500/20 underline">${exp === ' ' ? '␣' : exp}</span>`;
+      }
+      document.getElementById('car-target-text').innerHTML = html;
+    }
+
+    function handleCarTyping() {
+      const inp = document.getElementById('car-input'), val = inp.value;
+      let correct = 0;
+      for (let i = 0; i < val.length; i++) if (val[i] === carPromptText[i]) correct++;
+      carPlayerPos = Math.min(100, Math.round((correct / carPromptText.length) * 100));
+      const mins = Math.max((Date.now() - carStartTime) / 60000, 0.03);
+      const wpm = Math.round((correct / 5) / mins);
+      document.getElementById('car-wpm-readout').textContent = `${wpm} WPM`;
+      document.getElementById('car-player-bar').style.width = `${carPlayerPos}%`;
+      document.getElementById('car-player-icon').style.left = `${Math.min(90, carPlayerPos)}%`;
+      document.getElementById('car-player-pct').textContent = `${carPlayerPos}%`;
+      renderCarTarget(val);
+      if (carPlayerPos >= 100) {
+        clearInterval(carTimer); inp.disabled = true;
+        document.getElementById('car-target-text').innerHTML = `<span class="text-emerald-400">🏆 YOU WON THE RACE AT ${wpm} WPM!</span>`;
+      }
+    }
+
+    async function fetchArcadePacks() {
+      try {
+        const { data } = await sb.from('arcade_games').select('*').order('created_at', { ascending: false });
+        if (data) {
+          arcadePacksCache = data;
+          const sel = document.getElementById('arcade-pack-select');
+          if (sel) sel.innerHTML = `<option value="default">Default Mixed Pack (Bollywood & Speed)</option>` + data.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
+        }
+      } catch (e) { console.warn(e); }
+    }
+
+    async function adminAddArcadePack() {
+      const title = document.getElementById('adm-game-title').value.trim();
+      const rawWords = document.getElementById('adm-game-words').value.split(',').map(w => w.trim()).filter(Boolean);
+      if (!title || rawWords.length < 3) { alert('Enter Pack Name and at least 3 comma-separated words.'); return; }
+      const { error } = await sb.from('arcade_games').insert({ title, mode: 'sky', words_list: rawWords });
+      if (error) { alert('Error: ' + error.message); return; }
+      alert('Game Word Pack Published!');
+      document.getElementById('adm-game-title').value = '';
+      document.getElementById('adm-game-words').value = '';
+      await fetchArcadePacks();
+      loadAdminDashboardData();
+    }
+
+    async function adminDeleteArcadePack(id) {
+      await sb.from('arcade_games').delete().eq('id', id);
+      await fetchArcadePacks();
+      loadAdminDashboardData();
+    }
+
+    // ==================== 1v1 MULTIPLAYER BATTLE ROOM ENGINE ====================
+    let activeBattleRoom = null, battleRole = null, battleChannel = null, btlFullText = '', btlStartTime = null, btlSyncThrottle = 0;
+
+    function populateBattleSongs() {
+      const sel = document.getElementById('btl-song-select');
+      if (!sel) return;
+      sel.innerHTML = SONGS.filter(s => s.lines && s.lines.length > 0).map(s => `<option value="${s.id}">${s.title} (${s.lang})</option>`).join('');
+      if (userState.loggedIn) { document.getElementById('btl-host-name').value = userState.name; document.getElementById('btl-guest-name').value = userState.name; }
+    }
+
+    async function createBattleRoom() {
+      const hostName = document.getElementById('btl-host-name').value.trim() || 'Player 1';
+      const songId = document.getElementById('btl-song-select').value;
+      const songObj = SONGS.find(s => s.id === songId) || SONGS[0];
+      const roomCode = 'FF' + Math.floor(1000 + Math.random() * 9000);
+      const { data, error } = await sb.from('battle_rooms').insert({ room_code: roomCode, song_id: songObj.id, song_title: songObj.title, yt_id: songObj.ytId, lyrics_lines: songObj.lines, host_name: hostName, status: 'waiting' }).select().single();
+      if (error) { alert('Room error: ' + error.message); return; }
+      battleRole = 'host';
+      enterBattleArena(data);
+    }
+
+    async function joinBattleRoom() {
+      const guestName = document.getElementById('btl-guest-name').value.trim() || 'Player 2';
+      const roomCode = document.getElementById('btl-join-code').value.trim().toUpperCase();
+      if (roomCode.length < 4) { alert('Enter a valid Room ID!'); return; }
+      const { data: room, error } = await sb.from('battle_rooms').select('*').eq('room_code', roomCode).maybeSingle();
+      if (error || !room) { alert('Room ID not found!'); return; }
+      const { data: updated, error: upErr } = await sb.from('battle_rooms').update({ guest_name: guestName }).eq('room_code', roomCode).select().single();
+      if (upErr) { alert('Join error: ' + upErr.message); return; }
+      battleRole = 'guest';
+      enterBattleArena(updated);
+    }
+
+    function enterBattleArena(roomData) {
+      activeBattleRoom = roomData;
+      btlFullText = (roomData.lyrics_lines || []).map(l => l.roman).join(' ');
+      btlStartTime = null;
+      document.getElementById('battle-lobby').classList.add('hidden');
+      document.getElementById('battle-arena').classList.remove('hidden');
+      document.getElementById('btl-winner-box').classList.add('hidden');
+      document.getElementById('btl-room-badge').textContent = roomData.room_code;
+      document.getElementById('btl-song-heading').textContent = `Track: ${roomData.song_title}`;
+      document.getElementById('btl-typing-input').value = '';
+      document.getElementById('btl-typing-input').disabled = true;
+      renderBattleLyrics('');
+      updateBattleUI(roomData);
+
+      if (battleChannel) sb.removeChannel(battleChannel);
+      battleChannel = sb.channel('room-' + roomData.room_code)
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'battle_rooms', filter: `room_code=eq.${roomData.room_code}` }, payload => {
+          activeBattleRoom = payload.new;
+          updateBattleUI(payload.new);
+        }).subscribe();
+    }
+
+    function updateBattleUI(room) {
+      document.getElementById('btl-p1-name').textContent = `${room.host_name} (Host)`;
+      document.getElementById('btl-p1-stats').textContent = `${room.host_wpm} WPM • ${room.host_progress}%`;
+      document.getElementById('btl-p1-bar').style.width = `${room.host_progress}%`;
+      document.getElementById('btl-p2-name').textContent = room.guest_name ? `${room.guest_name} (Challenger)` : 'Waiting for opponent...';
+      document.getElementById('btl-p2-stats').textContent = `${room.guest_wpm} WPM • ${room.guest_progress}%`;
+      document.getElementById('btl-p2-bar').style.width = `${room.guest_progress}%`;
+
+      const startBtn = document.getElementById('btl-start-btn'), inp = document.getElementById('btl-typing-input'), banner = document.getElementById('btl-status-banner');
+      if (room.status === 'waiting') {
+        if (battleRole === 'host' && room.guest_name) { startBtn.classList.remove('hidden'); banner.textContent = `${room.guest_name} joined! Click START BATTLE!`; }
+        else if (room.guest_name) banner.textContent = `Connected! Waiting for ${room.host_name} to start...`;
+      } else if (room.status === 'playing') {
+        startBtn.classList.add('hidden');
+        banner.textContent = '🔥 BATTLE LIVE! Type fast to beat your opponent!';
+        if (inp.disabled) { inp.disabled = false; inp.focus(); if (!btlStartTime) btlStartTime = Date.now(); }
+      }
+      if (room.host_finished || room.guest_finished || room.status === 'finished') {
+        inp.disabled = true;
+        const winnerName = room.host_finished ? room.host_name : (room.guest_name || 'Player');
+        document.getElementById('btl-winner-title').textContent = `🏆 BOOYAH! ${winnerName.toUpperCase()} WINS!`;
+        document.getElementById('btl-winner-sub').textContent = `${room.host_name}: ${room.host_wpm} WPM (${room.host_progress}%) vs ${room.guest_name || 'Opponent'}: ${room.guest_wpm} WPM (${room.guest_progress}%)`;
+        document.getElementById('btl-winner-box').classList.remove('hidden');
+      }
+    }
+
+    async function hostStartBattle() { if (activeBattleRoom) await sb.from('battle_rooms').update({ status: 'playing' }).eq('room_code', activeBattleRoom.room_code); }
+
+    function renderBattleLyrics(typed) {
+      let html = '';
+      for (let i = 0; i < btlFullText.length; i++) {
+        const exp = btlFullText[i], typ = typed[i];
+        if (typ === undefined) html += i === typed.length ? `<span class="border-b-2 border-cyan-400 text-white bg-cyan-500/20 px-0.5">${exp === ' ' ? '&nbsp;' : exp}</span>` : `<span class="text-slate-400">${exp}</span>`;
+        else if (typ === exp) html += `<span class="text-emerald-400">${exp}</span>`;
+        else html += `<span class="text-rose-400 bg-rose-500/20 underline">${exp === ' ' ? '␣' : exp}</span>`;
+      }
+      document.getElementById('btl-lyrics-display').innerHTML = html;
+    }
+
+    async function handleBattleTyping() {
+      if (!activeBattleRoom || activeBattleRoom.status !== 'playing') return;
+      const val = document.getElementById('btl-typing-input').value;
+      if (!btlStartTime) btlStartTime = Date.now();
+      let correct = 0;
+      for (let i = 0; i < val.length; i++) if (val[i] === btlFullText[i]) correct++;
+      const progress = Math.min(100, Math.round((correct / Math.max(btlFullText.length, 1)) * 100));
+      const mins = Math.max((Date.now() - btlStartTime) / 60000, 0.03);
+      const wpm = Math.round((correct / 5) / mins);
+      const finished = progress >= 100;
+      renderBattleLyrics(val);
+      if (finished || Date.now() - btlSyncThrottle > 450) {
+        btlSyncThrottle = Date.now();
+        const patch = battleRole === 'host'
+          ? { host_progress: progress, host_wpm: wpm, host_finished: finished, ...(finished ? { status: 'finished' } : {}) }
+          : { guest_progress: progress, guest_wpm: wpm, guest_finished: finished, ...(finished ? { status: 'finished' } : {}) };
+        await sb.from('battle_rooms').update(patch).eq('room_code', activeBattleRoom.room_code);
+      }
+    }
+
+    function copyBattleRoomLink() { if (activeBattleRoom) copyTextValue(activeBattleRoom.room_code, 'Room ID'); }
+    function shareBattleWhatsApp() { if (activeBattleRoom) window.open(`https://wa.me/?text=${encodeURIComponent(`⚔️ 1v1 Song Typing Challenge! Join my Room (ID: ${activeBattleRoom.room_code}) on songtyping.in: https://songtyping.in/?room=${activeBattleRoom.room_code}`)}`, '_blank', 'noopener'); }
+    function shareBattleResultWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(`${document.getElementById('btl-winner-title').textContent}\n${document.getElementById('btl-winner-sub').textContent}\nPlay 1v1 Battle: https://songtyping.in/`)}`, '_blank', 'noopener'); }
+    function leaveBattleRoom() { if (battleChannel) sb.removeChannel(battleChannel); activeBattleRoom = null; document.getElementById('battle-arena').classList.add('hidden'); document.getElementById('battle-lobby').classList.remove('hidden'); }
+
+    // ==================== SOCIAL SHARE, REFER & SUBMIT SONG ====================
+    function shareResultWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(`🎵 I typed "${lastCompletedResult.song}" at ${lastCompletedResult.wpm} WPM (${lastCompletedResult.acc}% Accuracy) on songtyping.in! Play free: https://songtyping.in/`)}`, '_blank', 'noopener'); }
+    function shareResultFacebook() { window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://songtyping.in/')}`, '_blank', 'noopener'); }
+    function shareSiteWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent('🎶 Type along to Bollywood, Punjabi & Global hits on songtyping.in! https://songtyping.in/')}`, '_blank', 'noopener'); }
+    function shareSiteFacebook() { window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://songtyping.in/')}`, '_blank', 'noopener'); }
+    function shareScoreCard() { copyTextValue(`I typed "${lastCompletedResult.song}" at ${lastCompletedResult.wpm} WPM (${lastCompletedResult.acc}% Accuracy) on songtyping.in!`, 'Score Text'); }
+
+    function getMyReferralLink() { return `https://songtyping.in/?ref=${userState.referralCode || 'SONGS1'}`; }
     function openReferModal() {
       if (!userState.loggedIn) { openAuthModal(); return; }
-      const count = userState.referralCount || 0;
-      const mod = count % 3;
-      document.getElementById('refer-modal-count').textContent = `${count} Friends Joined (${mod}/3 toward next 7-Day Pro Pass)`;
+      const count = userState.referralCount || 0, mod = count % 3;
+      document.getElementById('refer-modal-count').textContent = `${count} Friends Joined (${mod}/3 toward 7-Day Pro)`;
       document.getElementById('refer-modal-bar').style.width = `${Math.min(100, (mod / 3) * 100)}%`;
       document.getElementById('refer-link-box').value = getMyReferralLink();
       document.getElementById('refer-modal').classList.remove('hidden');
     }
-
     function copyReferralLink() { copyTextValue(getMyReferralLink(), 'Referral Link'); }
-
-    function shareReferralWhatsApp() {
-      const text = `🎵 Join me on songtyping.in — type along to viral Bollywood, Punjabi & English songs! Sign up free with my invite link: ${getMyReferralLink()}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    }
-
-    function shareReferralFacebook() {
-      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getMyReferralLink())}`, '_blank', 'noopener');
-    }
-
-    // ==================== USER SUBMIT SONG LINK ====================
-    function openSubmitSongModal() { document.getElementById('submit-song-modal').classList.remove('hidden'); }
-    function closeSubmitSongModal() { document.getElementById('submit-song-modal').classList.add('hidden'); }
-
-    function detectMediaType(url) {
-      const u = url.toLowerCase();
-      if (u.includes('youtube.com') || u.includes('youtu.be')) return 'youtube';
-      if (u.includes('instagram.com')) return 'instagram';
-      return 'audio';
-    }
-
-    function extractYouTubeIdFromUrl(url) {
-      const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([a-zA-Z0-9_-]{11})/);
-      return match ? match[1] : null;
-    }
-
-    async function submitUserSongLink() {
-      const title = document.getElementById('usr-sub-title').value.trim();
-      const lang = document.getElementById('usr-sub-lang').value;
-      const mediaUrl = document.getElementById('usr-sub-url').value.trim();
-
-      if (!title || !mediaUrl) {
-        alert('Please enter Song Name and a valid YouTube, Instagram Reel, or Audio link.');
-        return;
-      }
-
-      const btn = document.getElementById('usr-sub-btn');
-      btn.disabled = true;
-      btn.textContent = 'Submitting...';
-
-      const mediaType = detectMediaType(mediaUrl);
-      const ytId = mediaType === 'youtube' ? (extractYouTubeIdFromUrl(mediaUrl) || 'BddP6PYo2gs') : 'AUDIO_LINK';
-
-      try {
-        const { error } = await sb.from('songs_catalog').insert({
-          title,
-          artist: userState.loggedIn ? `Submitted by ${userState.name}` : 'Community Request',
-          lang,
-          tag: mediaType.toUpperCase(),
-          target_wpm: 45,
-          yt_id: ytId,
-          media_url: mediaUrl,
-          media_type: mediaType,
-          status: 'pending',
-          submitted_by: userState.loggedIn ? `${userState.name} (${userState.contact})` : 'Guest User',
-          lines: []
-        });
-
-        if (error) throw error;
-
-        alert('Song link submitted! Admin will review & publish it soon.');
-        document.getElementById('usr-sub-title').value = '';
-        document.getElementById('usr-sub-url').value = '';
-        closeSubmitSongModal();
-      } catch (e) {
-        alert('Submission error: ' + e.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Submit Link for Admin Approval';
-      }
-    }
-
-    // ==================== SUPPORT & SECRET ADMIN ====================
-    function openSupportModal() { document.getElementById('support-modal').classList.remove('hidden'); }
-    function closeSupportModal() { document.getElementById('support-modal').classList.add('hidden'); }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-        e.preventDefault();
-        openAdminPinModal();
-      }
-    });
-
-    function handleSecretLogoTap() {
-      logoTapCount++;
-      clearTimeout(logoTapTimer);
-      if (logoTapCount >= 5) {
-        logoTapCount = 0;
-        openAdminPinModal();
-        return;
-      }
-      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1500);
-      switchView('studio');
-    }
-
-    if (window.location.hash === '#owner') {
-      setTimeout(() => openAdminPinModal(), 300);
-    }
-
-    function openAdminPinModal() {
-      if (adminUnlocked) {
-        switchView('admin');
-        loadAdminDashboardData();
-        return;
-      }
-      document.getElementById('admin-pin-input').value = '';
-      document.getElementById('admin-pin-modal').classList.remove('hidden');
-      setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
-    }
-
-    function closeAdminPinModal() { document.getElementById('admin-pin-modal').classList.add('hidden'); }
-
-    function verifyAdminPin() {
-      const entered = document.getElementById('admin-pin-input').value.trim();
-      if (entered === ADMIN_PIN) {
-        adminUnlocked = true;
-        closeAdminPinModal();
-        switchView('admin');
-        loadAdminDashboardData();
-      } else {
-        alert('Invalid Owner PIN.');
-      }
-    }
-
-    function lockAdminAndExit() { adminUnlocked = false; switchView('studio'); }
-
-    // ==================== 4-DIGIT PIN AUTH & CLOUD SYNC ====================
-    function extractPinFromRole(roleStr) {
-      if (!roleStr) return '—';
-      if (roleStr.startsWith('pin:')) return roleStr.split(':')[1] || '—';
-      return '—';
-    }
-
-    async function handleFourDigitPinAuth() {
-      const name = document.getElementById('pin-auth-name').value.trim();
-      const contact = document.getElementById('pin-auth-contact').value.trim().toLowerCase();
-      const pin = document.getElementById('pin-auth-code').value.trim();
-
-      if (!name) { alert('Please enter your Full Name.'); return; }
-      if (!contact || contact.length < 5) { alert('Please enter a valid Mobile Number or Email.'); return; }
-      if (!/^\d{4}$/.test(pin)) { alert('Please enter a 4-digit numeric PIN (e.g. 1234).'); return; }
-
-      const btn = document.getElementById('pin-auth-submit-btn');
-      btn.textContent = 'Syncing...';
-      btn.disabled = true;
-
-      try {
-        const { data: existing, error } = await sb.from('users_profile').select('*').eq('contact', contact).maybeSingle();
-        if (error) throw error;
-
-        if (existing) {
-          const savedPin = extractPinFromRole(existing.role);
-          if (savedPin !== '—' && savedPin !== pin) {
-            alert('Incorrect 4-digit PIN for this Mobile/Email.');
-            btn.textContent = 'Continue with 4-Digit PIN';
-            btn.disabled = false;
-            return;
-          }
-          userState.loggedIn = true;
-          userState.name = existing.name || name;
-          userState.contact = contact;
-          userState.pin = pin;
-          userState.referralCode = existing.referral_code || Math.random().toString(36).substring(2, 8).toUpperCase();
-          userState.referralCount = existing.referral_count || 0;
-          userState.bestWpm = Math.max(userState.bestWpm, existing.best_wpm || 0);
-          userState.songsCompleted = Math.max(userState.songsCompleted, existing.songs_completed || 0);
-          const cloudExp = existing.pro_expires_at ? new Date(existing.pro_expires_at).getTime() : 0;
-          userState.proExpiresAt = Math.max(userState.proExpiresAt || 0, cloudExp);
-          if (userState.proExpiresAt > Date.now() && existing.active_plan) userState.activePlanName = existing.active_plan;
-
-          await sb.from('users_profile').update({
-            name: userState.name,
-            role: `pin:${pin}`,
-            referral_code: userState.referralCode,
-            best_wpm: userState.bestWpm,
-            songs_completed: userState.songsCompleted
-          }).eq('contact', contact);
-        } else {
-          const newRefCode = Math.random().toString(36).substring(2, 8).toUpperCase();
-          const refBy = localStorage.getItem('songtyping_incoming_ref') || null;
-
-          userState.loggedIn = true;
-          userState.name = name;
-          userState.contact = contact;
-          userState.pin = pin;
-          userState.referralCode = newRefCode;
-          userState.referralCount = 0;
-
-          await sb.from('users_profile').insert({
-            name,
-            contact,
-            role: `pin:${pin}`,
-            referral_code: newRefCode,
-            referred_by: refBy,
-            referral_count: 0,
-            best_wpm: userState.bestWpm,
-            songs_completed: userState.songsCompleted,
-            pro_expires_at: userState.proExpiresAt > 0 ? new Date(userState.proExpiresAt).toISOString() : null,
-            active_plan: userState.activePlanName,
-            weak_keys: userState.weakKeys
-          });
-
-          if (refBy && refBy !== newRefCode) {
-            const { data: referrer } = await sb.from('users_profile').select('*').eq('referral_code', refBy).maybeSingle();
-            if (referrer) {
-              const updatedCount = (referrer.referral_count || 0) + 1;
-              let updatePayload = { referral_count: updatedCount };
-              if (updatedCount % 3 === 0) {
-                const currentExp = referrer.pro_expires_at ? Math.max(new Date(referrer.pro_expires_at).getTime(), Date.now()) : Date.now();
-                updatePayload.pro_expires_at = new Date(currentExp + 7 * 24 * 60 * 60 * 1000).toISOString();
-                updatePayload.active_plan = '7-Day Referral Reward Pro';
-              }
-              await sb.from('users_profile').update(updatePayload).eq('id', referrer.id);
-            }
-            localStorage.removeItem('songtyping_incoming_ref');
-          }
-        }
-
-        saveLocalState();
-        closeAuthModal();
-        switchView('profile');
-      } catch (e) {
-        alert('Login error: ' + e.message
+    function shareReferralWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(`🎵 Join me on songtyping.in! Sign up free: ${getMyReferralLink()}`)}`, '_blank', 'noopener');
