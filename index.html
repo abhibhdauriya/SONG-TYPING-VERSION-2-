@@ -4,34 +4,57 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="aae120a54a9852c7" />
-  <title>songtyping.in — Music Typing Studio & Battle Arena</title>
+  <title>songtyping.in — India & World Music Lyrics Typing Studio</title>
   <link rel="canonical" href="https://songtyping.in/" />
   <link id="dynamic-favicon" rel="icon" type="image/png" href="logo.png" />
   <link id="dynamic-apple-icon" rel="apple-touch-icon" href="logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gurmukhi:wght@400;600&family=Noto+Sans+Bengali:wght@400;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'Noto Sans Bengali', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'Noto Sans Bengali', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    body { background: radial-gradient(circle at 15% 0%, #0f172a 0%, #05070d 55%, #030408 100%); color: #E2E8F0; font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; }
-    .neo-card { background: linear-gradient(160deg, rgba(17, 24, 39, 0.88), rgba(9, 13, 24, 0.97)); border: 1px solid rgba(99, 102, 241, 0.2); box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.85); }
+    body {
+      background: radial-gradient(circle at 15% 0%, #0f172a 0%, #05070d 55%, #030408 100%);
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+    .neo-card {
+      background: linear-gradient(160deg, rgba(17, 24, 39, 0.88), rgba(9, 13, 24, 0.97));
+      border: 1px solid rgba(99, 102, 241, 0.2);
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+    }
     .caret-blink { animation: blink 1s step-end infinite; }
     @keyframes blink { 50% { border-color: transparent; } }
     .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
-  <!-- NAVBAR -->
+  <!-- ==================== NAVBAR ==================== -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#05070d]/95 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3 cursor-pointer select-none" onclick="handleSecretLogoTap()">
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center font-extrabold text-slate-950 text-lg overflow-hidden">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-cyan-400 via-indigo-500 to-fuchsia-500 flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg shadow-indigo-500/25 overflow-hidden">
           <img id="navbar-logo-img" src="logo.png" alt="♪" onerror="this.style.display='none'; document.getElementById('navbar-logo-fb').style.display='block';" class="w-full h-full object-cover" />
           <span id="navbar-logo-fb" style="display:none;">♪</span>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-extrabold text-lg text-white">songtyping<span class="text-cyan-400">.in</span></span>
+            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">songtyping<span class="text-cyan-400">.in</span></span>
             <span id="nav-plan-badge" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Free</span>
           </div>
           <p class="text-[11px] text-slate-400 hidden sm:block">Abhishek Singh Creation • @abhibhdauriya</p>
@@ -39,39 +62,45 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5">
-        <button onclick="switchView('studio')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Studio</button>
-        <button onclick="switchView('games')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">🎮 Games</button>
-        <button onclick="switchView('battle')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40">⚔️ 1v1 Battle</button>
-        <button onclick="switchView('learn')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">Learn</button>
-        <button onclick="switchView('leaderboard')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">Rankings</button>
-        <button onclick="openPassesModal()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/35">Passes <span id="nav-timer-pill" class="hidden text-[10px] font-mono px-1 rounded bg-emerald-500/20 text-emerald-300"></span></button>
-        <button onclick="openProfileView()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700">Stats <span id="nav-best-wpm" class="hidden text-[10px] text-cyan-300 font-mono">0 WPM</span></button>
+        <button onclick="switchView('studio')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition">Studio</button>
+        <button onclick="switchView('games')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition">🎮 Games</button>
+        <button onclick="switchView('battle')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-rose-500/25 to-orange-500/25 text-rose-300 border border-rose-500/40 hover:opacity-90 transition">⚔️ 1v1 Battle</button>
+        <button onclick="switchView('learn')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition">Learn</button>
+        <button onclick="switchView('leaderboard')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition">Rankings</button>
+        <button onclick="openPassesModal()" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/35 flex items-center gap-1">
+          <span>Passes</span>
+          <span id="nav-timer-pill" class="hidden text-[10px] font-mono px-1 rounded bg-emerald-500/20 text-emerald-300"></span>
+        </button>
+        <button onclick="openProfileView()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700 flex items-center gap-1">
+          <span>Stats</span>
+          <span id="nav-best-wpm" class="hidden text-[10px] text-cyan-300 font-mono">0 WPM</span>
+        </button>
         <button onclick="openSupportModal()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 text-emerald-300 border border-emerald-500/30">Help</button>
         <div id="auth-area"><button onclick="openAuthModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white">Login</button></div>
       </div>
     </div>
   </header>
 
-  <!-- VIEW 1: STUDIO -->
+  <!-- ==================== VIEW 1: TYPING STUDIO ==================== -->
   <main id="view-studio" class="flex-1 max-w-7xl w-full mx-auto px-4 py-5 space-y-5">
     <div id="free-quota-bar" class="neo-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 border border-amber-500/25 text-xs">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">FREE</span>
-        <span>Daily Songs Left: <strong id="free-songs-left" class="font-mono text-white">2 / 2</strong></span>
+        <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">FREE ACCESS</span>
+        <span>Daily Full Songs Left: <strong id="free-songs-left" class="font-mono text-white">2 / 2</strong></span>
         <button onclick="openReferModal()" class="text-cyan-300 hover:underline font-semibold">• Refer 3 Friends = 7-Day Pro 🎁</button>
       </div>
-      <button onclick="openPassesModal()" class="px-3 py-1.5 rounded-xl font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">Unlimited from ₹29 →</button>
+      <button onclick="openPassesModal()" class="px-3.5 py-1.5 rounded-xl font-bold bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950">Go Unlimited from ₹29 (UPI) →</button>
     </div>
 
     <section class="neo-card rounded-2xl p-4 space-y-3">
       <div class="flex flex-col lg:flex-row gap-3">
         <div class="relative flex-1">
-          <input id="song-search-input" type="text" oninput="handleCatalogSearch()" placeholder="Search song or artist..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-4 pr-20 py-2 text-xs text-white focus:outline-none focus:border-cyan-400" />
-          <button onclick="searchOnYouTubePopup()" class="absolute right-1.5 top-1 px-2 py-1 rounded-lg text-[11px] font-bold bg-rose-500/20 text-rose-300">YT ↗</button>
+          <input id="song-search-input" type="text" oninput="handleCatalogSearch()" placeholder="Search song or artist (Arijit Singh, Karan Aujla, ROSÉ, Weeknd)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-4 pr-20 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400" />
+          <button onclick="searchOnYouTubePopup()" class="absolute right-1.5 top-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">YT Find ↗</button>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <button onclick="filterSpeed('all')" data-speed="all" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white">All</button>
-          <button onclick="filterSpeed('beginner')" data-speed="beginner" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">&lt;40</button>
+          <button onclick="filterSpeed('beginner')" data-speed="beginner" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">&lt;40 WPM</button>
           <button onclick="filterSpeed('intermediate')" data-speed="intermediate" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">40-55</button>
           <button onclick="filterSpeed('pro')" data-speed="pro" class="speed-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">55+ Pro</button>
           <button onclick="openSubmitSongModal()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">+ Add Song Link</button>
@@ -83,23 +112,25 @@
           <button onclick="filterLanguage('all')" data-lang="all" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-400 text-slate-950">All</button>
           <button onclick="filterLanguage('Hindi')" data-lang="Hindi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">Hindi</button>
           <button onclick="filterLanguage('Punjabi')" data-lang="Punjabi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">Punjabi</button>
+          <button onclick="filterLanguage('Marathi')" data-lang="Marathi" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">Marathi</button>
+          <button onclick="filterLanguage('Bengali')" data-lang="Bengali" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">Bengali</button>
           <button onclick="filterLanguage('English')" data-lang="English" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">English</button>
           <button onclick="filterLanguage('Korean')" data-lang="Korean" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-900 text-slate-300">Korean</button>
         </div>
         <span id="catalog-count" class="text-[11px] text-slate-400 font-mono">Loading...</span>
       </div>
-      <div id="song-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-48 overflow-y-auto"></div>
+      <div id="song-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-48 overflow-y-auto pr-1"></div>
     </section>
 
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div class="lg:col-span-5 neo-card rounded-2xl p-3 flex flex-col justify-between">
         <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border border-slate-800 flex items-center justify-center">
           <div id="yt-player-mount" class="w-full h-full"></div>
-          <div id="alt-media-mount" class="hidden w-full h-full flex-col items-center justify-center p-4 text-center space-y-2"></div>
+          <div id="alt-media-mount" class="hidden w-full h-full flex-col items-center justify-center p-4 text-center space-y-2 bg-gradient-to-br from-slate-900 to-indigo-950/60"></div>
         </div>
         <div class="flex items-center justify-between mt-2 px-1 text-xs text-slate-400">
-          <div><span id="yt-time-readout" class="font-mono text-cyan-400">0:00 / 0:00</span> • <button onclick="seekToCurrentVerse()" class="underline">Sync</button></div>
-          <a id="yt-external-link" href="https://www.youtube.com/watch?v=BddP6PYo2gs" target="_blank" class="text-cyan-400 hover:underline">Open Media ↗</a>
+          <div><span id="yt-time-readout" class="font-mono text-cyan-400">0:00 / 0:00</span> • <button onclick="seekToCurrentVerse()" class="underline hover:text-cyan-300">Sync to Line</button></div>
+          <a id="yt-external-link" href="https://www.youtube.com/watch?v=BddP6PYo2gs" target="_blank" rel="noopener" class="text-cyan-400 hover:underline">Open Media ↗</a>
         </div>
       </div>
 
@@ -110,8 +141,8 @@
             <span id="song-tag-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-500/15 text-indigo-300">SUPERHIT</span>
             <span id="song-target-wpm" class="text-xs text-slate-400 font-mono">Target: 42 WPM</span>
           </div>
-          <h1 id="song-title" class="text-2xl font-extrabold text-white">Kesariya (Brahmastra)</h1>
-          <p id="song-artist" class="text-xs text-slate-400">Arijit Singh • Pritam</p>
+          <h1 id="song-title" class="text-2xl sm:text-3xl font-extrabold text-white">Kesariya (Brahmastra)</h1>
+          <p id="song-artist" class="text-sm text-slate-400">Arijit Singh • Pritam</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -120,8 +151,8 @@
             <button onclick="setGameMode('missing')" id="mode-missing" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400">Complete Lyrics</button>
           </div>
           <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800">
-            <button onclick="setScriptMode('roman')" id="script-roman" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Roman</button>
-            <button onclick="setScriptMode('native')" id="script-native" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400">Native</button>
+            <button onclick="setScriptMode('roman')" id="script-roman" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">Hinglish / Roman</button>
+            <button onclick="setScriptMode('native')" id="script-native" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-400">Native Script</button>
           </div>
           <button onclick="toggleRhythmSync()" id="btn-rhythm-sync" class="px-2.5 py-1.5 rounded-xl text-xs bg-slate-900 border border-slate-700">Beat Pause: OFF</button>
           <select id="yt-speed-select" onchange="changePlaybackSpeed()" class="px-2 py-1.5 rounded-xl text-xs bg-slate-900 border border-slate-700"><option value="0.75">0.75x</option><option value="1" selected>1.0x</option><option value="1.25">1.25x</option></select>
@@ -130,8 +161,8 @@
         </div>
 
         <div class="pt-2 border-t border-slate-800/80 flex gap-2">
-          <input id="custom-yt-input" type="text" placeholder="Paste YouTube link or 11-char ID..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white" />
-          <button onclick="loadCustomYouTube()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-cyan-300">Load YT</button>
+          <input id="custom-yt-input" type="text" placeholder="Paste any YouTube song link or 11-char Video ID..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" />
+          <button onclick="loadCustomYouTube()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-cyan-300 border border-slate-700">Load YT Video</button>
         </div>
       </div>
     </section>
@@ -143,34 +174,37 @@
           <div><span class="text-[10px] text-slate-500 block">WPM</span><span id="stat-wpm" class="text-xl font-extrabold text-cyan-400">0</span></div>
           <div><span class="text-[10px] text-slate-500 block">ACC</span><span id="stat-acc" class="text-xl font-extrabold text-emerald-400">100%</span></div>
           <div><span class="text-[10px] text-slate-500 block">COMBO</span><span id="stat-streak" class="text-xl font-extrabold text-indigo-400">0</span></div>
-          <div><span class="text-[10px] text-slate-500 block">LINE</span><span id="stat-line" class="text-xl font-extrabold text-white">1/4</span></div>
+          <div><span class="text-[10px] text-slate-500 block">VERSE</span><span id="stat-line" class="text-xl font-extrabold text-white">1/4</span></div>
         </div>
       </div>
-      <div class="w-full h-1.5 rounded-full bg-slate-950 overflow-hidden"><div id="beat-progress-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-fuchsia-500"></div></div>
-      <div id="native-helper-bar" class="hidden flex-wrap gap-1 bg-slate-950 p-2 rounded-xl"><div id="native-keys-list" class="flex flex-wrap gap-1"></div></div>
+      <div class="space-y-1">
+        <div class="flex justify-between text-[11px] font-mono text-slate-400"><span id="verse-window-label">Verse Beat Window: 0:14 – 0:20</span><span class="text-cyan-400">Rhythm Beat Bar</span></div>
+        <div class="w-full h-1.5 rounded-full bg-slate-950 overflow-hidden"><div id="beat-progress-bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 to-fuchsia-500 transition-all duration-150"></div></div>
+      </div>
+      <div id="native-helper-bar" class="hidden flex-wrap gap-1 bg-slate-950 p-2 rounded-xl"><span class="text-[11px] text-slate-400 mr-1">Quick Native Keys:</span><div id="native-keys-list" class="flex flex-wrap gap-1"></div></div>
       <div onclick="focusTypingInput()" class="rounded-2xl bg-slate-950 border border-slate-800 p-5 cursor-text space-y-2">
         <div id="line-prev" class="text-xs font-mono text-slate-600 min-h-[18px]"></div>
         <div id="line-current" class="text-xl sm:text-3xl font-mono font-semibold leading-relaxed break-words"></div>
         <div id="line-next" class="text-xs font-mono text-slate-500 min-h-[18px]"></div>
       </div>
-      <input id="typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type highlighted lyrics here..." class="w-full bg-slate-950 border-2 border-indigo-500/60 focus:border-cyan-400 rounded-xl px-4 py-3 text-lg font-mono text-white focus:outline-none" />
+      <input id="typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Click here and start typing the highlighted lyrics above..." class="w-full bg-slate-950 border-2 border-indigo-500/60 focus:border-cyan-400 rounded-xl px-4 py-3 text-lg font-mono text-white focus:outline-none" />
       <div id="studio-improver-tip" class="hidden items-center justify-between bg-indigo-500/10 border border-indigo-500/30 rounded-xl px-4 py-2 text-xs">
         <span>Missed keys: <strong id="tip-weak-keys" class="text-amber-300 font-mono"></strong></span>
-        <button onclick="startWeakKeyDrill()" class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-bold">Practice Drill</button>
+        <button onclick="startWeakKeyDrill()" class="px-3 py-1 rounded-lg bg-indigo-600 text-white font-bold">Practice Weak-Key Drill</button>
       </div>
     </section>
 
     <section id="result-banner" class="hidden neo-card rounded-2xl p-5 border border-emerald-500/40 flex flex-wrap items-center justify-between gap-3">
       <div><h2 id="res-title" class="text-xl font-extrabold text-white">Completed!</h2><p id="res-summary" class="text-xs text-slate-300"></p></div>
       <div class="flex flex-wrap gap-2">
-        <button onclick="shareResultWhatsApp()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950">WhatsApp</button>
-        <button onclick="shareResultFacebook()" class="px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Facebook</button>
-        <button onclick="restartSong()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white">Replay</button>
+        <button onclick="shareResultWhatsApp()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950">WhatsApp Share</button>
+        <button onclick="shareResultFacebook()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Facebook Share</button>
+        <button onclick="restartSong()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white">Play Again</button>
       </div>
     </section>
   </main>
 
-  <!-- VIEW 2: ARCADE GAMES (SKY METEOR + TURBO CAR) -->
+  <!-- ==================== VIEW 2: ARCADE GAMES (SKY METEOR + TURBO CAR) ==================== -->
   <main id="view-games" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-5">
     <section class="neo-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 border border-emerald-500/35">
       <div><span class="text-[10px] font-bold uppercase text-emerald-400">Abhishek Singh Creation • Arcade Zone</span><h1 class="text-xl sm:text-2xl font-extrabold text-white">Sky Meteor & Turbo Car Typing Games</h1></div>
@@ -218,7 +252,7 @@
     </section>
   </main>
 
-  <!-- VIEW 3: 1v1 BATTLE ROOM -->
+  <!-- ==================== VIEW 3: 1v1 BATTLE ROOM ==================== -->
   <main id="view-battle" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
     <section id="battle-lobby" class="neo-card rounded-2xl p-6 space-y-5 border border-rose-500/35">
       <div><span class="text-[11px] font-bold uppercase text-rose-400">Free Fire Style Custom Room</span><h1 class="text-2xl font-extrabold text-white">1v1 Song Typing Battle Room</h1></div>
@@ -266,7 +300,7 @@
     </section>
   </main>
 
-  <!-- VIEW 4: LEARN ACADEMY -->
+  <!-- ==================== VIEW 4: LEARN ACADEMY ==================== -->
   <main id="view-learn" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-5">
     <section class="neo-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 border border-cyan-500/30">
       <h1 class="text-xl font-extrabold text-white">Touch Typing Academy</h1>
@@ -282,7 +316,7 @@
     </section>
   </main>
 
-  <!-- VIEW 5: LEADERBOARD -->
+  <!-- ==================== VIEW 5: LEADERBOARD ==================== -->
   <main id="view-leaderboard" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
     <section class="neo-card rounded-2xl p-5 flex justify-between items-center border border-amber-500/35">
       <h1 class="text-xl font-extrabold text-white">Top Typists on songtyping.in</h1>
@@ -293,7 +327,7 @@
     </section>
   </main>
 
-  <!-- VIEW 6: PROFILE -->
+  <!-- ==================== VIEW 6: PROFILE ==================== -->
   <main id="view-profile" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-5">
     <section class="neo-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -318,7 +352,7 @@
     </section>
   </main>
 
-  <!-- VIEW 7: ADMIN PANEL -->
+  <!-- ==================== VIEW 7: ADMIN PANEL ==================== -->
   <main id="view-admin" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-5">
     <section class="neo-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3 border border-fuchsia-500/40">
       <div><span class="text-[10px] font-bold uppercase text-fuchsia-400">Abhishek Singh Creation • Owner Control</span><h1 class="text-xl font-extrabold text-white">Full Admin — Logo, Games, Songs & Users</h1></div>
@@ -335,7 +369,6 @@
       <div class="neo-card rounded-2xl p-4"><span class="text-xs text-slate-400">Live Songs</span><div id="adm-total-songs" class="text-2xl font-extrabold text-indigo-400 font-mono">0</div></div>
     </section>
 
-    <!-- LOGO & GLOBE ICON CHANGER -->
     <section class="neo-card rounded-2xl p-4 space-y-2.5 border border-cyan-500/35">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 class="text-sm font-extrabold text-cyan-300">Change Website Logo & Browser Globe Icon</h2>
@@ -347,7 +380,6 @@
       </div>
     </section>
 
-    <!-- ADD CUSTOM GAME PACK -->
     <section class="neo-card rounded-2xl p-4 space-y-2.5 border border-emerald-500/35">
       <h2 class="text-sm font-extrabold text-emerald-300">Add Custom Game Word Pack (Sky & Car Games)</h2>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -357,25 +389,21 @@
       <button onclick="adminAddCustomGamePack()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950">+ Publish Game Pack</button>
     </section>
 
-    <!-- PENDING SONG REQUESTS -->
     <section class="neo-card rounded-2xl p-4 space-y-3 border border-amber-500/35">
       <h2 class="text-sm font-extrabold text-amber-300">Pending User Song Requests</h2>
       <div id="adm-pending-songs-list" class="space-y-2"></div>
     </section>
 
-    <!-- USERS TABLE -->
     <section class="neo-card rounded-2xl p-4 space-y-3">
       <div class="flex justify-between items-center"><h2 class="text-sm font-extrabold text-white">User Database</h2><input id="adm-user-search" type="text" oninput="renderAdminUsersTable()" placeholder="Search..." class="bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-white" /></div>
       <div class="overflow-x-auto max-h-72"><table class="w-full text-left text-xs"><thead class="border-b border-slate-800 text-slate-400"><tr><th class="py-2 px-2">Name</th><th class="py-2 px-2">Contact</th><th class="py-2 px-2">PIN</th><th class="py-2 px-2">Stats</th><th class="py-2 px-2">Plan</th><th class="py-2 px-2 text-right">Actions</th></tr></thead><tbody id="adm-users-tbody" class="divide-y divide-slate-800/70"></tbody></table></div>
     </section>
 
-    <!-- UPI QUEUE -->
     <section class="neo-card rounded-2xl p-4 space-y-3">
       <h2 class="text-sm font-extrabold text-white">UPI UTR Queue</h2>
       <div class="overflow-x-auto"><table class="w-full text-left text-xs"><thead class="border-b border-slate-800 text-slate-400"><tr><th class="py-2 px-2">User</th><th class="py-2 px-2">Plan</th><th class="py-2 px-2">Amt</th><th class="py-2 px-2">UTR</th><th class="py-2 px-2">Status</th><th class="py-2 px-2">Action</th></tr></thead><tbody id="adm-payments-tbody" class="divide-y divide-slate-800/70"></tbody></table></div>
     </section>
 
-    <!-- DIRECT PUBLISH SONG -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
       <div class="lg:col-span-5 neo-card rounded-2xl p-4 space-y-2">
         <h2 class="text-sm font-extrabold text-white">Publish Song Directly</h2>
@@ -396,7 +424,7 @@
     </section>
   </main>
 
-  <!-- FOOTER -->
+  <!-- ==================== FOOTER ==================== -->
   <footer class="border-t border-slate-800/80 bg-[#05070d] mt-8">
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
       <div class="flex items-center gap-2"><span class="font-bold text-white">songtyping.in</span> • <span class="text-indigo-300 font-semibold">Abhishek Singh Creation (@abhibhdauriya)</span></div>
@@ -404,7 +432,7 @@
     </div>
   </footer>
 
-  <!-- MODALS -->
+  <!-- ==================== MODALS ==================== -->
   <div id="submit-song-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"><div class="neo-card rounded-2xl max-w-md w-full p-5 space-y-3 relative"><button onclick="closeSubmitSongModal()" class="absolute top-3 right-4 font-bold">✕</button><h2 class="text-lg font-extrabold text-white">Submit Song Link</h2><input id="usr-sub-title" type="text" placeholder="Song Name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" /><select id="usr-sub-lang" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white"><option value="Hindi">Hindi</option><option value="Punjabi">Punjabi</option><option value="English">English</option></select><input id="usr-sub-url" type="url" placeholder="YouTube / Insta / Audio URL" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" /><button id="usr-sub-btn" onclick="submitUserSongLink()" class="w-full py-2 rounded-xl text-xs font-extrabold bg-emerald-400 text-slate-950">Submit</button></div></div>
 
   <div id="refer-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"><div class="neo-card rounded-2xl max-w-md w-full p-5 space-y-3 relative"><button onclick="document.getElementById('refer-modal').classList.add('hidden')" class="absolute top-3 right-4 font-bold">✕</button><h2 class="text-lg font-extrabold text-white">Refer 3 Friends → 7-Day Pro Free</h2><div class="text-xs text-amber-300 font-mono" id="refer-modal-count">0 / 3</div><div class="h-2 bg-slate-900 rounded-full overflow-hidden"><div id="refer-modal-bar" class="h-full w-0 bg-cyan-400"></div></div><input id="refer-link-box" type="text" readonly class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs font-mono text-cyan-300" /><div class="grid grid-cols-3 gap-2"><button onclick="copyReferralLink()" class="py-2 rounded-xl text-xs font-bold bg-slate-800">Copy</button><button onclick="shareReferralWhatsApp()" class="py-2 rounded-xl text-xs font-bold bg-emerald-500 text-slate-950">WhatsApp</button><button onclick="shareReferralFacebook()" class="py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Facebook</button></div></div></div>
@@ -413,9 +441,7 @@
 
   <div id="admin-pin-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"><div class="neo-card rounded-2xl max-w-sm w-full p-5 space-y-3 relative"><button onclick="closeAdminPinModal()" class="absolute top-3 right-4 font-bold">✕</button><h2 class="text-lg font-extrabold text-white">Owner Verification PIN</h2><input id="admin-pin-input" type="password" inputmode="numeric" maxlength="10" onkeydown="if(event.key==='Enter') verifyAdminPin()" placeholder="••••••" class="w-full bg-slate-950 border border-fuchsia-500/50 rounded-xl px-4 py-2 text-center text-2xl font-mono text-white" /><button onclick="verifyAdminPin()" class="w-full py-2 rounded-xl text-xs font-extrabold bg-fuchsia-600 text-white">Unlock</button></div></div>
 
-  <div id="user-detail-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"><div class="neo-card rounded-2xl max-w-md w-full p-5 space-y-3 relative"><button onclick="document.getElementById('user-detail-modal').classList.add('hidden')" class="absolute top-3 right-4 font-bold">✕</button><h2 class="text-lg font-extrabold text-white">User Record</h2><div id="user-detail-body" class="text-xs"></div></div></div>
-
-  <div id="passes-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 overflow-y-auto"><div class="neo-card rounded-2xl max-w-2xl w-full p-5 space-y-4 relative"><button onclick="closePassesModal()" class="absolute top-3 right-4 font-bold">✕</button><h2 class="text-xl font-extrabold text-white">Unlimited Pro Passes (UPI)</h2><div class="grid grid-cols-3 gap-2"><div onclick="selectPassPlan(29,7,'7-Day Pass')" id="plan-29" class="plan-card cursor-pointer rounded-xl p-3 bg-slate-950 border-2 border-slate-800"><div class="text-xs">7 Days</div><div class="text-xl font-extrabold">₹29</div></div><div onclick="selectPassPlan(79,30,'30-Day Pro')" id="plan-79" class="plan-card cursor-pointer rounded-xl p-3 bg-cyan-500/10 border-2 border-cyan-400"><div class="text-xs text-cyan-300">30 Days</div><div class="text-xl font-extrabold">₹79</div></div><div onclick="selectPassPlan(299,365,'Annual Pro')" id="plan-299" class="plan-card cursor-pointer rounded-xl p-3 bg-slate-950 border-2 border-slate-800"><div class="text-xs">1 Year</div><div class="text-xl font-extrabold">₹299</div></div></div><div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-slate-950 p-3 rounded-xl"><div class="sm:col-span-4 bg-white p-2 rounded-xl flex justify-center"><img id="upi-qr-img" src="" class="w-36 h-36" /></div><div class="sm:col-span-8 space-y-2 text-xs"><div id="checkout-plan-label" class="font-bold text-white">30-Day Pro — ₹79</div><select id="upi-handle-select" onchange="refreshUpiQr()" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 font-mono text-cyan-300"><option value="abhibhdauriya@ybl">abhibhdauriya@ybl</option><option value="abhibhdauriya@oksbi">abhibhdauriya@oksbi</option></select><div class="flex gap-2"><button onclick="copyTextValue('8810915344','UPI Number')" class="px-2.5 py-1 rounded bg-slate-800 text-emerald-300 font-mono">Copy: 8810915344</button><a id="upi-mobile-intent" href="#" class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-200 font-bold">Pay App ↗</a></div><div class="flex gap-2"><input id="utr-input" type="text" maxlength="16" placeholder="12-Digit UTR" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 font-mono text-white" /><button onclick="activatePassWithUtr()" class="px-3 py-1.5 rounded-xl font-bold bg-emerald-400 text-slate-950">Unlock</button></div></div></div></div></div>
+  <div id="passes-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 overflow-y-auto"><div class="neo-card rounded-2xl max-w-2xl w-full p-5 space-y-4 relative"><button onclick="closePassesModal()" class="absolute top-3 right-4 font-bold">✕</button><h2 class="text-xl font-extrabold text-white">Unlimited Pro Passes (UPI)</h2><div class="grid grid-cols-3 gap-2"><div onclick="selectPassPlan(29,7,'7-Day Starter Pass')" id="plan-29" class="plan-card cursor-pointer rounded-xl p-3 bg-slate-950 border-2 border-slate-800"><div class="text-xs">7 Days</div><div class="text-xl font-extrabold">₹29</div></div><div onclick="selectPassPlan(79,30,'30-Day Viral Pro Pass')" id="plan-79" class="plan-card cursor-pointer rounded-xl p-3 bg-cyan-500/10 border-2 border-cyan-400"><div class="text-xs text-cyan-300">30 Days</div><div class="text-xl font-extrabold">₹79</div></div><div onclick="selectPassPlan(299,365,'365-Day Annual Pass')" id="plan-299" class="plan-card cursor-pointer rounded-xl p-3 bg-slate-950 border-2 border-slate-800"><div class="text-xs">1 Year</div><div class="text-xl font-extrabold">₹299</div></div></div><div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center bg-slate-950 p-3 rounded-xl"><div class="sm:col-span-4 bg-white p-2 rounded-xl flex justify-center"><img id="upi-qr-img" src="" class="w-36 h-36" /></div><div class="sm:col-span-8 space-y-2 text-xs"><div id="checkout-plan-label" class="font-bold text-white">30-Day Viral Pro Pass — ₹79</div><select id="upi-handle-select" onchange="refreshUpiQr()" class="bg-slate-900 border border-slate-700 rounded px-2 py-1 font-mono text-cyan-300"><option value="abhibhdauriya@ybl">abhibhdauriya@ybl</option><option value="abhibhdauriya@oksbi">abhibhdauriya@oksbi</option><option value="abhibhdauriya@okicici">abhibhdauriya@okicici</option><option value="abhibhdauriya@paytm">abhibhdauriya@paytm</option></select><div class="flex gap-2"><button onclick="copyTextValue(document.getElementById('upi-handle-select').value,'UPI ID')" class="px-2.5 py-1 rounded bg-slate-800 text-cyan-300 font-mono">Copy UPI</button><button onclick="copyTextValue('8810915344','UPI Number')" class="px-2.5 py-1 rounded bg-slate-800 text-emerald-300 font-mono">Copy: 8810915344</button><a id="upi-mobile-intent" href="#" class="px-2.5 py-1 rounded bg-cyan-500/20 text-cyan-200 font-bold">Pay App ↗</a></div><div class="flex gap-2"><input id="utr-input" type="text" maxlength="16" placeholder="12-Digit UTR" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 font-mono text-white" /><button onclick="activatePassWithUtr()" class="px-3 py-1.5 rounded-xl font-bold bg-emerald-400 text-slate-950">Unlock</button></div></div></div></div></div>
 
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"><div class="neo-card rounded-2xl max-w-sm w-full p-5 space-y-3 relative"><button onclick="closeAuthModal()" class="absolute top-3 right-4 font-bold">✕</button><h2 class="text-lg font-extrabold text-white">Login / 4-Digit PIN</h2><input id="pin-auth-name" type="text" placeholder="Full Name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white" /><input id="pin-auth-contact" type="text" placeholder="Mobile or Email" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white font-mono" /><input id="pin-auth-code" type="password" inputmode="numeric" maxlength="4" placeholder="4-Digit PIN" class="w-full bg-slate-950 border border-cyan-500/50 rounded-xl px-3 py-2 text-center text-xl tracking-widest font-mono text-white" /><button id="pin-auth-submit-btn" onclick="handleFourDigitPinAuth()" class="w-full py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white">Continue</button></div></div>
 
@@ -431,8 +457,9 @@
     if (incomingRefCode) localStorage.setItem('songtyping_incoming_ref', incomingRefCode);
 
     const DEFAULT_SONGS = [
-      { id: 'kesariya', title: 'Kesariya (Brahmastra)', artist: 'Arijit Singh', lang: 'Hindi', tag: 'SUPERHIT', targetWpm: 42, mediaType: 'youtube', ytId: 'BddP6PYo2gs', nativeKeys: ['क','स','र','य','ा','ि','ी','े','ै','ो','ं','ह'], lines: [{ start: 14, end: 20, roman: 'Mujhko itna bataye koi', native: 'मुझको इतना बताये कोई', missing: 'Mujhko _____ bataye koi' }, { start: 20, end: 27, roman: 'Kaise tujhse dil na lagaye koi', native: 'कैसे तुझसे दिल ना लगाये कोई', missing: 'Kaise tujhse ___ na lagaye koi' }, { start: 27, end: 33, roman: 'Rabba ne tujhko banane mein', native: 'रब्बा ने तुझको बनाने में', missing: 'Rabba ne tujhko ______ mein' }] },
-      { id: 'tauba', title: 'Tauba Tauba (Viral Reel)', artist: 'Karan Aujla', lang: 'Punjabi', tag: 'VIRAL', targetWpm: 58, mediaType: 'youtube', ytId: 'LK7-_dgAVQE', nativeKeys: [], lines: [{ start: 16, end: 22, roman: 'Husn tera tauba tauba tauba tauba', native: 'Husn tera tauba tauba tauba tauba', missing: 'Husn tera _____ tauba' }, { start: 22, end: 28, roman: 'Uff ni aakad teri ni', native: 'Uff ni aakad teri ni', missing: 'Uff ni _____ teri ni' }] },
+      { id: 'kesariya', title: 'Kesariya (Brahmastra)', artist: 'Arijit Singh • Pritam', lang: 'Hindi', tag: 'SUPERHIT', targetWpm: 42, mediaType: 'youtube', ytId: 'BddP6PYo2gs', nativeKeys: ['क','स','र','य','ा','ि','ी','े','ै','ो','ं','ह','प'], lines: [{ start: 14, end: 20, roman: 'Mujhko itna bataye koi', native: 'मुझको इतना बताये कोई', missing: 'Mujhko _____ bataye koi' }, { start: 20, end: 27, roman: 'Kaise tujhse dil na lagaye koi', native: 'कैसे तुझसे दिल ना लगाये कोई', missing: 'Kaise tujhse ___ na lagaye koi' }, { start: 27, end: 33, roman: 'Rabba ne tujhko banane mein', native: 'रब्बा ने तुझको बनाने में', missing: 'Rabba ne tujhko ______ mein' }, { start: 33, end: 41, roman: 'Kar di hain husn ki khaali tijoriyan', native: 'कर दी हैं हुस्न की खाली तिजोरियाँ', missing: 'Kar di hain husn ki ______ tijoriyan' }] },
+      { id: 'tauba', title: 'Tauba Tauba (Viral Reel)', artist: 'Karan Aujla • Bad Newz', lang: 'Punjabi', tag: 'VIRAL', targetWpm: 58, mediaType: 'youtube', ytId: 'LK7-_dgAVQE', nativeKeys: ['ਤ','ੌ','ਬ','ਾ','ਹ','ੁ','ਸ','ਨ'], lines: [{ start: 16, end: 22, roman: 'Husn tera tauba tauba tauba tauba', native: 'ਹੁਸਨ ਤੇਰਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ ਤੌਬਾ', missing: 'Husn tera _____ tauba' }, { start: 22, end: 28, roman: 'Uff ni aakad teri ni', native: 'ਉੱਫ ਨੀ ਆਕੜ ਤੇਰੀ ਨੀ', missing: 'Uff ni _____ teri ni' }] },
+      { id: 'husn', title: 'Husn (Insta Trending)', artist: 'Anuv Jain', lang: 'Hindi', tag: 'BEGINNER', targetWpm: 36, mediaType: 'youtube', ytId: 'gJLVT_THnog', nativeKeys: ['द','ख','ो','ह','ु','स','न'], lines: [{ start: 12, end: 18, roman: 'Dekho dekho kaisi baatein yahan ki', native: 'देखो देखो कैसी बातें यहाँ की', missing: 'Dekho dekho kaisi ______ yahan ki' }, { start: 18, end: 24, roman: 'Hain saath par hain saath na bhi', native: 'हैं साथ पर हैं साथ ना भी', missing: 'Hain saath par hain _____ na bhi' }] },
       { id: 'apt', title: 'APT. (Global Viral)', artist: 'ROSÉ & Bruno Mars', lang: 'Korean', tag: 'GLOBAL', targetWpm: 62, mediaType: 'youtube', ytId: 'ekr2nIex040', nativeKeys: [], lines: [{ start: 16, end: 22, roman: 'Apateu apateu apateu apateu', native: '아파트 아파트 아파트 아파트', missing: 'Apateu ______ apateu' }, { start: 22, end: 28, roman: 'Kissy face kissy face sent to your phone', native: 'Kissy face kissy face sent to your phone', missing: 'Kissy face ____ to your phone' }] },
       { id: 'blinding', title: 'Blinding Lights', artist: 'The Weeknd', lang: 'English', tag: 'PRO', targetWpm: 65, mediaType: 'youtube', ytId: '4NRXx6U8ABQ', nativeKeys: [], lines: [{ start: 54, end: 61, roman: 'I said ooh I am blinded by the lights', native: 'I said ooh I am blinded by the lights', missing: 'I said ooh I am _______ by the lights' }, { start: 61, end: 68, roman: 'No I cannot sleep until I feel your touch', native: 'No I cannot sleep until I feel your touch', missing: 'No I cannot _____ until I feel your touch' }] }
     ];
@@ -440,7 +467,7 @@
     let SONGS = [...DEFAULT_SONGS], cloudSongsCache = [], pendingSongsCache = [], adminUsersCache = [], adminUnlocked = false, logoTapCount = 0, logoTapTimer = null;
     let ytPlayer = null, ytReady = false, currentSong = SONGS[0], currentLangFilter = 'all', currentSpeedFilter = 'all', searchQuery = '', gameMode = 'full', scriptMode = 'roman', loopLine = false, rhythmSyncPause = false;
     let lineIndex = 0, typedText = '', startTime = null, totalKeystrokes = 0, correctKeystrokes = 0, streak = 0, lastCompletedResult = { song: '', wpm: 0, acc: 100 };
-    let selectedPlanAmount = 79, selectedPlanDays = 30, selectedPlanName = '30-Day Pro';
+    let selectedPlanAmount = 79, selectedPlanDays = 30, selectedPlanName = '30-Day Viral Pro Pass';
 
     let userState = JSON.parse(localStorage.getItem('songtyping_v2_user')) || { loggedIn: false, name: 'Guest', contact: '', pin: '', referralCode: '', referralCount: 0, bestWpm: 0, songsCompleted: 0, todayCount: 0, todayDate: new Date().toDateString(), proExpiresAt: 0, activePlanName: 'Free', weakKeys: {}, history: [], payments: [] };
     if (userState.todayDate !== new Date().toDateString()) { userState.todayCount = 0; userState.todayDate = new Date().toDateString(); saveLocalState(); }
@@ -448,7 +475,36 @@
     function isProActive() { return userState.proExpiresAt && userState.proExpiresAt > Date.now(); }
     function saveLocalState() { localStorage.setItem('songtyping_v2_user', JSON.stringify(userState)); updateSubscriptionUI(); updateAuthUI(); }
 
-    // LOGO & FAVICON
+    function onYouTubeIframeAPIReady() {
+      ytPlayer = new YT.Player('yt-player-mount', {
+        videoId: currentSong.ytId,
+        playerVars: { rel: 0, modestbranding: 1, playsinline: 1, origin: window.location.origin },
+        events: {
+          onReady: () => { ytReady = true; },
+          onError: () => { mountFallbackIframe(currentSong.ytId); }
+        }
+      });
+    }
+    function mountFallbackIframe(vid) {
+      document.getElementById('yt-player-mount').innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${vid}?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    }
+    setTimeout(() => { if (!ytReady && (!currentSong.mediaType || currentSong.mediaType === 'youtube')) mountFallbackIframe(currentSong.ytId); }, 3500);
+
+    function formatSeconds(s) { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${s % 60 < 10 ? '0' : ''}${s % 60}`; }
+    setInterval(() => {
+      updateLiveSubscriptionCountdown();
+      if (!ytReady || !ytPlayer || typeof ytPlayer.getCurrentTime !== 'function' || (currentSong.mediaType && currentSong.mediaType !== 'youtube')) return;
+      const c = ytPlayer.getCurrentTime() || 0, d = ytPlayer.getDuration() || 0;
+      document.getElementById('yt-time-readout').textContent = `${formatSeconds(c)} / ${formatSeconds(d)}`;
+      const l = currentSong.lines[lineIndex]; if (!l) return;
+      document.getElementById('beat-progress-bar').style.width = `${Math.min(100, Math.max(0, ((c - (l.start || 0)) / Math.max((l.end || 7) - (l.start || 0), 1)) * 100))}%`;
+      if (rhythmSyncPause && ytPlayer.getPlayerState && ytPlayer.getPlayerState() === 1 && c > (l.end || 7) + 0.8 && typedText.length < getTargetLineText(lineIndex).length) ytPlayer.pauseVideo();
+    }, 250);
+
+    function seekToCurrentVerse() { const l = currentSong.lines[lineIndex]; if (ytReady && ytPlayer && l) { ytPlayer.seekTo(l.start || 0, true); ytPlayer.playVideo(); } focusTypingInput(); }
+    function toggleRhythmSync() { rhythmSyncPause = !rhythmSyncPause; document.getElementById('btn-rhythm-sync').textContent = `Beat Pause: ${rhythmSyncPause ? 'ON' : 'OFF'}`; }
+    function changePlaybackSpeed() { if (ytReady && ytPlayer && ytPlayer.setPlaybackRate) ytPlayer.setPlaybackRate(parseFloat(document.getElementById('yt-speed-select').value)); }
+
     function applySiteLogo(url) {
       if (!url) return;
       const img = document.getElementById('navbar-logo-img'), fb = document.getElementById('navbar-logo-fb');
@@ -457,28 +513,11 @@
       if (document.getElementById('dynamic-favicon')) document.getElementById('dynamic-favicon').href = url;
       if (document.getElementById('dynamic-apple-icon')) document.getElementById('dynamic-apple-icon').href = url;
     }
-    async function loadSavedSiteLogo() {
-      const { data } = await sb.from('site_settings').select('logo_url').eq('id', 'main').maybeSingle();
-      if (data && data.logo_url) applySiteLogo(data.logo_url);
-    }
-    async function adminSaveCustomLogo() {
-      const url = document.getElementById('adm-logo-url-input').value.trim();
-      if (!url) return alert('Paste URL or upload logo!');
-      const { error } = await sb.from('site_settings').upsert({ id: 'main', logo_url: url });
-      if (error) return alert(error.message);
-      applySiteLogo(url); alert('Logo & Tab Icon Updated!');
-    }
-    function handleLogoFileUpload(e) {
-      const f = e.target.files[0]; if (!f || f.size > 450 * 1024) return alert('Max 450KB image');
-      const r = new FileReader(); r.onload = ev => { document.getElementById('adm-logo-url-input').value = ev.target.result; adminSaveCustomLogo(); }; r.readAsDataURL(f);
-    }
+    async function loadSavedSiteLogo() { const { data } = await sb.from('site_settings').select('logo_url').eq('id', 'main').maybeSingle(); if (data && data.logo_url) applySiteLogo(data.logo_url); }
+    async function adminSaveCustomLogo() { const url = document.getElementById('adm-logo-url-input').value.trim(); if (!url) return alert('Paste URL or upload logo!'); const { error } = await sb.from('site_settings').upsert({ id: 'main', logo_url: url }); if (error) return alert(error.message); applySiteLogo(url); alert('Logo & Tab Icon Updated!'); }
+    function handleLogoFileUpload(e) { const f = e.target.files[0]; if (!f || f.size > 450 * 1024) return alert('Max 450KB image'); const r = new FileReader(); r.onload = ev => { document.getElementById('adm-logo-url-input').value = ev.target.result; adminSaveCustomLogo(); }; r.readAsDataURL(f); }
 
-    // ARCADE GAMES (SKY + CAR)
-    const GAME_WORD_PACKS = {
-      bollywood: ['kesariya', 'tauba', 'arijit', 'dil', 'ishq', 'rabba', 'husn', 'junoon', 'shayari', 'mehfil', 'dhadkan', 'sitara'],
-      pro: ['booyah', 'headshot', 'alok', 'chrono', 'sniper', 'rush', 'squad', 'victory', 'clutch', 'ranked', 'abhishek', 'turbo'],
-      english: ['rhythm', 'velocity', 'keyboard', 'galaxy', 'thunder', 'quantum', 'phoenix', 'horizon', 'dynamic', 'gravity']
-    };
+    const GAME_WORD_PACKS = { bollywood: ['kesariya', 'tauba', 'arijit', 'dil', 'ishq', 'rabba', 'husn', 'junoon', 'shayari', 'mehfil', 'dhadkan', 'sitara'], pro: ['booyah', 'headshot', 'alok', 'chrono', 'sniper', 'rush', 'squad', 'victory', 'clutch', 'ranked', 'abhishek', 'turbo'], english: ['rhythm', 'velocity', 'keyboard', 'galaxy', 'thunder', 'quantum', 'phoenix', 'horizon', 'dynamic', 'gravity'] };
     let activeGamePack = 'bollywood', skyRunning = false, skyScore = 0, skyLives = 3, skyLevel = 1, skyMeteors = [], skyLoopTimer = null, skySpawnTimer = null;
     let carRaceText = '', carStartTime = null, carBotInterval = null, carBotPos = 0, carFinished = false;
 
@@ -493,8 +532,7 @@
     function startSkyGame() {
       clearInterval(skyLoopTimer); clearInterval(skySpawnTimer);
       skyRunning = true; skyScore = 0; skyLives = 3; skyLevel = 1; skyMeteors = [];
-      document.getElementById('sky-overlay').classList.add('hidden');
-      document.getElementById('sky-input').value = ''; document.getElementById('sky-input').focus();
+      document.getElementById('sky-overlay').classList.add('hidden'); document.getElementById('sky-input').value = ''; document.getElementById('sky-input').focus();
       updateSkyHud(); spawnSkyMeteor();
       skySpawnTimer = setInterval(() => { if (skyRunning) spawnSkyMeteor(); }, 2100);
       skyLoopTimer = setInterval(() => {
@@ -506,16 +544,8 @@
       }, 60);
     }
     function spawnSkyMeteor() { const w = GAME_WORD_PACKS[activeGamePack] || GAME_WORD_PACKS.bollywood; skyMeteors.push({ word: w[Math.floor(Math.random() * w.length)], x: 10 + Math.random() * 70, y: 2 }); renderSkyMeteors(); }
-    function renderSkyMeteors() {
-      const t = (document.getElementById('sky-input').value || '').trim().toLowerCase();
-      document.getElementById('sky-meteors-layer').innerHTML = skyMeteors.map(m => `<div style="left:${m.x}%;top:${m.y}%" class="absolute px-2.5 py-1 rounded-xl font-mono text-xs font-extrabold ${t && m.word.startsWith(t) ? 'bg-amber-400 text-slate-950 scale-110' : 'bg-slate-900 text-cyan-300 border border-cyan-500/40'}">☄️ ${m.word}</div>`).join('');
-    }
-    function handleSkyTyping() {
-      if (!skyRunning) return;
-      const inp = document.getElementById('sky-input'), idx = skyMeteors.findIndex(m => m.word === inp.value.trim().toLowerCase());
-      if (idx !== -1) { skyMeteors.splice(idx, 1); inp.value = ''; skyScore += 10 * skyLevel; skyLevel = 1 + Math.floor(skyScore / 100); updateSkyHud(); }
-      renderSkyMeteors();
-    }
+    function renderSkyMeteors() { const t = (document.getElementById('sky-input').value || '').trim().toLowerCase(); document.getElementById('sky-meteors-layer').innerHTML = skyMeteors.map(m => `<div style="left:${m.x}%;top:${m.y}%" class="absolute px-2.5 py-1 rounded-xl font-mono text-xs font-extrabold ${t && m.word.startsWith(t) ? 'bg-amber-400 text-slate-950 scale-110' : 'bg-slate-900 text-cyan-300 border border-cyan-500/40'}">☄️ ${m.word}</div>`).join(''); }
+    function handleSkyTyping() { if (!skyRunning) return; const inp = document.getElementById('sky-input'), idx = skyMeteors.findIndex(m => m.word === inp.value.trim().toLowerCase()); if (idx !== -1) { skyMeteors.splice(idx, 1); inp.value = ''; skyScore += 10 * skyLevel; skyLevel = 1 + Math.floor(skyScore / 100); updateSkyHud(); } renderSkyMeteors(); }
     function updateSkyHud() { document.getElementById('sky-score').textContent = skyScore; document.getElementById('sky-lives').textContent = skyLives > 0 ? '❤️'.repeat(skyLives) : '💀'; document.getElementById('sky-level').textContent = skyLevel; }
 
     function startCarRace() {
@@ -528,16 +558,11 @@
       document.getElementById('car-result-banner').classList.add('hidden');
       renderCarLyrics(''); document.getElementById('car-input').focus();
     }
-    function renderCarLyrics(typed) {
-      document.getElementById('car-target-display').innerHTML = carRaceText.split('').map((c, i) => typed[i] === undefined ? (i === typed.length ? `<span class="border-b-2 border-amber-400 text-white">${c}</span>` : `<span class="text-slate-400">${c}</span>`) : typed[i] === c ? `<span class="text-emerald-400">${c}</span>` : `<span class="text-rose-400 underline">${c}</span>`).join('');
-    }
+    function renderCarLyrics(typed) { document.getElementById('car-target-display').innerHTML = carRaceText.split('').map((c, i) => typed[i] === undefined ? (i === typed.length ? `<span class="border-b-2 border-amber-400 text-white">${c}</span>` : `<span class="text-slate-400">${c}</span>`) : typed[i] === c ? `<span class="text-emerald-400">${c}</span>` : `<span class="text-rose-400 underline">${c}</span>`).join(''); }
     function handleCarTyping() {
       if (carFinished) return;
       const val = document.getElementById('car-input').value;
-      if (!carStartTime && val.length > 0) {
-        carStartTime = Date.now();
-        carBotInterval = setInterval(() => { if (carFinished) return; carBotPos = Math.min(88, carBotPos + 1.4); document.getElementById('car-bot-sprite').style.marginLeft = `${carBotPos}%`; if (carBotPos >= 88) finishCarRace(false, 0); }, 250);
-      }
+      if (!carStartTime && val.length > 0) { carStartTime = Date.now(); carBotInterval = setInterval(() => { if (carFinished) return; carBotPos = Math.min(88, carBotPos + 1.4); document.getElementById('car-bot-sprite').style.marginLeft = `${carBotPos}%`; if (carBotPos >= 88) finishCarRace(false, 0); }, 250); }
       let ok = 0; for (let i = 0; i < val.length; i++) if (val[i] === carRaceText[i]) ok++;
       const pct = Math.min(100, Math.round((ok / carRaceText.length) * 100)), wpm = carStartTime ? Math.round((ok / 5) / Math.max((Date.now() - carStartTime) / 60000, 0.03)) : 0;
       document.getElementById('car-wpm').textContent = `${wpm} WPM`; document.getElementById('car-pct').textContent = `${pct}%`;
@@ -547,7 +572,6 @@
     }
     function finishCarRace(won, wpm) { carFinished = true; clearInterval(carBotInterval); document.getElementById('car-input').disabled = true; document.getElementById('car-result-text').textContent = won ? `🏆 YOU WON at ${wpm} WPM!` : `🚘 Bot finished first! Try again!`; document.getElementById('car-result-banner').classList.remove('hidden'); }
     function shareCarRaceWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById('car-result-text').textContent + ' Play on https://songtyping.in/')}`, '_blank'); }
-
     async function adminAddCustomGamePack() {
       const name = document.getElementById('adm-game-name').value.trim(), words = document.getElementById('adm-game-words').value.split(',').map(w => w.trim().toLowerCase()).filter(Boolean);
       if (!name || words.length < 3) return alert('Enter Pack Name and at least 3 words');
@@ -556,7 +580,6 @@
       alert('Game Pack Published!'); document.getElementById('adm-game-name').value = ''; document.getElementById('adm-game-words').value = ''; await fetchCloudSongs(); loadAdminDashboardData();
     }
 
-    // 1v1 BATTLE ROOM
     let activeBattleRoom = null, battleRole = null, battleChannel = null, btlFullText = '', btlStartTime = null, btlSyncThrottle = 0;
     function populateBattleSongs() {
       const sel = document.getElementById('btl-song-select'); if (!sel) return;
@@ -611,7 +634,6 @@
     function shareBattleResultWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(document.getElementById('btl-winner-title').textContent + ' https://songtyping.in/')}`, '_blank'); }
     function leaveBattleRoom() { if (battleChannel) sb.removeChannel(battleChannel); activeBattleRoom = null; document.getElementById('battle-arena').classList.add('hidden'); document.getElementById('battle-lobby').classList.remove('hidden'); }
 
-    // STUDIO, LEARN, LEADERBOARD, ADMIN & AUTH
     function shareResultWhatsApp() { window.open(`https://wa.me/?text=${encodeURIComponent(`🎵 Typed "${lastCompletedResult.song}" at ${lastCompletedResult.wpm} WPM on songtyping.in! https://songtyping.in/`)}`, '_blank'); }
     function shareResultFacebook() { window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://songtyping.in/')}`, '_blank'); }
     function getMyReferralLink() { return `https://songtyping.in/?ref=${userState.referralCode || 'SONGS1'}`; }
@@ -678,21 +700,6 @@
       renderSongCards();
     }
 
-    function onYouTubeIframeAPIReady() { ytPlayer = new YT.Player('yt-player-mount', { videoId: currentSong.ytId, playerVars: { rel: 0, modestbranding: 1, playsinline: 1 }, events: { onReady: () => ytReady = true } }); }
-    function formatSeconds(s) { s = Math.max(0, Math.floor(s || 0)); return `${Math.floor(s / 60)}:${s % 60 < 10 ? '0' : ''}${s % 60}`; }
-    setInterval(() => {
-      updateLiveSubscriptionCountdown();
-      if (!ytReady || !ytPlayer || !ytPlayer.getCurrentTime || (currentSong.mediaType && currentSong.mediaType !== 'youtube')) return;
-      const c = ytPlayer.getCurrentTime() || 0, d = ytPlayer.getDuration() || 0;
-      document.getElementById('yt-time-readout').textContent = `${formatSeconds(c)} / ${formatSeconds(d)}`;
-      const l = currentSong.lines[lineIndex]; if (!l) return;
-      document.getElementById('beat-progress-bar').style.width = `${Math.min(100, Math.max(0, ((c - (l.start || 0)) / Math.max((l.end || 7) - (l.start || 0), 1)) * 100))}%`;
-      if (rhythmSyncPause && ytPlayer.getPlayerState() === 1 && c > (l.end || 7) + 0.8 && typedText.length < getTargetLineText(lineIndex).length) ytPlayer.pauseVideo();
-    }, 250);
-
-    function seekToCurrentVerse() { const l = currentSong.lines[lineIndex]; if (ytReady && ytPlayer && l) { ytPlayer.seekTo(l.start || 0, true); ytPlayer.playVideo(); } focusTypingInput(); }
-    function toggleRhythmSync() { rhythmSyncPause = !rhythmSyncPause; document.getElementById('btn-rhythm-sync').textContent = `Beat Pause: ${rhythmSyncPause ? 'ON' : 'OFF'}`; }
-    function changePlaybackSpeed() { if (ytReady && ytPlayer) ytPlayer.setPlaybackRate(parseFloat(document.getElementById('yt-speed-select').value)); }
     function updateLiveSubscriptionCountdown() {
       const p = document.getElementById('nav-timer-pill'), cd = document.getElementById('prof-sub-countdown');
       if (isProActive()) { const mins = Math.floor((userState.proExpiresAt - Date.now()) / 60000), lbl = mins > 1440 ? `${Math.floor(mins / 1440)}d left` : `${Math.floor(mins / 60)}h left`; p.classList.remove('hidden'); p.textContent = lbl; if (cd) { cd.classList.remove('hidden'); cd.textContent = `${userState.activePlanName} (${lbl})`; } }
@@ -716,22 +723,24 @@
     function selectSong(id) {
       const s = SONGS.find(x => x.id === id); if (!s) return; currentSong = s;
       const ytM = document.getElementById('yt-player-mount'), altM = document.getElementById('alt-media-mount');
-      if (!s.mediaType || s.mediaType === 'youtube') { ytM.classList.remove('hidden'); altM.classList.add('hidden'); altM.classList.remove('flex'); if (ytReady && ytPlayer) ytPlayer.loadVideoById(s.ytId); document.getElementById('yt-external-link').href = `https://www.youtube.com/watch?v=${s.ytId}`; }
-      else { if (ytReady && ytPlayer) ytPlayer.pauseVideo(); ytM.classList.add('hidden'); altM.classList.remove('hidden'); altM.classList.add('flex'); altM.innerHTML = s.mediaType === 'audio' ? `<audio controls src="${s.mediaUrl}" class="w-full"></audio>` : `<a href="${s.mediaUrl}" target="_blank" class="px-4 py-2 rounded-xl bg-fuchsia-500 text-white text-xs font-bold">Open Reel ↗</a>`; }
+      if (!s.mediaType || s.mediaType === 'youtube') { ytM.classList.remove('hidden'); altM.classList.add('hidden'); altM.classList.remove('flex'); if (ytReady && ytPlayer && ytPlayer.loadVideoById) ytPlayer.loadVideoById(s.ytId); else mountFallbackIframe(s.ytId); document.getElementById('yt-external-link').href = `https://www.youtube.com/watch?v=${s.ytId}`; }
+      else { if (ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); ytM.classList.add('hidden'); altM.classList.remove('hidden'); altM.classList.add('flex'); altM.innerHTML = s.mediaType === 'audio' ? `<audio controls src="${s.mediaUrl}" class="w-full"></audio>` : `<a href="${s.mediaUrl}" target="_blank" class="px-4 py-2 rounded-xl bg-fuchsia-500 text-white text-xs font-bold">Open Reel ↗</a>`; }
       document.getElementById('song-lang-badge').textContent = s.lang.toUpperCase(); document.getElementById('song-tag-badge').textContent = s.tag; document.getElementById('song-target-wpm').textContent = `Target: ${s.targetWpm} WPM`; document.getElementById('song-title').textContent = s.title; document.getElementById('song-artist').textContent = s.artist;
-      renderSongCards(); restartSong(); focusTypingInput();
+      renderSongCards(); updateNativeHelperBar(); restartSong(); focusTypingInput();
     }
     function loadCustomYouTube() {
       const m = document.getElementById('custom-yt-input').value.trim().match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/), vid = m ? m[1] : document.getElementById('custom-yt-input').value.trim();
-      if (vid.length === 11 && ytReady && ytPlayer) { ytPlayer.loadVideoById(vid); document.getElementById('song-title').textContent = 'Custom YouTube'; }
+      if (vid.length === 11) { if (ytReady && ytPlayer && ytPlayer.loadVideoById) ytPlayer.loadVideoById(vid); else mountFallbackIframe(vid); document.getElementById('song-title').textContent = 'Custom YouTube'; }
     }
     function setGameMode(m) { gameMode = m; document.getElementById('mode-full').className = `px-2.5 py-1 rounded-lg text-xs font-bold ${m === 'full' ? 'bg-cyan-400 text-slate-950' : 'text-slate-400'}`; document.getElementById('mode-missing').className = `px-2.5 py-1 rounded-lg text-xs font-bold ${m === 'missing' ? 'bg-cyan-400 text-slate-950' : 'text-slate-400'}`; restartSong(); }
-    function setScriptMode(s) { scriptMode = s; document.getElementById('script-roman').className = `px-2.5 py-1 rounded-lg text-xs font-bold ${s === 'roman' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`; document.getElementById('script-native').className = `px-2.5 py-1 rounded-lg text-xs font-bold ${s === 'native' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`; restartSong(); }
+    function setScriptMode(s) { scriptMode = s; document.getElementById('script-roman').className = `px-2.5 py-1 rounded-lg text-xs font-bold ${s === 'roman' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`; document.getElementById('script-native').className = `px-2.5 py-1 rounded-lg text-xs font-bold ${s === 'native' ? 'bg-indigo-600 text-white' : 'text-slate-400'}`; updateNativeHelperBar(); restartSong(); }
+    function updateNativeHelperBar() { const bar = document.getElementById('native-helper-bar'), list = document.getElementById('native-keys-list'); if (scriptMode === 'native' && currentSong.nativeKeys && currentSong.nativeKeys.length) { bar.classList.remove('hidden'); bar.classList.add('flex'); list.innerHTML = currentSong.nativeKeys.map(c => `<button type="button" onclick="const i=document.getElementById('typing-input');i.value+='${c}';i.dispatchEvent(new Event('input'));i.focus();" class="px-2 py-1 rounded bg-slate-900 border border-slate-700 text-sm font-mono text-cyan-200">${c}</button>`).join(''); } else { bar.classList.add('hidden'); bar.classList.remove('flex'); } }
     function toggleLoopLine() { loopLine = !loopLine; document.getElementById('btn-loop').textContent = `Loop: ${loopLine ? 'ON' : 'OFF'}`; }
     function getTargetLineText(i) { const l = currentSong.lines[i]; return !l ? '' : scriptMode === 'native' ? (l.native || l.roman) : gameMode === 'missing' ? (l.missing || l.roman).replace(/_+/g, 'song') : l.roman; }
     function restartSong() { lineIndex = 0; typedText = ''; startTime = null; totalKeystrokes = 0; correctKeystrokes = 0; streak = 0; document.getElementById('typing-input').value = ''; document.getElementById('result-banner').classList.add('hidden'); updateStatsUI(); renderLyrics(); }
     function renderLyrics() {
       if (!currentSong.lines || !currentSong.lines.length) return;
+      const l = currentSong.lines[lineIndex]; if (l) document.getElementById('verse-window-label').textContent = `Verse Beat Window: ${formatSeconds(l.start)} – ${formatSeconds(l.end)}`;
       document.getElementById('line-prev').textContent = lineIndex > 0 ? getTargetLineText(lineIndex - 1) : '';
       document.getElementById('line-next').textContent = lineIndex + 1 < currentSong.lines.length ? getTargetLineText(lineIndex + 1) : 'End of track';
       const t = getTargetLineText(lineIndex);
@@ -745,7 +754,7 @@
       if (!startTime && val.length > 0) startTime = Date.now();
       if (val.length > typedText.length) { const i = val.length - 1; totalKeystrokes++; if (val[i] === target[i]) { correctKeystrokes++; streak++; } else { streak = 0; if (target[i] && target[i] !== ' ') userState.weakKeys[target[i].toLowerCase()] = (userState.weakKeys[target[i].toLowerCase()] || 0) + 1; } }
       typedText = val; updateStatsUI();
-      if (!isProActive() && userState.todayCount >= 2 && lineIndex >= 1 && typedText.length >= target.length) { if (ytReady && ytPlayer) ytPlayer.pauseVideo(); return openPassesModal(); }
+      if (!isProActive() && userState.todayCount >= 2 && lineIndex >= 1 && typedText.length >= target.length) { if (ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); return openPassesModal(); }
       if (typedText.length >= target.length) {
         if (loopLine) { typedText = ''; inp.value = ''; seekToCurrentVerse(); }
         else if (lineIndex + 1 < currentSong.lines.length) { lineIndex++; typedText = ''; inp.value = ''; }
@@ -768,7 +777,6 @@
       switchView('studio'); restartSong(); focusTypingInput();
     }
 
-    // LEARN ACADEMY
     const LEARN_LESSONS = [
       { name: '1. Home Row', title: 'Home Row (ASDF JKL;)', text: 'asdf jkl; asdf jkl; dad sad fall ask all' },
       { name: '2. Top Row', title: 'Top Row (QWERTY UIOP)', text: 'qwer uiop quit power type write poet your' },
@@ -805,10 +813,10 @@
       document.getElementById('leaderboard-tbody').innerHTML = (data || []).map((u, i) => `<tr><td class="py-2.5 px-3 font-mono font-bold text-amber-300">#${i + 1}</td><td class="py-2.5 px-3 font-bold text-white">${u.name}</td><td class="py-2.5 px-3 font-mono text-cyan-400">${u.best_wpm || 0} WPM</td><td class="py-2.5 px-3 font-mono">${u.songs_completed || 0}</td><td class="py-2.5 px-3">${u.pro_expires_at && new Date(u.pro_expires_at) > new Date() ? 'PRO' : 'Free'}</td></tr>`).join('');
     }
 
-    function openPassesModal() { document.getElementById('passes-modal').classList.remove('hidden'); selectPassPlan(79, 30, '30-Day Pro'); }
+    function openPassesModal() { document.getElementById('passes-modal').classList.remove('hidden'); selectPassPlan(79, 30, '30-Day Viral Pro Pass'); }
     function closePassesModal() { document.getElementById('passes-modal').classList.add('hidden'); }
     function selectPassPlan(a, d, n) { selectedPlanAmount = a; selectedPlanDays = d; selectedPlanName = n; [29, 79, 299].forEach(x => document.getElementById(`plan-${x}`).className = x === a ? 'plan-card cursor-pointer rounded-xl p-3 bg-cyan-500/15 border-2 border-cyan-400' : 'plan-card cursor-pointer rounded-xl p-3 bg-slate-950 border-2 border-slate-800'); document.getElementById('checkout-plan-label').textContent = `${n} — ₹${a}`; refreshUpiQr(); }
-    function refreshUpiQr() { const upi = document.getElementById('upi-handle-select').value, uri = `upi://pay?pa=${upi}&pn=SongTyping&am=${selectedPlanAmount}&cu=INR`; document.getElementById('upi-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(uri)}`; document.getElementById('upi-mobile-intent').href = uri; }
+    function refreshUpiQr() { const upi = document.getElementById('upi-handle-select').value, uri = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent('SongTyping India')}&am=${selectedPlanAmount}&cu=INR&tn=${encodeURIComponent(selectedPlanName)}`; document.getElementById('upi-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(uri)}`; document.getElementById('upi-mobile-intent').href = uri; }
     function copyTextValue(v, l) { navigator.clipboard?.writeText(v).then(() => alert(`${l} copied: ${v}`)); }
     async function activatePassWithUtr() {
       const utr = document.getElementById('utr-input').value.trim(); if (utr.length < 10) return alert('Enter valid 12-digit UTR');
@@ -848,7 +856,8 @@
       document.getElementById('adm-cloud-songs-list').innerHTML = cloudSongsCache.map(x => `<div class="flex justify-between items-center p-2.5 rounded-xl bg-slate-950 text-xs"><span><strong>${x.title}</strong> (${x.lang})</span><button onclick="adminDeleteSong('${x.id}')" class="px-2 py-1 rounded bg-rose-500/20 text-rose-300">Del</button></div>`).join('');
     }
     async function adminApprovePendingSong(id) {
-      const lines = (document.getElementById(`adm-ly-${id}`).value || '').trim().split('\n').filter(Boolean);
+      const lines = (document.getElementById(`adm-ly-${id}`).value || '').trim().split('
+').filter(Boolean);
       if (!lines.length) return alert('Paste lyrics first');
       await sb.from('songs_catalog').update({ status: 'approved', lines: lines.map((t, i) => ({ start: 10 + i * 7, end: 17 + i * 7, roman: t, native: t, missing: t })) }).eq('id', id);
       await fetchCloudSongs(); loadAdminDashboardData();
@@ -861,7 +870,8 @@
     async function adminDeleteUser(id) { if (confirm('Delete user?')) { await sb.from('users_profile').delete().eq('id', id); loadAdminDashboardData(); } }
     async function adminVerifyPayment(id, c, pn, d, st) { await sb.from('upi_payments').update({ status: st }).eq('id', id); if (st === 'approved' && c) await sb.from('users_profile').update({ pro_expires_at: new Date(Date.now() + d * 86400000).toISOString(), active_plan: pn }).eq('contact', c); loadAdminDashboardData(); }
     async function adminAddSong() {
-      const title = document.getElementById('adm-song-title').value.trim(), artist = document.getElementById('adm-song-artist').value.trim(), lang = document.getElementById('adm-song-lang').value, wpm = parseInt(document.getElementById('adm-song-wpm').value) || 45, yt = document.getElementById('adm-song-yt').value.trim(), rawL = document.getElementById('adm-song-lyrics').value.trim().split('\n').filter(Boolean);
+      const title = document.getElementById('adm-song-title').value.trim(), artist = document.getElementById('adm-song-artist').value.trim(), lang = document.getElementById('adm-song-lang').value, wpm = parseInt(document.getElementById('adm-song-wpm').value) || 45, yt = document.getElementById('adm-song-yt').value.trim(), rawL = document.getElementById('adm-song-lyrics').value.trim().split('
+').filter(Boolean);
       if (!title || !yt || !rawL.length) return alert('Fill Title, YT ID & Lyrics');
       await sb.from('songs_catalog').insert({ title, artist: artist || 'Artist', lang, tag: 'NEW', target_wpm: wpm, yt_id: yt, media_type: 'youtube', status: 'approved', lines: rawL.map((t, i) => ({ start: 10 + i * 7, end: 17 + i * 7, roman: t, native: t, missing: t })) });
       alert('Published!'); await fetchCloudSongs(); loadAdminDashboardData();
@@ -873,7 +883,7 @@
     function logoutUser() { userState.loggedIn = false; saveLocalState(); switchView('studio'); }
     function updateAuthUI() {
       const w = document.getElementById('nav-best-wpm'); if (userState.bestWpm > 0) { w.classList.remove('hidden'); w.textContent = `${userState.bestWpm} WPM`; }
-      document.getElementById('auth-area').innerHTML = userState.loggedIn ? `<button onclick="openProfileView()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${userState.name.split(' ')[0]}</button>` : `<button onclick="openAuthModal()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Login</button>`;
+      document.getElementById('auth-area').innerHTML = userState.loggedIn ? `<button onclick="openProfileView()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${userState.name.split(' ')[0]}</button>` : `<button onclick="openAuthModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">Login</button>`;
     }
 
     const roomParam = (urlParams.get('room') || '').trim().toUpperCase();
